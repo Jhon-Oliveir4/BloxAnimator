@@ -1,0 +1,13 @@
+# vídeos e projetos pesados ficam fora (Vídeos\Anuncios\...)
+*.mp4
+*.mov
+*.mkv
+*.drp
+# trilha gerada por compor_trilha.py
+FASTFOOD/audio/musica/*.wav
+# Python
+__pycache__/
+*.pyc
+# sistema
+Thumbs.db
+desktop.ini
