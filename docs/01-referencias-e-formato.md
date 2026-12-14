@@ -2,7 +2,7 @@
 
 Guia para produzir shorts de animação (YouTube Shorts, TikTok, Instagram Reels), sempre pelo mesmo fluxo:
 **animação, câmera e bipes de voz em Luau no Roblox Studio → OBS → montagem por script (Python + FFmpeg)**.
-Público: **10 a 14 anos**. Estilo de referência: **@YourNoobDude**, **@Mashles27**, **@StreenMann** e **@v1tin**
+Público: **geral, adolescentes e adultos** (o público atual do Roblox; decisão do dono em 14/12/2026). Estilo de referência: **@YourNoobDude**, **@Mashles27**, **@StreenMann** e **@v1tin**
 (comparação na seção 1.1). Pesquisa feita em 14/12/2026.
 
 ---
@@ -181,11 +181,13 @@ precisa garantir.
 ### 4.6 Publicação (feita pelo dono)
 - O mesmo avulso no YouTube Shorts e no Reels; o compilado no TikTok. Arquivo limpo, **sem marca d'água** de outra rede.
 - Título curto + `#roblox #robloxanimation`. Fixar um comentário com uma pergunta ("Who is your favorite?").
+- Horários, títulos, hashtags e testes vêm da agenda do módulo de métricas ([guia 10](10-metricas-agenda-e-publicacao.md)).
 - Ritmo inicial: **1 avulso por dia** e **1 compilado a cada 2 dias**. Subir o ritmo só se a qualidade se mantiver.
 
 ### 4.7 Medição (48 h depois de cada vídeo)
 - Anotar: visualizações, % que assistiu até o fim, % que deslizou nos primeiros segundos, inscritos ganhos.
 - A cada 10 vídeos: o molde com a melhor retenção ganha mais episódios, e o pior sai por 2 semanas.
+- Tudo isso é feito pelo módulo de métricas ([guia 10](10-metricas-agenda-e-publicacao.md)): `produzir.py metricas`.
 
 ---
 
@@ -196,10 +198,22 @@ precisa garantir.
   qualquer outro canal; personagens de anime, de "brainrot" ou de outros jogos; sons de Undertale.
 - Cada vídeo precisa de **situação, piada e montagem próprias**, para não cair na regra de "conteúdo inautêntico".
 
-## 6. Público de 10 a 14 anos
+## 6. Público: geral (adolescentes e adultos)
 
-- O YouTube pede que cada vídeo diga se é "feito para crianças". Essa resposta é uma **declaração legal** do dono do canal,
-  vídeo por vídeo, e não um truque de alcance. Vídeo claramente infantil deve ser marcado.
+**Decisão do dono em 14/12/2026:** o canal é de público geral e foca no público atual do Roblox, sem mirar em criança
+pequena. Entre os jogadores com idade conferida, 38 % têm de 13 a 17 anos, 27 % têm 18 ou mais e 35 % têm menos de 13
+([Roblox, fev. 2026](https://about.roblox.com/newsroom/2026/02/moving-beyond-self-reported-age)).
+
+- **No YouTube, os vídeos vão como "não é feito para crianças".** Assim ficam ligados os comentários, o sininho e o
+  anúncio personalizado, que os vídeos "feitos para crianças" perdem
+  ([ajuda do YouTube](https://support.google.com/youtube/answer/9632097)).
+- Essa marcação é uma **declaração legal** do dono, e o YouTube pode corrigi-la. Para ela continuar verdadeira, os
+  roteiros e títulos falam com adolescentes e adultos:
+  - situações de escola, trabalho, jogo, internet e família vistas por quem tem 13+;
+  - humor de "todo mundo já passou por isso";
+  - nada com cara de conteúdo para criança pequena (cantiga, alfabeto, cores, brinquedo de bebê).
+- Se um vídeo for feito para crianças pequenas, ele precisa ser marcado como tal, vídeo por vídeo
+  ([FTC](https://www.ftc.gov/business-guidance/blog/2019/11/youtube-channel-owners-your-content-directed-children)).
 - TikTok e Instagram são para maiores de 13 anos. A conta do TikTok precisa estar no nome de um adulto (18+).
 - Nunca pedir dado pessoal, foto, endereço ou contato de quem assiste.
 

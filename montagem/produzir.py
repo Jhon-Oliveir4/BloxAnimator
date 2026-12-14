@@ -14,6 +14,16 @@
 
   python montagem/produzir.py tudo EP001 --tomada <gravacao.mp4> [--registro <saida_do_studio.txt>]
       compilar + montar.
+
+  python montagem/produzir.py metricas [--inicio AAAA-MM-DD] [--sem-video]
+      lê as planilhas de metricas/entrada/, analisa e grava em saida/metricas/: relatorio.md (melhorias, tendências,
+      referências e a agenda proposta), para_o_claude.md e videos.csv. Não cria nada para publicar.
+
+  python montagem/produzir.py agenda [--inicio AAAA-MM-DD] [--sem-video]
+      o mesmo, e cria uma pasta por envio em envios/ (vídeo, publicar.txt e publicar.json).
+
+  python montagem/produzir.py publicado envios/<pasta> --id <id do vídeo> [--link <url>]
+      registra em metricas/publicados.json o que foi publicado (título, hashtags, horário e teste usados).
 """
 from __future__ import annotations
 
@@ -29,6 +39,20 @@ import compilar_episodio  # noqa: E402
 import gerar_sons  # noqa: E402
 import montar_short  # noqa: E402
 import obs_controle  # noqa: E402
+
+sys.path.insert(0, os.path.join(RAIZ, "metricas"))
+import agenda as metricas_agenda  # noqa: E402
+import rodar as metricas_rodar  # noqa: E402
+
+
+def metricas(criar_pastas: bool, inicio: str | None, sem_video: bool) -> None:
+    import datetime as dt
+    r = metricas_rodar.rodar(RAIZ, criar_pastas, dt.date.fromisoformat(inicio) if inicio else None, not sem_video)
+    for av in r["avisos"]:
+        print(" aviso:", av)
+    print(f"{r['videos']} vídeos analisados ({r['jovens']} com menos de 48 h ficaram de fora).")
+    print(f"Relatório: {r['relatorio']}\nPara o Claude: {r['claude']}")
+    print(f"Agenda: {len(r['envios'])} envios" + (f", {len(r['pastas'])} pastas criadas em envios/" if r["pastas"] else ""))
 
 
 def compilar(ep: str) -> str:
@@ -68,12 +92,25 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="Produção de um episódio do BloxAnimator", epilog=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("etapa", choices=["sons", "compilar", "gravar", "montar", "tudo"])
+    p.add_argument("etapa", choices=["sons", "compilar", "gravar", "montar", "tudo", "metricas", "agenda", "publicado"])
     p.add_argument("ep", nargs="?", help="ex.: EP001")
     p.add_argument("acao", nargs="?", choices=["iniciar", "parar", "estado"], help="só para 'gravar'")
     p.add_argument("--tomada")
     p.add_argument("--registro")
+    p.add_argument("--inicio", help="primeiro dia da agenda (padrão: amanhã)")
+    p.add_argument("--sem-video", action="store_true", help="planeja também episódios ainda sem vídeo montado")
+    p.add_argument("--id", help="id do vídeo publicado (para 'publicado')")
+    p.add_argument("--link")
     a = p.parse_args()
+    if a.etapa in ("metricas", "agenda"):
+        metricas(a.etapa == "agenda", a.inicio, a.sem_video)
+        return
+    if a.etapa == "publicado":
+        if not a.ep or not a.id:
+            raise SystemExit("Uso: produzir.py publicado envios/<pasta> --id <id do vídeo>")
+        item = metricas_agenda.registrar_publicado(RAIZ, a.ep, a.id, a.link)
+        print(f"Registrado: {item['episodio']} no {item['plataforma']} ({item['horario']})")
+        return
     if a.etapa == "sons":
         pasta = os.path.join(RAIZ, "sons")
         print(f"{gerar_sons.gerar(pasta)} arquivos gerados em {pasta}")

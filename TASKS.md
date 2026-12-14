@@ -4,6 +4,56 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Elenco "Os Blitz", público geral e módulo de métricas, referências e agenda de envios
+
+**Pedido:**
+- Nomes novos para o elenco, mais legais. O dono escolheu a base "Os Blitz" e os nomes Zuko, Tiny, Bubba, Snuffles,
+  Rocket, Wafflez, Pip e Jet.
+- Um módulo para analisar leads, CTR e melhorias que também:
+  - organize os envios por demanda (ex.: 2 vídeos por dia);
+  - escolha os melhores horários, títulos e hashtags;
+  - faça testes;
+  - entregue um relatório de melhorias e tendências;
+  - analise as referências.
+- A publicação é feita pelo Claude no navegador do computador de gravação.
+- **Decisão do dono:** o canal passa a ser de público geral (adolescentes e adultos, o público atual do Roblox), sem
+  mirar em criança pequena, e os vídeos vão como "não é feito para crianças".
+
+**Feito:**
+- **Elenco renomeado em todo o projeto** (guias, `elenco.json`, DEMO, mapa, testes). Família Blitz:
+  - Zuko, Pip e Vexa (os filhos);
+  - Mama Ruby e Papa Bubba;
+  - Vô Jet e Vó Tiny;
+  - Snuffles, o cachorro;
+  - Rocket, o amigo, e Prof. Crank.
+- **Personagem novo:** Wafflez, o gato que rouba a comida, com voz de miado.
+- **Público geral** no README, no CLAUDE.md e no guia 01 (seção 6), com o dado de idade do Roblox (fev. 2026).
+- **`metricas/`:**
+  - leitura de CSV e XLSX em português e inglês;
+  - análise de leads, CTR, gancho, retenção, fórmula do título, hashtags, horário, dia, duração, molde, elenco, testes
+    A/B entre episódios e tendências semanais;
+  - análise das referências;
+  - relatório de melhorias com a prova ao lado de cada uma;
+  - pacote `para_o_claude.md`;
+  - agenda por demanda com pastas de envio prontas e o registro do que foi publicado.
+- **Comandos novos:** `produzir.py metricas | agenda | publicado`.
+- **Dados públicos de 160 vídeos** dos 4 canais de referência em `metricas/referencias.json`, sem descrições nem contatos.
+- Guia 10 e regras no CLAUDE.md.
+
+**Verificado:**
+- 36 testes.
+  - 9 deles são do módulo novo, com dados inventados: leitura de CSV e XLSX, fórmulas, análise completa, vencedor do teste,
+    agenda com 2 por dia, pastas, registro de publicação, marcação "feito para crianças" e vídeo com menos de 48 h.
+- Relatório gerado com as referências reais.
+
+**Não verificado:**
+- Os nomes das colunas de cada plataforma vieram de guias de terceiros. A primeira exportação real pode pedir apelidos
+  novos em `colunas.json`.
+- A publicação pelo navegador ainda não foi feita.
+- As vozes de Wafflez e do resto do elenco ninguém ouviu.
+
+---
+
 ## 14/12/2026 — Biblioteca de sons gerada por script e limpeza deste computador
 
 **Pedido:** "Monte a biblioteca de sons e em seguida limpe os arquivos que estão no local deste computador, deixe tudo no

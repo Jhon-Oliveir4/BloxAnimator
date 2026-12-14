@@ -4,51 +4,51 @@
   "teste": true,
   "semente": 7,
   "titulo": {"texto": "When Dad loses the remote", "destaque": "remote"},
-  "elenco": {"Beto": "Sala_Sofa", "Bea": "Porta_Frente", "Pudim": "Sala_TV"},
+  "elenco": {"Bubba": "Sala_Sofa", "Ruby": "Porta_Frente", "Snuffles": "Sala_TV"},
   "corteCurto": [[0.0, 6.0], [8.5, 12.0]],
   "planos": [
     {"camera": "Sala_Aberto", "dur": 2.0, "clima": "dia_quente", "mover": "empurrar", "quanto": 2.5, "eventos": [
       {"t": 0, "tipo": "som", "som": "ambiente/casa_dia", "ate": 15.0},
       {"t": 0, "tipo": "som", "som": "musica/leve", "ate": 7.2},
-      {"t": 0, "tipo": "anim", "quem": "Beto", "anim": "sentar"},
-      {"t": 0.3, "tipo": "rosto", "quem": "Beto", "rosto": "FELIZ"},
-      {"t": 0.9, "tipo": "fala", "quem": "Beto", "texto": "Movie time!", "perfil": "normal"}
+      {"t": 0, "tipo": "anim", "quem": "Bubba", "anim": "sentar"},
+      {"t": 0.3, "tipo": "rosto", "quem": "Bubba", "rosto": "FELIZ"},
+      {"t": 0.9, "tipo": "fala", "quem": "Bubba", "texto": "Movie time!", "perfil": "normal"}
     ]},
     {"camera": "Sala_Sofa_Close", "dur": 2.2, "fov": 95, "eventos": [
       {"t": 0, "tipo": "som", "som": "impacto/revelacao"},
-      {"t": 0.1, "tipo": "rosto", "quem": "Beto", "rostos": ["NEUTRO", "SUSPEITA", "CHOQUE"], "cada": 0.45},
+      {"t": 0.1, "tipo": "rosto", "quem": "Bubba", "rostos": ["NEUTRO", "SUSPEITA", "CHOQUE"], "cada": 0.45},
       {"t": 1.25, "tipo": "tela", "efeito": "zoom_soco"},
-      {"t": 1.3, "tipo": "fala", "quem": "Beto", "texto": "The remote?!", "perfil": "pergunta"}
+      {"t": 1.3, "tipo": "fala", "quem": "Bubba", "texto": "The remote?!", "perfil": "pergunta"}
     ]},
     {"camera": "Sala_Aberto", "dur": 2.6, "inclinar": 6, "eventos": [
-      {"t": 0, "tipo": "anim", "quem": "Beto", "anim": "levantar"},
-      {"t": 0.4, "tipo": "andar", "quem": "Beto", "para": "Sala_TV", "dur": 1.6, "modo": "correr_de_desenho", "chao": "madeira"},
+      {"t": 0, "tipo": "anim", "quem": "Bubba", "anim": "levantar"},
+      {"t": 0.4, "tipo": "andar", "quem": "Bubba", "para": "Sala_TV", "dur": 1.6, "modo": "correr_de_desenho", "chao": "madeira"},
       {"t": 0.4, "tipo": "tela", "efeito": "linhas", "dur": 1.6},
-      {"t": 2.2, "tipo": "anim", "quem": "Beto", "anim": "tropecar_e_cair", "ancora": "Impacto"},
+      {"t": 2.2, "tipo": "anim", "quem": "Bubba", "anim": "tropecar_e_cair", "ancora": "Impacto"},
       {"t": 2.2, "tipo": "tremor", "nome": "pancada"},
       {"t": 2.2, "tipo": "tela", "efeito": "impacto"},
       {"t": 2.2, "tipo": "texto", "texto": "BONK!"}
     ]},
     {"camera": "Sala_Aberto", "dur": 2.4, "eventos": [
       {"t": 0, "tipo": "silencio", "dur": 0.3},
-      {"t": 0.3, "tipo": "anim", "quem": "Bea", "anim": "ficar_bravo"},
-      {"t": 0.3, "tipo": "rosto", "quem": "Bea", "rosto": "BRAVO"},
-      {"t": 0.5, "tipo": "fala", "quem": "Bea", "texto": "BETO!", "perfil": "grito"},
+      {"t": 0.3, "tipo": "anim", "quem": "Ruby", "anim": "ficar_bravo"},
+      {"t": 0.3, "tipo": "rosto", "quem": "Ruby", "rosto": "BRAVO"},
+      {"t": 0.5, "tipo": "fala", "quem": "Ruby", "texto": "BETO!", "perfil": "grito"},
       {"t": 0.5, "tipo": "tela", "efeito": "clarao"},
       {"t": 0.5, "tipo": "tremor", "nome": "explosao"}
     ]},
     {"camera": "Sala_Sofa_Close", "dur": 2.0, "mover": "recuar", "quanto": 1.5, "eventos": [
-      {"t": 0, "tipo": "anim", "quem": "Pudim", "anim": "pose_de_heroi"},
+      {"t": 0, "tipo": "anim", "quem": "Snuffles", "anim": "pose_de_heroi"},
       {"t": 0.2, "tipo": "tela", "efeito": "raios", "dur": 1.8},
-      {"t": 0.6, "tipo": "fala", "quem": "Pudim", "texto": "uof", "perfil": "normal"}
+      {"t": 0.6, "tipo": "fala", "quem": "Snuffles", "texto": "uof", "perfil": "normal"}
     ]},
     {"camera": "Sala_Aberto", "dur": 1.8, "eventos": [
-      {"t": 0, "tipo": "anim", "quem": "Beto", "anim": "rir"},
-      {"t": 0, "tipo": "rosto", "quem": "Beto", "rosto": "FELIZ"},
-      {"t": 0.2, "tipo": "fala", "quem": "Beto", "texto": "ha ha ha", "perfil": "normal"}
+      {"t": 0, "tipo": "anim", "quem": "Bubba", "anim": "rir"},
+      {"t": 0, "tipo": "rosto", "quem": "Bubba", "rosto": "FELIZ"},
+      {"t": 0.2, "tipo": "fala", "quem": "Bubba", "texto": "ha ha ha", "perfil": "normal"}
     ]},
     {"camera": "Sala_Sofa_Close", "dur": 2.0, "eventos": [
-      {"t": 0, "tipo": "anim", "quem": "Bea", "anim": "lancar_chinelo"},
+      {"t": 0, "tipo": "anim", "quem": "Ruby", "anim": "lancar_chinelo"},
       {"t": 0.3, "tipo": "tremor", "nome": "mao"}
     ]}
   ]

@@ -1,6 +1,6 @@
 # CLAUDE.md — BloxAnimator
 
-Animações curtas em Roblox (TikTok, Reels e Shorts) para o público de 10 a 14 anos. Comece pelo [README.md](README.md). O
+Animações curtas em Roblox (TikTok, Reels e Shorts) para o público geral: adolescentes e adultos, o público atual do Roblox (não mira criança pequena). Comece pelo [README.md](README.md). O
 fluxo de produção está em [docs/08-fluxo-gravacao-e-edicao.md](docs/08-fluxo-gravacao-e-edicao.md) e a instalação do
 computador de gravação em [docs/09-instalacao-pc-de-gravacao.md](docs/09-instalacao-pc-de-gravacao.md).
 
@@ -17,11 +17,22 @@ computador de gravação em [docs/09-instalacao-pc-de-gravacao.md](docs/09-insta
    a regra do compilador.
 7. **Cenário:** por código, só blocos e chão. Objetos, roupas, cabelos e rostos vêm prontos da loja do Roblox, de
    preferência da conta oficial do Roblox. Luz contida: sem neon e com brilho estourado quase nulo.
-8. **Conteúdo seguro para crianças:**
-   - no máximo 3 clarões por segundo, nunca vermelho forte piscando;
-   - nada que a criança possa imitar com perigo;
+8. **Conteúdo dentro das regras das plataformas** (decisão do dono em 14/12/2026: público geral, sem outras restrições):
+   - no máximo 3 clarões por segundo, nunca vermelho forte piscando (proteção contra crise fotossensível);
+   - nada que alguém possa imitar com perigo;
    - ninguém é humilhado pela aparência;
    - nenhuma música com dono.
+
+## Métricas, agenda e publicação (guia 10)
+
+- **Analisar:** `produzir.py metricas`, depois leia `saida/metricas/para_o_claude.md` e escreva o bloco `publicacao` dos
+  roteiros (títulos, descrição, hashtags, pergunta, gancho). **Nunca invente números**: grupo com menos de 3 vídeos é palpite.
+- **Baixar as planilhas** das plataformas no navegador só com o "pode baixar" do dono, para `metricas/entrada/<plataforma>/`.
+- **Publicar** é com o "pode publicar" do dono **para cada lote**: mostre antes a lista (episódio, plataforma, dia, hora,
+  título). Use o agendamento da própria plataforma e, depois de cada envio, rode `produzir.py publicado`.
+- A marcação "feito para crianças" é declaração legal do dono: siga o `plano.json` e nunca mude sem ele pedir.
+- **Referências:** ao atualizar `metricas/referencias.json`, só páginas públicas, sem login; guarde só título,
+  visualizações, data, duração, hashtags e link (nada de descrição ou contato).
 
 ## MCP do Roblox Studio
 
