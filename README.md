@@ -17,6 +17,8 @@ Os vídeos (gravações e exportados) **não** ficam no repositório: ficam em `
 | [docs/06-mapa-das-gravacoes.md](docs/06-mapa-das-gravacoes.md) | Em que segundo de cada gravação está cada cena boa |
 | [docs/07-direitos-e-cuidados.md](docs/07-direitos-e-cuidados.md) | Música, vozes, nome do jogo: o que pode e o que não pode |
 | [docs/08-shorts-de-animacao.md](docs/08-shorts-de-animacao.md) | Shorts de animação (estilo @YourNoobDude, @Mashles27, @StreenMann, @v1tin): pesquisa, formato, roteiro e procedimento |
+| [docs/09-elenco.md](docs/09-elenco.md) | A Família Tuti: personagens, peças-assinatura, rostos e vozes em bipes |
+| [docs/10-roteiros.md](docs/10-roteiros.md) | Decupagem das referências, de onde vêm as ideias, modelo de roteiro e 3 episódios de 1 minuto prontos |
 | [LEIA-ME.md](LEIA-ME.md) | Mapa das pastas no PC |
 
 ## Pastas

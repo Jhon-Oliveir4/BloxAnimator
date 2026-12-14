@@ -209,7 +209,7 @@ Para o **compilado do TikTok**: 3 ou 4 avulsos do mesmo tema, com o título troc
 
 ## 8. Próximas etapas
 
-1. Definir o elenco: nomes, roupas, cores, timbre de bipe e "jeito de reagir" de cada um.
+1. ~~Definir o elenco~~: feito em [09-elenco.md](09-elenco.md); roteiros em [10-roteiros.md](10-roteiros.md).
 2. Montar o estúdio de shorts no Studio: a casa, o elenco, o diretor de cena, as câmeras e a biblioteca de reações.
 3. Adaptar a montagem: um `montar_short.py` em cima do `montar_v3.py` (tela cheia, título fixo, compilado).
 4. Episódio piloto: 3 avulsos e 1 compilado, conferidos pela lista da seção 4.5.
