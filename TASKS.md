@@ -4,6 +4,32 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — MCP conferido e place de gravação montado
+
+**Pedido:** "Abri o place no Studio, verifique o MCP e faça as configurações."
+
+**Feito (pelo MCP, no place aberto, ainda sem nome):**
+- `Baseplate` apagado (guia 07, seção 1).
+- Em `ServerStorage`: `ConstruirMapa`, `BloxAnimator.Diretor`, `BloxAnimator.Claquete`, a pasta `BloxAnimator_Modelos` e
+  `BloxAnimator_Episodios` com `EP000` e `DEMO` (compilados agora).
+- `ServerScriptService.RodarEpisodio`. O atributo `BloxEpisodio` ficou vazio, então o Play não roda nada.
+- `ConstruirMapa.Construir()` rodou: 657 peças, 37 marcas, 112 lugares; 82 objetos da conta Roblox entraram e 30 lugares
+  ficaram vazios (caixa azul).
+
+**Verificado:**
+- `print(workspace.Name)` pelo MCP devolveu `Workspace`.
+- O MCP roda Luau, lê a Saída, tira foto da tela do Studio e coloca modelos da loja.
+- O MCP **não** lê nem muda `Lighting.Technology` (falta a permissão "RobloxScript").
+- Foto da sala da casa conferida.
+
+**Pendente (com o dono):**
+- Salvar o place pela primeira vez: File → Save to File, com o nome `BloxAnimator - Mapa`.
+- Lighting → Technology → Future, à mão.
+- File → Studio Settings → Rendering → Editor Quality Level 21.
+- Preencher os 30 lugares vazios e rodar o EP000.
+
+---
+
 ## 14/12/2026 — Instalação do computador de gravação (guia 09)
 
 **Pedido:** "Verifique o meu repositório e instale as especificações e programas necessários."

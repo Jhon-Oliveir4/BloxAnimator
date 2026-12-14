@@ -165,7 +165,7 @@ Preencha ao instalar. Atualizar qualquer item pede um novo teste de sincronia (o
 | FFmpeg | 9.1 (full_build) | 14/12/2026 | já estava instalado |
 | OBS Studio | 33.0.3 | 14/12/2026 | já estava instalado; perfil "Shorts Vertical" instalado pelo script |
 | Roblox Studio | 0.750.0.7502041 | 14/12/2026 | já estava instalado |
-| MCP do Studio (ferramentas que apareceram) | | | |
+| MCP do Studio (ferramentas que apareceram) | o que vem no Studio 0.750 | 14/12/2026 | roda Luau, lê a Saída, Play/Stop, foto da tela, salvar, colocar e buscar modelo da loja; não mexe em `Lighting.Technology` |
 | Blender | 5.3.1 | 14/12/2026 | winget `BlenderFoundation.Blender` |
 | Plugin do Cautioned (Studio e Blender) | | | |
 | Apex Animator (se usar) | | | |
