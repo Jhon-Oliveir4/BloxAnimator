@@ -190,6 +190,8 @@ local function montarAtor(nome: string, ficha: Ficha, onde: CFrame): Model
 	rosto.Parent = cabeca
 	local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart
 	raiz.Anchored = true
+	-- O modelo nasce com PrimaryPart = Head; o plugin do Cautioned pede a raiz para exportar o rig R6.
+	modelo.PrimaryPart = raiz
 	if ficha.escala then
 		modelo:ScaleTo(ficha.escala)
 	end

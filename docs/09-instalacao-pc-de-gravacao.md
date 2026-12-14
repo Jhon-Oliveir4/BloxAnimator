@@ -167,7 +167,8 @@ Preencha ao instalar. Atualizar qualquer item pede um novo teste de sincronia (o
 | Roblox Studio | 0.750.0.7502041 | 14/12/2026 | já estava instalado; place em `Documentos\BloxAnimator\BloxAnimator - Mapa.rbxl`; Editor Quality Level 21; sem "Technology": LightingStyle Realistic + PrioritizeLightingQuality |
 | MCP do Studio (ferramentas que apareceram) | o que vem no Studio 0.750 | 14/12/2026 | roda Luau, lê a Saída, Play/Stop, foto da tela, salvar, colocar e buscar modelo da loja; não mexe em `Lighting.Technology` |
 | Blender | 5.3.1 | 14/12/2026 | winget `BlenderFoundation.Blender` |
-| Plugin do Cautioned (Studio e Blender) | | | |
+| Plugin do Cautioned, parte do Blender | 3.1.3 (RBXMonkey) | 14/12/2026 | zip `rbx_anims_v3.1.3.zip` da página de versões do GitHub, sha256 `83b4d296…7a9f2f` conferido; instalado com `blender --command extension install-file -r user_default -e`; liga sem erro e mostra o painel "RBXMonkey" |
+| Plugin do Cautioned, parte do Studio | item 16708835782 (atualizado na loja em 09/10/2026) | 14/12/2026 | o dono pôs no inventário pela loja (conta "CAUTlONED", a mesma do README oficial); instalado pela Caixa de ferramentas → Inventário → Meus plugins; falta conferir a ligação pela porta 31337 |
 | Apex Animator (se usar) | | | |
 
 ---

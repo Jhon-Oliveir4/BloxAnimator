@@ -236,12 +236,46 @@ publicar" ainda precisa ser confirmada no computador de gravação.
     projeto (nada com telemetria);
   - o script direto no Blender faz o mesmo sem isso.
 
+### O que as referências fazem no movimento (estudo quadro a quadro, 14/12/2026)
+
+Vídeos vistos (o mais visto de cada canal): @Mashles27 "Cold at night" (44 s), @YourNoobDude "pet poop" (24 s),
+@StreenMann "Let Bro Eat His Beans" (17 s) e @v1tin "proibido sentar" (142 s). Para cada um, uma folha do vídeo inteiro
+e trechos com um quadro a cada 0,2 a 0,25 s.
+
+**A regra geral é pose a pose:** o corpo **estala** para a pose nova em 2 a 4 quadros (0,07 a 0,13 s) e **segura** de
+0,3 a 1,2 s. Não há movimento lento e contínuo de corpo inteiro. A vida durante a pausa vem de um tremor pequeno, da troca
+de rosto e da câmera.
+
+| O que | Como aparece | Exemplo |
+|---|---|---|
+| **Pose extrema de R6** | braços retos para cima (180°), em T bem aberto para gritar, as duas mãos na cabeça, deitado no chão de braços abertos | StreenMann: birra de braços abertos em cima da mesa; Mashles27: mãos na cabeça |
+| **Tremor na pausa** | a pose fica parada, mas a cabeça ou as mãos tremem 2 a 5°, várias vezes por segundo | YourNoobDude: o pai treme a cabeça antes de explodir; Mashles27: mãos tremendo na cabeça |
+| **Corrida de desenho** | tronco inclinado 25 a 40° para a frente, braços se debatendo à frente, pernas bem abertas, ciclo rápido | YourNoobDude: o pai correndo pela casa |
+| **Troca de rosto** | instantânea, no corte ou junto com o estalo da pose; o corpo reforça com uma pose grande | os quatro canais |
+| **Objeto vira piada** | o acessório cai e revela a careca; o prato e a comida voam girando na direção da câmera; o objeto acerta a câmera e a tela borra | Mashles27 (cabelo cai), YourNoobDude (prato), StreenMann (pizza e hambúrguer) |
+| **Deitado e sentado** | muito tempo no chão, na cama, debaixo do cobertor, só a cabeça para fora | Mashles27: a festa do pijama inteira |
+| **Personagem em cima do móvel** | a birra acontece de pé em cima da mesa, com a comida voando em volta | StreenMann |
+| **Diálogo calmo** (v1tin) | pouco movimento de corpo; quem leva a cena é o corte em ombro e close, com um gesto por fala | v1tin |
+
+**Ritmo dos cortes:** cerca de 1 s no StreenMann, 1,5 s no YourNoobDude e no Mashles27, e 2 a 4 s no v1tin, que é narrado.
+
+**O que não copiar:** a piada com arma do YourNoobDude (o canal é infantil, então nada de arma) e as roupas de personagens
+de anime e de outras marcas que aparecem no v1tin.
+
+**Receita para animar no Blender** (30 quadros por segundo):
+1. Escrever as poses-chave primeiro, sempre extremas: se a pose não se lê como silhueta, não serve.
+2. Entre duas poses: 2 a 4 quadros de transição, com 1 a 2 quadros passando do ponto (5 a 10°) e voltando.
+3. Segurar cada pose de 10 a 36 quadros, com um tremor de 2 a 5° na cabeça ou nas mãos quando a emoção é forte.
+4. Antecipação de 3 a 5 quadros antes de cada estalo grande (o braço desce antes de subir).
+5. Marcar no roteiro o quadro do estalo: é ali que entram a troca de rosto, o som, o efeito e o corte.
+
 **Princípios de animação** (valem para todo personagem):
 - **Antecipação:** antes de correr, o corpo vai um pouco para trás (4 a 6 quadros).
 - **Exagero:** o susto é um pulo de meio corpo, não um passo atrás.
 - **Estica e encolhe:** o bloco do corpo encolhe ao aterrissar e estica no pulo (2 a 4 quadros, 10 a 15 %).
 - **Continuação:** pompom, capa, bigode, orelhas e lenço do Snuffles continuam se mexendo depois que o corpo para (molas `spr`).
-- **Pausa na pose:** toda pose importante fica parada de 6 a 12 quadros, para dar tempo de ler.
+- **Pausa na pose:** toda pose importante fica parada pelo menos 6 a 12 quadros, para dar tempo de ler. Nas reações, segura
+  até 36 quadros (veja o estudo acima).
 - **Arcos:** braço e cabeça se movem em curva, nunca em linha reta.
 - **Respiração e piscada:** personagem parado nunca fica congelado (respira a cada 3 s, pisca a cada 2 a 5 s).
 

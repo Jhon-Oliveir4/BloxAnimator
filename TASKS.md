@@ -4,6 +4,66 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Plugin do Cautioned instalado no Blender e no Studio
+
+**Pedido:** "Pode instalar" (o plugin do Blender para fazer as animações do DEMO).
+
+**Feito:**
+- Baixei o `rbx_anims_v3.1.3.zip` da página de versões do GitHub. A versão é a que os guias 04 e 09 fixam.
+- O sha256 bate com o publicado. Li o manifesto e procurei acessos de rede no código: só endereços do Roblox
+  (login OAuth do Roblox e download de malhas) e o localhost. Nada de telemetria.
+- Instalei pela linha de comando do Blender 5.3.1, no repositório de extensões do usuário.
+- Conferi o item 16708835782 da loja: é o mesmo que o README oficial indica. O dono aparece como "CAUTlONED"
+  (com "l" minúsculo), que é a conta do autor.
+- Versões anotadas no guia 09, seção 7.
+
+**Verificado:** o Blender rodado em segundo plano mostra a extensão ligada e carregada, o painel "RBXMonkey" e a
+biblioteca de compressão (`backports.zstd`) funcionando.
+
+**Studio:** o dono pôs o item no inventário pela loja. O Claude instalou no Studio pela Caixa de ferramentas
+(Inventário → Meus plugins → Instalar). A pasta `InstalledPlugins\16708835782` apareceu.
+
+**Rig do Bubba no Blender (mesma rodada):**
+- A exportação nova do plugin (.rbxm) exige login do Roblox dentro do Blender, porque baixa as malhas da loja. Ela não
+  foi usada: o login é do dono.
+- Usada a exportação antiga, em .obj: os dados do esqueleto vão dentro do arquivo e não precisa de login.
+- O plugin lê a peça principal do modelo. O `CreateHumanoidModelFromDescription` deixa a cabeça como peça principal, e
+  assim o esqueleto saía só com a cabeça. Agora `MontarElenco` põe a `HumanoidRootPart`, e no place os três já estão
+  assim.
+- O "Center Rig" do plugin leva o boneco para a origem. Depois de exportar: Clean Meta Parts e o Bubba de volta à marca.
+- No Blender saíram 9 ossos: raiz, tronco, cabeça, braços, pernas, bigode e cabelo.
+
+**Estudo das referências (pedido do dono: "veja como as referências animam e o estilo de câmera, ângulos, tipos de
+animações e VFX"):**
+- O vídeo mais visto de cada um dos 4 canais, quadro a quadro.
+- O resultado está no guia 04, seção 6 ("O que as referências fazem no movimento"), e no guia 05, seção 2 (câmera e
+  efeitos).
+- Em resumo: pose a pose, com estalo em 2 a 4 quadros e pausa de 0,3 a 1,2 s com tremor; poses extremas de R6;
+  câmera baixa com objeto enorme na frente; transição por clarão; aura de energia.
+
+**Animação de teste "Bubba_Bravo"** (2,4 s, feita por script no Blender, no estilo do estudo):
+- Antecipação, estalo para os braços em V com a cabeça para trás, pausa tremendo e pisada com o corpo inclinado.
+- Achado: no R6 a junta do ombro fica na borda do tronco. Por isso, braço "reto para cima" é por volta de 145°; com 180°
+  o braço tapa a cabeça.
+- As poses foram conferidas por render. O servidor do Blender entrega a animação (10 KB, 73 quadros a 30 fps).
+
+**Ida e volta funcionando:**
+- O dono permitiu a rede do plugin, só para `localhost:31337`.
+- Pelo Blender Sync, o plugin achou o esqueleto do Bubba e importou a animação: 56 quadros-chave e 2,4 s.
+- Salva como KeyframeSequence, movida para `ServerStorage.BloxAnimator_Animacoes.Bubba_Bravo`, com `Loop = false`.
+- Tocada no Play com `KeyframeSequenceProvider:RegisterKeyframeSequence`, como o Diretor faz, **sem publicar nada**.
+- Fotos pelo MCP aos 0,5 s (braços em V) e aos 1,55 s (perna levantada, corpo inclinado): as poses saíram iguais às
+  do Blender.
+- O `MontarElenco` do place foi atualizado com a mesma troca de peça principal. Place salvo.
+- Os scripts do fluxo estão em `animacoes/blender/`, com um `LEIAME.md` do passo a passo.
+
+**Pendente:**
+- Animar as ações do DEMO com esse fluxo e rodar o DEMO no Run (F8).
+- O Blender aberto pelo Claude fica ligado com o servidor até o fim da sessão.
+- Montar o rig R6 dos personagens no Blender e fazer as animações do DEMO.
+
+---
+
 ## 14/12/2026 — Elenco do DEMO montado: Bubba, Ruby e Snuffles com rostos de desenho
 
 **Pedido:** puxar da loja do Roblox rostos de expressão exagerada iguais aos dos vídeos de referência, sem os

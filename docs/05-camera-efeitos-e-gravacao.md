@@ -41,8 +41,29 @@ Folhas de quadros revistas: @v1tin (vídeo de 148 s) e @YourNoobDude (vídeo de 
   - tela verde inteira (o cheiro) e clarão amarelo e branco (a explosão) no final.
 - **Brilho e luz** (@v1tin): bola rosa brilhante (o coração), fundo desfocado nos closes e cor da cena mudando com a hora
   (dia quente, noite roxa e vermelha).
+**Estudo de 14/12/2026 com os 4 canais** (o vídeo mais visto de cada um, quadro a quadro; o movimento do corpo está no
+[04-sonoplastia-e-animacao.md](04-sonoplastia-e-animacao.md), seção 6):
+- **Câmera baixa, quase no chão**, é o ângulo mais comum nos quatro canais. De cima para baixo, só na derrota.
+- **Objeto enorme em primeiro plano** com lente grande-angular: o cachorro, a pizza, a mão do personagem em ponto de vista,
+  o pé chutando a câmera. A cena acontece atrás dele.
+- **Câmera na mão seguindo a corrida**, baixa e inclinada (YourNoobDude).
+- **Aproximação lenta durante a pose segurada:** a câmera avança enquanto o personagem grita parado (StreenMann).
+- **Transição por clarão:** 2 a 3 quadros brancos ou ciano entre dois planos, no lugar do corte seco, no momento do golpe
+  (YourNoobDude e StreenMann).
+- **Objeto acerta a câmera:** o prato voa girando, bate na lente e a imagem borra antes do corte.
+- **Ombro e close alternados** nas conversas do v1tin, com movimento lento de câmera.
+
+**Efeitos vistos no estudo:**
+- **Aura de energia azul** subindo em volta do personagem na birra, por 1 a 1,5 s, com a câmera parada ou avançando
+  devagar (StreenMann): ParticleEmitter + Beam no Studio.
+- **Fundo vermelho radial** atrás do personagem na raiva (StreenMann): na montagem.
+- **Mundo sem cor e personagens coloridos** (StreenMann): ColorCorrection com pouca saturação e os personagens destacados.
+  Testar antes de usar, porque pode apagar a casa toda.
+- **Nuvem branca de brilho** quando algo aparece ou some (v1tin): ParticleEmitter.
+- **Faíscas de impacto** e **borrão de movimento** nos golpes.
+
 - **Legendas:**
-  - a frase do vídeo fica fixa no alto, branca com uma palavra em vermelho (@YourNoobDude);
+  - a frase do vídeo fica fixa no alto, branca com uma palavra em vermelho (@YourNoobDude e @StreenMann);
   - as falas vêm entre aspas, na parte de baixo, em ciano;
   - no @v1tin, uma palavra por vez, no meio da tela.
 
