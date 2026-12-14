@@ -297,6 +297,38 @@ aterrissar, escorregar e cair, sentar, levantar, deitar, dormir, apontar, dar de
 comemorar, pulo de susto, se esconder, perseguir, carregar poder, pose de herói, lançar o chinelo, tricotar, mexer no
 celular. Cada uma com marcadores de som (`Pe_E`, `Pe_D`, `Aterrissa`, `Impacto`, `Palma`).
 
+### O corpo sai do lugar e nada atravessa (2ª rodada do estudo e 1º DEMO animado, 14/12/2026)
+
+Pedido do dono: "os personagens continuam no mesmo lugar e os membros estão atravessando". O que as referências fazem
+e o que passou a valer:
+
+- **Deslocamento:**
+  - Nas referências o personagem atravessa o cenário: sai pela porta, corre na direção da câmera, cai de cara no chão
+    (corpo todo deitado) e fica lá.
+  - Aqui: o `andar` leva a `HumanoidRootPart` de marca a marca. A animação do Blender também anda (a `raiz`): sentar
+    recua 0,85 e desce 0,55 até o assento; a queda leva o corpo 2,4 studs à frente e até o chão.
+  - A última pose fica segurada até a próxima ação. A ação seguinte começa na mesma pose e no mesmo lugar (a risada do
+    Bubba começa deitado onde ele caiu).
+- **Membros fora do corpo:**
+  - Andando ou correndo, os braços balançam abertos, longe do corpo (±40 a 70 graus). Braço cruzado vai à frente do
+    peito, nunca por dentro.
+  - No R6 o ombro gira na borda do tronco: braço para cima vai à frente da cabeça, e o T do grito fica um pouco abaixo da
+    horizontal (84 graus).
+  - O `conferir.py` acha membro atravessando e pé dentro do chão quadro a quadro.
+- **Corrida de desenho:** tronco 26 graus para a frente e passada de 40 graus para cada lado. Com 58 graus o corpo desce
+  0,7 stud e, no vídeo, parece sentado no ar (1º ensaio).
+- **Rosto:**
+  - A troca de rosto vem no corte ou no estalo da pose.
+  - Durante uma pose segurada de 1 a 2 s, as referências piscam ou mexem a boca uma vez e o corpo balança pouco.
+  - Os rostos do DEMO trocam a 0,45 s, no padrão.
+  - A piscada no meio da pose segurada **ainda não está feita**. O rosto `DORMINDO` do kit tem os olhos fechados e pode
+    servir de piscada (2 a 3 quadros); ninguém testou ainda.
+- **Câmera e quadro vertical:**
+  - O vídeo final é vertical (9:16). Uma câmera aberta na sala perde quem sai pelo lado.
+  - No DEMO, a corrida é vista do canto da TV: o Bubba vem na direção da lente e cai perto dela, como o prato que voa
+    para a câmera nas referências.
+  - O Snuffles vira para a câmera no corte (`posicionar` no começo do plano), sem que se veja o giro.
+
 ---
 
 ## 7. Lista de conferência do som (antes de publicar)

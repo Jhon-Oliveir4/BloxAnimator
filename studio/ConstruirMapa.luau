@@ -1057,6 +1057,16 @@ local function construirCasa(pai, O, marcas, lugares)
 	-- Marcas de ator.
 	ator(marcas, "Sala_Sofa", O, Vector3.new(-5, 0.1, -2.9), Vector3.new(-5, 0.1, -14))
 	ator(marcas, "Sala_TV", O, Vector3.new(-10.8, 0.1, -13), Vector3.new(-5, 0.1, -3))
+	-- Entre a mesa de centro e a poltrona, olhando para o canto da TV (a mesma direção de quem vem correndo do sofá):
+	-- espaço para cair de cara sem bater em nada.
+	ator(marcas, "Sala_Tapete", O, Vector3.new(-9.8, 0.1, -8.4), Vector3.new(-13.1, 0.1, -12.15))
+	-- O Snuffles vira para a câmera no corte (Ator_Sala_TV_Heroi) e é visto de baixo, pelo lado da TV: quem cai no
+	-- tapete fica fora do quadro vertical.
+	ator(marcas, "Sala_TV_Heroi", O, Vector3.new(-10.8, 0.1, -13), Vector3.new(-6.3, 0.1, -13))
+	camera(marcas, "Sala_TV_DeBaixo", O, Vector3.new(-6.6, 0.9, -13.0), Vector3.new(-10.8, 1.9, -13), 60)
+	-- Do canto da TV olhando o sofá: quem corre do sofá para o tapete vem na direção da lente e cai perto dela.
+	camera(marcas, "Sala_Corrida", O, Vector3.new(-14.5, 4.0, -13.5), Vector3.new(-8, 1.0, -6), 60)
+	camera(marcas, "Porta_Close", O, Vector3.new(-9.6, 4.4, 7.4), Vector3.new(-12, 4.1, 12.5), 50)
 	ator(marcas, "Cozinha_Geladeira", O, Vector3.new(16.6, 0.1, -2.2), Vector3.new(21, 0.1, -2.2))
 	ator(marcas, "Cozinha_Mesa", O, Vector3.new(11.5, 0.1, -1.6), Vector3.new(11.5, 0.1, -6.6))
 	ator(marcas, "Hall_PeDaEscada", O, Vector3.new(4, 0.1, 13), Vector3.new(20, 0.1, 13))

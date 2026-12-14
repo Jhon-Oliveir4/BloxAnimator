@@ -4,6 +4,66 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — DEMO animado: o corpo sai do lugar e nada atravessa
+
+**Pedido:** "os personagens continuam no mesmo lugar e os membros estão atravessando, verifique como as animações são
+feitas pelas referências [...] e em seguida comece a demo". Depois: "Estou identificando frames com apenas um fundo
+verde, isso não é para ficar na animação".
+
+**Feito:**
+- **Estudo:** 2ª rodada quadro a quadro (deslocamento, braços longe do corpo, rostos). O resultado está no guia 04,
+  seção 6 ("O corpo sai do lugar e nada atravessa").
+- **Ferramentas novas em `animacoes/blender/`:**
+  - `r6.py`: poses com nomes do corpo; raiz que anda; `apoiar` (pé no chão); `corrigir_chao`; `conferir`.
+  - `conferir.py`: acha membro atravessando e pé dentro do chão.
+  - `acoes_demo.py`: as 8 ações do DEMO.
+  - `exportar_para_studio.py`: o conversor do próprio plugin, gravando em JSON.
+  - `render_quadros.py`: agora renderiza também de lado.
+- **`studio/ImportarAnimacao.luau` (novo):** monta a KeyframeSequence a partir do JSON, sem clicar no plugin.
+- **`studio/Diretor.luau`:**
+  - uma KeyframeSequence `<Personagem>_<ação>` substitui a ação da biblioteca (o roteiro não muda);
+  - o ciclo de passos toca em laço no `andar`;
+  - a última pose fica segurada (quem caiu fica no chão);
+  - `Preparar()` põe câmera, clima e atores no 1º plano antes de qualquer espera;
+  - em Play, publica a câmera nos atributos `BloxCameraCF`/`BloxCameraFOV`.
+- **`studio/RodarEpisodio.server.luau`:** chama `Preparar()` antes da espera; o atributo `BloxEsperarAntes` aumenta a
+  espera, para o Claude ligar a gravação de ensaio.
+- **Marcas novas** (`ConstruirMapa.luau` e place):
+  - `Ator_Sala_Tapete`: onde o Bubba cai, fora do caminho da mesa e do Snuffles.
+  - `Ator_Sala_TV_Heroi`: o Snuffles virado para a câmera.
+  - `Camera_Sala_Corrida`: do canto da TV; a corrida vem na direção da lente.
+  - `Camera_Sala_TV_DeBaixo`: o Snuffles visto de baixo.
+  - `Camera_Porta_Close`: a Ruby na porta.
+- **`episodios/DEMO.json`:**
+  - a corrida vai ao `Sala_Tapete`;
+  - câmeras novas nos planos 3 a 7;
+  - close do sofá com FOV 60, empurrando a câmera;
+  - o Snuffles vira para a câmera no plano 5.
+  - Os tempos e as marcas de som não mudaram.
+- **No place:** as 8 animações em `ServerStorage.BloxAnimator_Animacoes` (Bubba: sentar, levantar,
+  correr_de_desenho, tropecar_e_cair, rir; Ruby: ficar_bravo, lancar_chinelo; Snuffles: pose_de_heroi).
+
+**Verificado:**
+- `conferir.py` nas 8 ações: nada atravessa e nada entra no chão. A exceção é o T do grito da Ruby, em que o braço
+  encosta 0,06 stud no ombro.
+- 5 ensaios do DEMO em Play no Studio, gravados pelo MCP: 35 eventos, nenhuma falta, nenhum tranco.
+- No último ensaio:
+  - nenhum quadro com fundo verde: a sala aparece desde o 1º quadro, com o clima certo (conferido por cor, quadro a
+    quadro);
+  - o corte de 15,4 s entre as duas claquetes não tem quadro verde nem claquete.
+- Testes: 36 OK.
+
+**De onde vinham os quadros verdes:** o Play já mostrava o mundo enquanto o episódio esperava para começar, e a câmera só
+ia para a sala na largada. Na montagem, o vídeo começa depois da claquete. Mesmo assim, agora a câmera já está no 1º
+plano desde o primeiro quadro.
+
+**Pendente:**
+- Gravar de verdade em Run (F8) com o OBS, em 9:16. Os ensaios foram em Play, numa janela larga, e cortados ao meio.
+- Os efeitos de tela, os sons e o chinelo voando são da montagem e ainda não existem no ensaio.
+- A piscada nas poses seguradas ainda não foi feita.
+
+---
+
 ## 14/12/2026 — Plugin do Cautioned instalado no Blender e no Studio
 
 **Pedido:** "Pode instalar" (o plugin do Blender para fazer as animações do DEMO).
