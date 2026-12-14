@@ -4,6 +4,42 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Place salvo, iluminação, qualidade e móveis da casa
+
+**Pedido:** "Pode configurar tudo, inclusive a mobília da casa está bagunçada e a iluminação precisa de configurações.
+Salvar place, mudar iluminação, pôr a qualidade da imagem no máximo."
+
+**Feito:**
+- Place salvo em `Documentos\BloxAnimator\BloxAnimator - Mapa.rbxl` (Arquivo → Salvar em arquivo, pela tela).
+- Qualidade do editor no nível 21 (`settings().Rendering.EditQualityLevel`, aparece "Q21" no Studio).
+- Iluminação:
+  - o Studio atual não tem mais `Lighting.Technology`; o equivalente ao "Future" é `LightingStyle = Realistic` com
+    `PrioritizeLightingQuality` ligado;
+  - apagados os efeitos que o place novo traz (`Atmosphere`, `Bloom`, `SunRays`, `DepthOfField`), que somavam com os `BA_*`
+    (duas atmosferas e dois blooms);
+  - luz dos cômodos de dia de 0,45 para 0,8 (`dia_quente`, `imaginacao`, `estudio`): a sala de aula estava escura.
+- Móveis: o "sofá" era uma poltrona e a "escrivaninha" um balcão com caixa registradora (achados pelo nome nos pacotes).
+  Foram escolhidos na loja (grátis) e guardados em `ServerStorage.BloxAnimator_Modelos`:
+  - casa: Sofa 92982306408227, TV 81315210701182, Tapete 72891642407303, Roteador 956230491, Geladeira 129084433849097,
+    Fogao 77363616100374, MesaJantar 85705043787523, Cama 15495153644, Escrivaninha 1460480546 (`ManterTamanho`);
+  - quintal e rua: CasinhaCachorro 110522270152316, Balanco 137754462837017, Varal 4626280898, CasaVizinha 91447454268215;
+  - escola: Armarios 15153384763, Carteira 100136976689828, MesaProfessor 132083867810714, CestaBasquete 829830744;
+  - imaginação: Cristal 106240494914182, ArvoreMagica 10708975544, Castelo 13501370656 (torre; os castelos inteiros
+    passavam de 300 peças).
+- `ConstruirMapa.luau`: caixas do sofá, da mesa da cozinha e das camas no tamanho de um R6; iluminação nova; efeitos
+  padrão apagados.
+
+**Verificado (fotos pelo MCP):** sala, cozinha, quarto, quintal, sala de aula e ilha da imaginação. Os 112 lugares
+preenchidos, nenhuma caixa azul. O place salvo.
+
+**Não verificado:**
+- As marcas de câmera no enquadramento em pé (2160×3840) e o Play.
+- Os modelos da loja não são da conta Roblox: foram escolhidos pelo nome e tamanho, sem olhar cada um de perto. A TV traz
+  a marca "LG" no nome do modelo; falta ver se aparece na tela.
+- A cama ficou baixa (modelo de colchão baixo) e a escrivaninha está sem cadeira.
+
+---
+
 ## 14/12/2026 — MCP conferido e place de gravação montado
 
 **Pedido:** "Abri o place no Studio, verifique o MCP e faça as configurações."

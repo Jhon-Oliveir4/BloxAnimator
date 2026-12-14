@@ -455,19 +455,20 @@ local function construirCasa(pai, O, marcas, lugares)
 	luz(luzes, "Luz_HallCima", O, Vector3.new(12, TOPO - 0.4, 4))
 
 	-- Objetos de dentro (a maioria sem modelo da conta Roblox: ficam como lugar até você escolher na Toolbox).
-	lugar(lugares, "Sofa", O, Vector3.new(-10, 1.75, 10), Vector3.new(10, 3.5, 4), "Sofa", 180)
+	-- Caixas no tamanho de um R6 (5 studs de altura): sofá fundo o bastante, cama que cabe o corpo, mesa com cadeiras.
+	lugar(lugares, "Sofa", O, Vector3.new(-10, 1.8, 10), Vector3.new(10, 3.6, 5.2), "Sofa", 180)
 	lugar(lugares, "TV", O, Vector3.new(-10, 3, -14.5), Vector3.new(8, 6, 1.5), "TV")
 	lugar(lugares, "Tapete", O, Vector3.new(-10, 0.1, 0), Vector3.new(12, 0.2, 8), "Tapete")
 	lugar(lugares, "Roteador", O, Vector3.new(-20.5, 3.5, -10), Vector3.new(1, 1, 1.5), "Roteador")
 	lugar(lugares, "Vaso_Sala", O, Vector3.new(-19.5, 2.3, 13.5), Vector3.new(2.4, 4.6, 2.2), "Vaso")
 	lugar(lugares, "Geladeira", O, Vector3.new(20, 4.5, -14), Vector3.new(4, 9, 3.5), "Geladeira")
 	lugar(lugares, "Fogao", O, Vector3.new(14, 2, -14.5), Vector3.new(4, 4, 3), "Fogao")
-	lugar(lugares, "Mesa_Cozinha", O, Vector3.new(11, 1.75, -6), Vector3.new(8, 3.5, 5), "MesaJantar")
+	lugar(lugares, "Mesa_Cozinha", O, Vector3.new(11, 2.5, -6), Vector3.new(8, 5, 8), "MesaJantar")
 	lugar(lugares, "Vaso_Hall", O, Vector3.new(20, 1.4, 2), Vector3.new(2, 2.8, 2), "Arbusto")
-	lugar(lugares, "Cama_Pipo", O, Vector3.new(-18, A2 + 1.4, -10), Vector3.new(5, 2.4, 8), "Cama")
-	lugar(lugares, "Cama_Zuzu", O, Vector3.new(-18, A2 + 1.4, 8), Vector3.new(5, 2.4, 8), "Cama")
+	lugar(lugares, "Cama_Pipo", O, Vector3.new(-18, A2 + 1.75, -10), Vector3.new(5, 3.5, 8), "Cama")
+	lugar(lugares, "Cama_Zuzu", O, Vector3.new(-18, A2 + 1.75, 8), Vector3.new(5, 3.5, 8), "Cama")
 	lugar(lugares, "Escrivaninha_Pipo", O, Vector3.new(-4, A2 + 2, -14.5), Vector3.new(6, 4, 3), "Escrivaninha")
-	lugar(lugares, "Cama_Kika", O, Vector3.new(18, A2 + 1.4, -10), Vector3.new(5, 2.4, 8), "Cama")
+	lugar(lugares, "Cama_Kika", O, Vector3.new(18, A2 + 1.75, -10), Vector3.new(5, 3.5, 8), "Cama")
 	lugar(lugares, "Caixa_Hall_1", O, Vector3.new(17, A2 + 1.3, 6), Vector3.new(2.2, 2.2, 2.2), "CaixaPapelao", 15)
 	lugar(lugares, "Caixa_Hall_2", O, Vector3.new(19.5, A2 + 1, 7.5), Vector3.new(1.6, 1.6, 1.6), "CaixaPapelao", -20)
 
@@ -1199,7 +1200,7 @@ local CLIMAS = {
 		Decaimento = rgb(120, 164, 224),
 		Raios = 0.035,
 		Nuvens = 0.55,
-		luzes = { Casa = 0.45, Rua = 0, Tocha = 0.6 },
+		luzes = { Casa = 0.8, Rua = 0, Tocha = 0.6 },
 	},
 	madrugada_azul = {
 		ClockTime = 6.1,
@@ -1256,7 +1257,7 @@ local CLIMAS = {
 		Decaimento = rgb(150, 120, 220),
 		Raios = 0.06,
 		Nuvens = 0.6,
-		luzes = { Casa = 0.45, Rua = 0, Tocha = 1 },
+		luzes = { Casa = 0.8, Rua = 0, Tocha = 1 },
 	},
 	estudio = {
 		ClockTime = 12,
@@ -1275,7 +1276,7 @@ local CLIMAS = {
 		Decaimento = rgb(220, 220, 220),
 		Raios = 0,
 		Nuvens = 0.3,
-		luzes = { Casa = 0.45, Rua = 0, Tocha = 0.6 },
+		luzes = { Casa = 0.8, Rua = 0, Tocha = 0.6 },
 	},
 }
 M.Climas = CLIMAS
@@ -1318,10 +1319,24 @@ end
 function M.Clima(nome)
 	local c = CLIMAS[nome]
 	assert(c, "Clima desconhecido: " .. tostring(nome))
-	-- A iluminação "Future" é a mais bonita; alguns contextos não deixam script mudar: aí troque à mão em Lighting.
+	-- Iluminação: no Studio atual, "Technology" saiu (não aparece mais nas Propriedades). O equivalente ao antigo "Future"
+	-- é LightingStyle = Realistic com PrioritizeLightingQuality ligado (conferido em 14/12/2026). O Technology fica só
+	-- como reserva para Studio antigo; os dois podem ser recusados pelo contexto, por isso o pcall.
+	pcall(function()
+		Lighting.LightingStyle = Enum.LightingStyle.Realistic
+		Lighting.PrioritizeLightingQuality = true
+	end)
 	pcall(function()
 		Lighting.Technology = Enum.Technology.Future
 	end)
+	-- O place novo (File → New → Baseplate) já vem com Atmosphere, Bloom, SunRays e DepthOfField. Eles somam com os
+	-- nossos (duas atmosferas brigam, dois blooms estouram o branco): ficam só os "BA_".
+	for _, nomePadrao in ipairs({ "Atmosphere", "Bloom", "SunRays", "DepthOfField" }) do
+		local padrao = Lighting:FindFirstChild(nomePadrao)
+		if padrao and (padrao:IsA("PostEffect") or padrao:IsA("Atmosphere")) then
+			padrao:Destroy()
+		end
+	end
 	Lighting.ClockTime = c.ClockTime
 	Lighting.GeographicLatitude = 28
 	Lighting.Brightness = c.Brightness

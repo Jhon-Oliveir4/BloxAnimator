@@ -119,7 +119,8 @@ python montagem\conferir_gravacao.py Gravacoes\2026-12-20_15-00-00.mp4 --json ep
 
 - **Qualidade de imagem no máximo:** File → Studio Settings → Rendering → *Editor Quality Level* no nível 21, sem
   ajuste automático.
-- **Iluminação "Future"** (a mais bonita do Roblox), com sombras.
+- **Iluminação "Future"** (a mais bonita do Roblox), com sombras. No Studio atual ela se chama Lighting → LightingStyle
+  **Realistic** com **PrioritizeLightingQuality** marcado; o construtor do mapa já liga (guia 07, seção 5).
 - **Esconder o que não é cena:**
   - grade, seleção e ícones de luz;
   - a interface do Roblox, com `SetCoreGuiEnabled(All, false)`;

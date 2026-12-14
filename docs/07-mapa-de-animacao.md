@@ -148,8 +148,11 @@ O céu tem sol, estrelas e nuvens de verdade. Cada clima também acende e apaga 
 - Trocar o clima: `require(game.ServerStorage.ConstruirMapa).Clima("noite_roxa")`.
 - Trocar a cor do fundo do estúdio: `require(game.ServerStorage.ConstruirMapa).CorDoEstudio(Color3.fromRGB(255, 220, 120))`.
 
-O construtor também tenta ligar a iluminação **Future**, a que faz a luz do sol entrar pelas janelas e as lâmpadas
-projetarem sombra. Se o Studio não deixar o script fazer isso, troque à mão: Lighting → Technology → Future.
+O construtor também liga a iluminação mais bonita, a que faz a luz do sol entrar pelas janelas e as lâmpadas projetarem
+sombra. No Studio atual (14/12/2026) a opção **Technology não existe mais**: o equivalente ao antigo "Future" é
+**Lighting → LightingStyle = Realistic** com **PrioritizeLightingQuality** marcado. O construtor faz isso sozinho e
+apaga os efeitos que o place novo já traz (`Atmosphere`, `Bloom`, `SunRays`, `DepthOfField`), para não somarem com os
+nossos (`BA_*`).
 
 **Ao ajustar a luz:** mexa num número de cada vez, em passos pequenos, e olhe a casa por dentro e a rua antes do próximo.
 Foi o que funcionou no rea-devtest.
@@ -158,8 +161,9 @@ Foi o que funcionou no rea-devtest.
 
 ## 6. O que ainda não foi verificado
 
-- **Ninguém rodou o script no Studio.** As medidas, as cores e as posições das marcas são o ponto de partida. Ajustar no
-  primeiro teste e registrar no `TASKS.md`.
+- **Primeira construção (14/12/2026):** o script rodou no Studio pelo MCP. Os 112 lugares ficaram preenchidos (80 da conta
+  Roblox, 32 escolhidos na loja e guardados em `ServerStorage.BloxAnimator_Modelos` no place salvo). Os números de cada
+  modelo estão no `TASKS.md`. Ainda falta ver cada marca de câmera pelo enquadramento em pé.
 - **Os modelos da loja:**
   - os números, nomes e tamanhos foram lidos da loja pública para os outros jogos, mas ninguém viu os modelos no Studio;
   - falta conferir se carregam pela Command Bar: o construtor tenta dois caminhos, `InsertService` e `GetObjects`;
