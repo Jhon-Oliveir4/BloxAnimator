@@ -10,7 +10,7 @@
 -- Funciona no Play e no Run do Studio, porque é uma peça no mundo, não uma tela de jogador.
 -- O branco vem de um SurfaceGui sem influência da luz: sai branco puro mesmo com Bloom e ColorCorrection.
 --
--- NINGUÉM RODOU ISTO NO STUDIO AINDA: é o ponto de partida do piloto.
+-- NINGUÉM RODOU ISTO NO STUDIO AINDA: é o ponto de partida do piloto. Usado pelo studio/Diretor.luau.
 
 local RunService = game:GetService("RunService")
 
@@ -19,8 +19,9 @@ local Claquete = {}
 local DISTANCIA = 0.5 -- studs na frente da câmera
 local QUADROS = 6 -- 0,1 s a 60 quadros por segundo
 
--- Cobre a câmera, espera QUADROS quadros e some. Devolve o os.clock() do primeiro quadro branco.
-function Claquete.Bater(camera: Camera?): number
+-- Cobre a câmera, espera "quadros" quadros (padrão 6) e some. Devolve o os.clock() do primeiro quadro branco.
+-- O diretor usa 6 quadros nas claquetes de começo e de fim e 3 no clarão do teste de sincronia (EP000).
+function Claquete.Bater(camera: Camera?, quadros: number?): number
 	local cam = camera or workspace.CurrentCamera
 	assert(cam, "Claquete: sem câmera")
 
@@ -60,7 +61,7 @@ function Claquete.Bater(camera: Camera?): number
 	peca.Parent = workspace
 
 	local inicio = os.clock()
-	for _ = 1, QUADROS do
+	for _ = 1, quadros or QUADROS do
 		RunService.Heartbeat:Wait()
 		seguir()
 	end

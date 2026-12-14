@@ -12,3 +12,8 @@ __pycache__/
 # sistema
 Thumbs.db
 desktop.ini
+# saídas geradas pelo compilador e pela montagem
+saida/
+# biblioteca de sons (arquivos de terceiros ficam no computador de gravação; a lista de licenças fica no git)
+sons/*
+!sons/LEIA.md

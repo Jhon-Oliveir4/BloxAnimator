@@ -292,7 +292,7 @@ Cada efeito do roteiro tem o seu som, no mesmo tempo, na lista de eventos do epi
 | 3 | Diretor de cena em Luau, que lê o JSON do episódio: posição, animação, rosto, câmera, tremor e efeito em cada tempo | jogo de gravação | substitui as teclas da câmera de trailer |
 | 4 | Câmera vertical com os planos da seção 5 e os movimentos da seção 6 (CutsceneService, RbxCameraShaker, spr) | jogo de gravação | — |
 | 5 | Biblioteca de efeitos do Studio (seção 7), com peças prontas da loja | jogo de gravação | — |
-| 6 | `montar_short.py`: lê o `.json` do `conferir_gravacao.py` (claquete, recorte e trancos: **feito**), põe efeitos de tela, legendas, som do JSON e nitidez | `Shorts/scripts/` | o `montar_v3.py` é para anúncio com fundo desfocado |
+| 6 | `montar_short.py`: lê o `.json` do `conferir_gravacao.py` (claquete, recorte e trancos: **feito**), põe efeitos de tela, legendas, som do JSON e nitidez | `montagem/` | o fluxo completo está no [08-fluxo-gravacao-e-edicao.md](08-fluxo-gravacao-e-edicao.md) |
 | 7 | Piloto de 15 s do EP001 com tudo isso, comparado com as referências | — | provar a qualidade antes de produzir em série |
 
 **Não verificado:**

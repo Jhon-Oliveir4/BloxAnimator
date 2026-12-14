@@ -4,6 +4,181 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Produção automática: animações R6 prontas e vídeo final montado e conferido
+
+**Pedido:** pesquisar repositórios, sistemas e plugins do próprio Studio que ajudem a otimizar o processo, e subir a PR
+mais otimizada possível para gerar animações prontas e vídeos finalizados com edição complexa e profissional no menor
+tempo possível, sem perder qualidade nem tempo. Durante o pedido:
+- "Sempre verifique as referencias, pode pesquisar, se eles usam r6 ou r15."
+- "Vamos usar o que já está validado."
+
+**Decisões:**
+- **Corpo R6:** é o que está validado no guia 02 (conferido nas referências). A busca na internet não achou nada sobre os
+  4 canais. Por isso a captura por vídeo do Studio (só R15) e o Mixamo saíram do caminho principal.
+- **Animação por dados:** poses e ações em `animacoes/biblioteca.json`, tocadas direto nas juntas. Não depende de
+  biblioteca de fora: as candidatas achadas (animation-track-2, Crunchyroll, Fluxa) não tinham licença clara ou eram R15.
+  O Editor de Animação e o Blender entram nas ações especiais (`ks:<Nome>`).
+- **Câmera e tremor:** feitos dentro do diretor. CutsceneService, RbxCameraShaker e spr deixam de ser necessários.
+- **Controle do OBS:** escrito só com a biblioteca padrão do Python. O `obsws-python` é GPL-3.0 e não cobre tudo.
+- **Pesquisado e anotado:**
+  - o MCP embutido do Studio, que tem playtest, Saída e foto da tela, mas os nomes das ferramentas não foram conferidos;
+  - o FootIK do luaupawed (MIT, R6), como opção para pés em degrau.
+
+**Feito:**
+- `animacoes/`:
+  - `elenco.json`: vozes do guia 02 e ritmo de passos do guia 04;
+  - `biblioteca.json`: 34 poses e 23 ações com antecipação, "volta" e aterrissagem, mais as marcas de som e os ciclos de
+    andar, correr e correr de desenho.
+- `montagem/compilar_episodio.py` + `bipes.py`:
+  - roteiro por plano → tempos absolutos;
+  - vozes geradas com semente fixa;
+  - passos por contato do pé;
+  - sons das marcas;
+  - ajustes de ouvido;
+  - variações sem repetir;
+  - regras da seção 6.1 do guia 08;
+  - o módulo `.luau` para o Studio.
+- `studio/Diretor.luau` + `RodarEpisodio.server.luau`:
+  - relógio único, claquetes de começo e fim, registro `BLOX|` na Saída e trancos;
+  - câmera com movimento e tremores;
+  - poses R6 com transição;
+  - respiração e aceno em cada bipe;
+  - caminhada até a marca;
+  - rostos;
+  - `Conferir` (faltas antes de gravar);
+  - `ExportarAcao` (para o Editor de Animação).
+- A `Claquete` ganhou o número de quadros.
+- `montagem/montar_short.py` + `estilo.json`:
+  - recorte pelo quadro e claquete de fim;
+  - efeitos de tela;
+  - título, falas e onomatopeias em ASS;
+  - mixagem na amostra exata, com a música abaixando na fala;
+  - volume em duas passadas;
+  - corte curto;
+  - conferências da seção 6.2 e o teste de sincronia do EP000.
+- Outras peças:
+  - `preparar_sons.py`;
+  - `obs_controle.py`;
+  - `produzir.py`;
+  - `episodios/EP000.json` e `DEMO.json`;
+  - `sons/LEIA.md`;
+  - `.gitignore` (`saida/`, `sons/`).
+- Guias atualizados:
+  - 04, seção 6 (ferramentas para R6);
+  - 08, seção 8 (peças, formato do roteiro e passo a passo);
+  - README.
+
+**Verificado:**
+- 22 testes (`python -m unittest discover -s montagem/testes`). Eles cobrem:
+  - EP000: clarão e bipe no mesmo instante, e cada bipe preso ao seu clarão;
+  - DEMO sem erros;
+  - o tombo cai exatamente na marca e o impacto entra 1 quadro antes;
+  - o whoosh entra 5 quadros antes;
+  - o número de passos;
+  - as regras que derrubam um episódio;
+  - som inexistente;
+  - variações sem repetir;
+  - o registro e o tempo real;
+  - as legendas ASS;
+  - o zoom;
+  - o grafo do FFmpeg;
+  - a mixagem com o ataque na amostra exata;
+  - o WAV de ponto flutuante;
+  - os clarões;
+  - a autenticação e o quadro do OBS.
+- Equilíbrio de blocos dos `.luau`.
+
+**Não verificado:** nada rodou no Studio nem com FFmpeg: este computador não tem nenhum dos dois. Os pontos estão no guia
+08, seção 8:
+- a câmera em Run;
+- os eixos das juntas;
+- o `ks:` sem publicar;
+- a fonte;
+- o tempo de mixagem.
+
+**Próximo:** no computador de gravação, rodar o EP000 e o DEMO.
+
+---
+
+## 14/12/2026 — Animação sem o Moon Animator 2: ferramentas grátis e legítimas
+
+**Pedido:**
+- Não comprar o Moon Animator 2.
+- Achar uma alternativa (engenharia reversa, GitHub, o que for) com a mesma qualidade: animação fluida, com peso e bem feita.
+
+**Decisão sobre o pedido:**
+- Engenharia reversa ou cópia do Moon Animator **não**: é pirataria de um produto pago, e as cópias "grátis" costumam vir com
+  vírus.
+- Em troca, a pesquisa achou um conjunto grátis e legítimo que cobre tudo o que ele faz.
+
+**O conjunto escolhido** (guia 04, seção 6; guia 09, seção 4):
+- **Corpo:** Blender + plugin do Cautioned (v3.1.3, GPL-3.0, sincronização ao vivo com o Studio; item 16708835782 na loja).
+- **Base com peso:** a captura de animação por vídeo do próprio Studio (beta) e o Mixamo, passando pelo Blender.
+- **Ajuste no Studio:** o Editor de Animação (Editor de Curvas, IK) e, como opção, o Apex Animator, anunciado como grátis.
+- **Câmera, objetos e tocar tudo junto:** o nosso diretor de cena com CutsceneService, RbxCameraShaker e spr.
+- **O Claude também anima** por script Python no Blender, no computador de gravação.
+- **Fora:**
+  - o Moonlite: só toca arquivos do Moon Animator 2;
+  - o Blender MCP: tem telemetria que cede dados para treino de IA.
+
+**Não verificado:**
+- O tópico do Apex Animator e as páginas de captura do Roblox foram vistos só pelo resumo da busca: o site do Roblox está
+  bloqueado aqui.
+- Falta confirmar se a animação feita no Blender toca no Studio sem publicar.
+- Nada foi instalado.
+
+---
+
+## 14/12/2026 — Fluxo de gravação e edição, MCP do Studio e instalação do computador de gravação
+
+**Pedido:**
+- Como deixar a edição com a mesma dinâmica das referências, bem estruturada e uniforme.
+- Como encaixar a sonoplastia sem áudio atrasado.
+- Um fluxo otimizado de gravação e edição.
+- Depois: considerar que o Claude estará ligado ao MCP do Roblox Studio no computador de gravação, com os plugins e
+  repositórios de animação instalados, e deixar tudo pronto com o guia.
+
+**O que foi feito:**
+- **`docs/08-fluxo-gravacao-e-edicao.md`:**
+  - **A ideia:** um roteiro, um relógio, uma tomada. O Studio corta as câmeras no tempo do roteiro, e a montagem não corta
+    nem arrasta nada.
+  - **A edição das referências:** cada recurso tem um lugar fixo (Studio, roteiro ou montagem) e uma regra fixa.
+  - **O fluxo em 8 passos:** os passos 2, 3, 5, 6 e 7 rodam com um comando.
+  - **7 travas contra som atrasado:**
+    - relógio no Studio;
+    - claquete de começo e de fim;
+    - pré-rolo de 60 quadros;
+    - registro do tempo real;
+    - trancos barram a tomada;
+    - sons aparados com o ponto de ataque medido;
+    - conferência das durações no arquivo final.
+  - **Padrão visual único** num `estilo.json`.
+  - **Conferências automáticas:** antes de gravar e depois de montar, com o EP000 como teste de sincronia.
+  - O formato do episódio compilado e as peças a construir, na ordem.
+  - **Seção 9:** a gravação pelo MCP do Studio (ensaio, tomada, leitura da Saída) e o controle remoto do OBS.
+- **`docs/09-instalacao-pc-de-gravacao.md`:**
+  - ordem de instalação, com a conferência de cada item;
+  - o MCP do Studio;
+  - as bibliotecas (spr, RbxCameraShaker, CutsceneService, character-animate, Moonlite);
+  - os plugins (Moon Animator 2 legítimo, opcionais);
+  - a senha do OBS numa variável que você cola;
+  - os ajustes do computador, o registro de versões e o roteiro da primeira vez.
+- **`CLAUDE.md`:** as regras do projeto para o Claude do computador de gravação, inclusive as do MCP.
+- **Ligações:** guia 01 (procedimento) e guia 05 (caminho antigo `Shorts/scripts`) apontam para o fluxo; README atualizado.
+
+**Verificado:**
+- O MCP separado do Roblox (`Roblox/studio-rust-mcp-server`) foi encerrado em 03/04/2026; o Roblox indica o MCP que já
+  vem no Studio. A última versão útil do separado foi a v0.2.365, com 6 ferramentas: rodar código, colocar modelo, ler a
+  Saída, Play e Stop, script em Play e modo atual.
+- Todas as ligações entre os guias existem.
+
+**Não verificado:**
+- A página do MCP do Studio (`create.roblox.com/docs/studio/mcp`) não foi lida: este computador bloqueia o site do Roblox.
+- O som das referências: ninguém ouviu, e baixar depende de autorização.
+- Nenhuma peça do fluxo foi construída: tudo depende da sua autorização, na ordem do guia 08, seção 8.
+
+---
+
 ## 14/12/2026 — Mapa com objetos 3D de verdade, acabamento e luz caprichada
 
 **Pedido:**

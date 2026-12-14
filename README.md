@@ -24,32 +24,52 @@ Os vídeos (gravações e exportados) **não** ficam no repositório: ficam em `
 | [docs/05-camera-efeitos-e-gravacao.md](docs/05-camera-efeitos-e-gravacao.md) | Gravação em pé em 4K sem virar o monitor, área segura, planos, movimentos, tremores e efeitos visuais |
 | [docs/06-montagem-e-mixagem.md](docs/06-montagem-e-mixagem.md) | Receitas de FFmpeg para o recorte, os textos, o clarão, a mixagem e o volume final |
 | [docs/07-mapa-de-animacao.md](docs/07-mapa-de-animacao.md) | O mapa de gravação no Studio: cenários, objetos 3D da loja, marcas de câmera e de ator, luz e climas |
+| [docs/08-fluxo-gravacao-e-edicao.md](docs/08-fluxo-gravacao-e-edicao.md) | **O fluxo de produção:** um roteiro, um relógio, uma tomada; as 7 travas contra som atrasado; padrão visual único; conferências automáticas; gravação pelo MCP do Studio |
+| [docs/09-instalacao-pc-de-gravacao.md](docs/09-instalacao-pc-de-gravacao.md) | O que instalar e configurar no computador de gravação: MCP do Studio, OBS, bibliotecas e plugins de animação |
 | [TASKS.md](TASKS.md) | Registro do trabalho: pedidos, o que foi feito, verificado e pendente |
 
 ## Pastas
 
 ```
 README.md                    este arquivo
+CLAUDE.md                    regras para o Claude (inclusive no MCP do Studio)
 TASKS.md                     registro do trabalho (o mais recente no topo)
 docs\                        guias, na ordem do fluxo
 studio\                      código Luau para o Roblox Studio
   ConstruirMapa.luau         monta o mapa de animação (cenários, objetos 3D da loja, marcas, luz e climas)
-  Claquete.luau              quadro branco no começo de cada tomada (tempo zero e recorte)
+  Claquete.luau              quadro branco no começo e no fim de cada tomada (tempo zero e recorte)
+  Diretor.luau               diretor de cena: toca o episódio pelo relógio (câmera, poses R6, rostos, tremores)
+  RodarEpisodio.server.luau  roda o episódio do atributo BloxEpisodio quando o Studio entra em Run
+animacoes\                   biblioteca de animação por dados
+  biblioteca.json            poses e ações R6 (com as marcas de passo e impacto)
+  elenco.json                voz em bipes e ritmo de passos de cada personagem
+episodios\                   roteiros (EP000 = teste de sincronia, DEMO = exemplo de todos os recursos)
+sons\                        biblioteca de sons (só no computador de gravação; veja sons\LEIA.md)
 obs\                         OBS para gravar em pé
   instalar-shorts-vertical.ps1   instala o perfil e as cenas "Shorts Vertical"
 montagem\                    scripts Python + FFmpeg
   conferir_gravacao.py       confere a gravação: claquete, recorte 9:16, nitidez e trancos
+  produzir.py                um comando por etapa: compilar, gravar, montar, tudo
+  compilar_episodio.py       roteiro -> tempos exatos para o Studio e para a montagem (+ bipes.py, as vozes)
+  montar_short.py            vídeo final + corte curto + conferências (estilo.json = padrão visual)
+  preparar_sons.py           mede o ataque de cada som da biblioteca
+  obs_controle.py            liga e desliga a gravação do OBS
+  testes\                    22 testes (python -m unittest discover -s montagem/testes)
+saida\                       o que o compilador e a montagem geram (fora do git)
 ```
 
 ## Situação (14/12/2026)
 
-- **Prontos:** os guias de referência, elenco, roteiros, som, câmera e montagem; o perfil do OBS; a claquete; a conferência
-  da gravação; o construtor do mapa.
-- **Ainda não testados no Studio nem no PC de gravação:** o mapa, a claquete, o OBS e a tela virtual.
+- **Prontos:**
+  - os guias;
+  - o perfil do OBS;
+  - o construtor do mapa;
+  - a produção inteira (guia 08, seção 8): compilador, vozes, diretor de cena, biblioteca de animação R6, montagem,
+    conferências e controle do OBS.
+- **Ainda não testados no Studio nem no PC de gravação:** o mapa, o diretor, a montagem com FFmpeg, o OBS e a tela virtual.
 - **A fazer:**
-  - o diretor de cena, que lê o roteiro e anima;
-  - a câmera vertical;
-  - a biblioteca de efeitos;
-  - o `montar_short.py`;
-  - os rostos e as roupas da loja;
+  - instalar o computador de gravação (guia 09);
+  - gravar o EP000 (teste de sincronia) e o DEMO (confere os eixos das poses);
+  - a biblioteca de sons (`sons/LEIA.md`);
+  - o elenco R6 vestido, com os rostos e as roupas da loja;
   - o piloto de 15 s do EP001.

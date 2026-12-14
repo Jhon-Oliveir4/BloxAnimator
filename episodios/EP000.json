@@ -1,0 +1,17 @@
+{
+  "_leia": "Teste de sincronia da máquina (docs/08, seção 6.2): 20 s, um clarão no Studio e um bipe no mesmo tempo, uma vez por segundo. Grave uma vez e de novo sempre que mudar o PC, o OBS ou a placa de vídeo.",
+  "episodio": "EP000",
+  "teste": true,
+  "semente": 1,
+  "titulo": {"texto": "Teste de sincronia", "destaque": "sincronia"},
+  "elenco": {},
+  "corteCurto": [],
+  "planos": [
+    {"camera": "Estudio_Medio", "dur": 20.0, "clima": "estudio", "eventos": [
+      {"t": 0.5, "tipo": "repetir", "cada": 1.0, "vezes": 19, "eventos": [
+        {"t": 0, "tipo": "flash"},
+        {"t": 0, "tipo": "som", "som": "gerado/bipe_sync", "camada": "efeito", "sem_ajuste": true}
+      ]}
+    ]}
+  ]
+}

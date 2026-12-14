@@ -1,0 +1,134 @@
+{
+  "_leia": [
+    "Biblioteca de animações R6, feita por dados: o diretor de cena (studio/Diretor.luau) toca, o compilador lê as marcas para pôr o som no quadro certo.",
+    "Articulações: tronco, cabeca, bracoE, bracoD, pernaE, pernaD. Cada uma é [x, y, z] em graus:",
+    "  x > 0 = vai para a frente (braço e perna sobem à frente; tronco e cabeça se curvam para a frente);",
+    "  y > 0 = gira para fora (tronco e cabeça: para a esquerda do personagem);",
+    "  z > 0 = abre para o lado (braço e perna se afastam do corpo; tronco e cabeça tombam para a esquerda do personagem).",
+    "raiz = [lado, altura, frente] em studs: desloca o corpo inteiro (agachar, pular, encolher na aterrissagem).",
+    "Articulação que falta na pose vale 0 (posição de descanso).",
+    "Ação: 'q' é o quadro (60 por segundo), 'curva' é como chega na chave: suave, entra, sai, volta (passa do ponto e volta), elastico, linear, seco (troca sem transição).",
+    "Marcas: o quadro em que algo acontece (Pe_E, Pe_D, Aterrissa, Impacto, Palma). 'sons' liga uma marca a um som da biblioteca.",
+    "Ciclos (ciclo = true): q de 0 a 1 é a fração do ciclo de 2 passos; o diretor repete no ritmo de passos do personagem (animacoes/elenco.json)."
+  ],
+  "poses": {
+    "parado":        {"bracoE": [0, 0, 4], "bracoD": [0, 0, 4]},
+    "antecipa":      {"tronco": [-10, 0, 0], "cabeca": [-6, 0, 0], "bracoE": [-25, 0, 10], "bracoD": [-25, 0, 10], "raiz": [0, -0.35, 0.15]},
+    "agacha":        {"tronco": [22, 0, 0], "cabeca": [-12, 0, 0], "bracoE": [30, 0, 12], "bracoD": [30, 0, 12], "pernaE": [25, 0, 4], "pernaD": [25, 0, 4], "raiz": [0, -0.8, 0]},
+    "susto_alto":    {"tronco": [-12, 0, 0], "cabeca": [-18, 0, 0], "bracoE": [165, 0, 35], "bracoD": [165, 0, 35], "pernaE": [18, 0, 12], "pernaD": [-14, 0, 12], "raiz": [0, 1.3, 0.2]},
+    "aterrissa":     {"tronco": [18, 0, 0], "cabeca": [-8, 0, 0], "bracoE": [25, 0, 38], "bracoD": [25, 0, 38], "pernaE": [12, 0, 10], "pernaD": [12, 0, 10], "raiz": [0, -0.6, 0]},
+    "aponta_D":      {"tronco": [0, -12, 0], "cabeca": [0, -14, 0], "bracoD": [92, 0, 6], "bracoE": [0, 0, 6]},
+    "aponta_E":      {"tronco": [0, 12, 0], "cabeca": [0, 14, 0], "bracoE": [92, 0, 6], "bracoD": [0, 0, 6]},
+    "ombros":        {"cabeca": [0, 0, 10], "bracoE": [20, 0, 30], "bracoD": [20, 0, 30], "raiz": [0, 0.1, 0]},
+    "mao_testa":     {"tronco": [-6, 0, 0], "cabeca": [-14, 0, 6], "bracoD": [155, 0, -28], "bracoE": [0, 0, 8]},
+    "comemora":      {"tronco": [-10, 0, 0], "cabeca": [-15, 0, 0], "bracoE": [170, 0, 22], "bracoD": [170, 0, 22], "raiz": [0, 0.9, 0]},
+    "choro":         {"tronco": [22, 0, 0], "cabeca": [26, 0, 0], "bracoE": [125, 0, -22], "bracoD": [125, 0, -22], "raiz": [0, -0.2, 0]},
+    "ri":            {"tronco": [-14, 0, 0], "cabeca": [-22, 0, 0], "bracoE": [40, 0, -12], "bracoD": [40, 0, -12]},
+    "ri_curva":      {"tronco": [20, 0, 0], "cabeca": [-10, 0, 0], "bracoE": [40, 0, -12], "bracoD": [40, 0, -12], "raiz": [0, -0.15, 0]},
+    "bravo":         {"tronco": [12, 0, 0], "cabeca": [10, 0, 0], "bracoE": [12, 0, 24], "bracoD": [12, 0, 24], "pernaE": [0, 0, 8], "pernaD": [0, 0, 8]},
+    "heroi":         {"tronco": [-8, 8, 0], "cabeca": [-10, 8, 0], "bracoD": [172, 0, 8], "bracoE": [0, 0, 30], "pernaE": [0, 0, 14], "pernaD": [0, 0, 14], "raiz": [0, 0.05, 0]},
+    "sentado":       {"pernaE": [90, 0, 4], "pernaD": [90, 0, 4], "bracoE": [20, 0, 8], "bracoD": [20, 0, 8], "raiz": [0, -1.0, 0.5]},
+    "deitado_dorme": {"tronco": [-88, 0, 0], "cabeca": [-4, 0, 0], "bracoE": [0, 0, 10], "bracoD": [0, 0, 10], "raiz": [0, -2.4, 0]},
+    "celular":       {"cabeca": [26, 0, 0], "bracoE": [62, 0, -22], "bracoD": [62, 0, -22]},
+    "esconde":       {"tronco": [38, 0, 0], "cabeca": [20, 0, 0], "bracoE": [150, 0, -30], "bracoD": [150, 0, -30], "pernaE": [40, 0, 6], "pernaD": [40, 0, 6], "raiz": [0, -1.3, 0]},
+    "lanca_prep":    {"tronco": [-6, 22, 0], "cabeca": [0, -12, 0], "bracoD": [-70, 0, 20], "bracoE": [50, 0, 10], "pernaE": [20, 0, 0], "pernaD": [-10, 0, 0]},
+    "lanca":         {"tronco": [14, -24, 0], "cabeca": [4, 14, 0], "bracoD": [120, 0, 8], "bracoE": [-20, 0, 14], "pernaE": [-10, 0, 0], "pernaD": [24, 0, 0], "raiz": [0, -0.1, 0.3]},
+    "tropeca":       {"tronco": [42, 0, 0], "cabeca": [-24, 0, 0], "bracoE": [120, 0, 40], "bracoD": [70, 0, 50], "pernaE": [-35, 0, 0], "pernaD": [30, 0, 0], "raiz": [0, -0.2, 0.6]},
+    "caido":         {"tronco": [88, 0, 0], "cabeca": [-30, 0, 0], "bracoE": [170, 0, 20], "bracoD": [170, 0, 20], "pernaE": [-8, 0, 6], "pernaD": [-8, 0, 6], "raiz": [0, -2.4, 1.2]},
+    "carrega_poder": {"tronco": [10, 0, 0], "cabeca": [-6, 0, 0], "bracoE": [60, 30, -10], "bracoD": [60, -30, -10], "pernaE": [0, 0, 18], "pernaD": [0, 0, 18], "raiz": [0, -0.5, 0]},
+    "andar_E":       {"tronco": [4, 6, 0], "bracoE": [-28, 0, 4], "bracoD": [28, 0, 4], "pernaE": [30, 0, 0], "pernaD": [-30, 0, 0], "raiz": [0, -0.12, 0]},
+    "andar_meio_E":  {"tronco": [4, 0, 0], "bracoE": [0, 0, 4], "bracoD": [0, 0, 4], "raiz": [0, 0.14, 0]},
+    "andar_D":       {"tronco": [4, -6, 0], "bracoE": [28, 0, 4], "bracoD": [-28, 0, 4], "pernaE": [-30, 0, 0], "pernaD": [30, 0, 0], "raiz": [0, -0.12, 0]},
+    "andar_meio_D":  {"tronco": [4, 0, 0], "bracoE": [0, 0, 4], "bracoD": [0, 0, 4], "raiz": [0, 0.14, 0]},
+    "correr_E":      {"tronco": [18, 10, 0], "cabeca": [-10, 0, 0], "bracoE": [-60, 0, 8], "bracoD": [70, 0, 8], "pernaE": [55, 0, 0], "pernaD": [-50, 0, 0], "raiz": [0, -0.25, 0]},
+    "correr_voo_E":  {"tronco": [18, 0, 0], "cabeca": [-10, 0, 0], "bracoE": [0, 0, 8], "bracoD": [0, 0, 8], "pernaE": [10, 0, 0], "pernaD": [10, 0, 0], "raiz": [0, 0.45, 0]},
+    "correr_D":      {"tronco": [18, -10, 0], "cabeca": [-10, 0, 0], "bracoE": [70, 0, 8], "bracoD": [-60, 0, 8], "pernaE": [-50, 0, 0], "pernaD": [55, 0, 0], "raiz": [0, -0.25, 0]},
+    "correr_voo_D":  {"tronco": [18, 0, 0], "cabeca": [-10, 0, 0], "bracoE": [0, 0, 8], "bracoD": [0, 0, 8], "pernaE": [10, 0, 0], "pernaD": [10, 0, 0], "raiz": [0, 0.45, 0]},
+    "desenho_E":     {"tronco": [28, 0, 0], "cabeca": [-20, 0, 0], "bracoE": [-80, 0, 20], "bracoD": [-80, 0, 20], "pernaE": [80, 0, 0], "pernaD": [-70, 0, 0], "raiz": [0, 0.2, 0]},
+    "desenho_D":     {"tronco": [28, 0, 0], "cabeca": [-20, 0, 0], "bracoE": [-80, 0, 20], "bracoD": [-80, 0, 20], "pernaE": [-70, 0, 0], "pernaD": [80, 0, 0], "raiz": [0, 0.2, 0]}
+  },
+  "acoes": {
+    "parado":   {"chaves": [{"q": 0, "pose": "parado"}]},
+    "susto": {
+      "chaves": [
+        {"q": 0, "pose": "parado"},
+        {"q": 5, "pose": "antecipa", "curva": "sai"},
+        {"q": 11, "pose": "susto_alto", "curva": "volta"},
+        {"q": 30, "pose": "susto_alto", "curva": "suave"},
+        {"q": 38, "pose": "aterrissa", "curva": "entra"},
+        {"q": 50, "pose": "parado", "curva": "volta"}
+      ],
+      "marcas": {"Pulo": 6, "Aterrissa": 38},
+      "sons": {"Pulo": "movimento/whoosh_curto", "Aterrissa": "passo/aterrissa"}
+    },
+    "pular": {
+      "chaves": [
+        {"q": 0, "pose": "parado"},
+        {"q": 6, "pose": "agacha", "curva": "sai"},
+        {"q": 12, "pose": "comemora", "curva": "volta"},
+        {"q": 34, "pose": "comemora", "curva": "suave"},
+        {"q": 40, "pose": "aterrissa", "curva": "entra"},
+        {"q": 52, "pose": "parado", "curva": "volta"}
+      ],
+      "marcas": {"Pulo": 8, "Aterrissa": 40},
+      "sons": {"Aterrissa": "passo/aterrissa"}
+    },
+    "apontar_D":  {"chaves": [{"q": 0, "pose": "parado"}, {"q": 4, "pose": "antecipa", "curva": "sai"}, {"q": 10, "pose": "aponta_D", "curva": "volta"}]},
+    "apontar_E":  {"chaves": [{"q": 0, "pose": "parado"}, {"q": 4, "pose": "antecipa", "curva": "sai"}, {"q": 10, "pose": "aponta_E", "curva": "volta"}]},
+    "dar_de_ombros": {"chaves": [{"q": 0, "pose": "parado"}, {"q": 8, "pose": "ombros", "curva": "volta"}, {"q": 30, "pose": "ombros"}, {"q": 42, "pose": "parado", "curva": "suave"}]},
+    "mao_na_testa":  {"chaves": [{"q": 0, "pose": "parado"}, {"q": 9, "pose": "mao_testa", "curva": "volta"}], "marcas": {"Palma": 9}, "sons": {"Palma": "impacto/tapa_testa"}},
+    "comemorar": {
+      "chaves": [
+        {"q": 0, "pose": "parado"}, {"q": 5, "pose": "agacha", "curva": "sai"}, {"q": 12, "pose": "comemora", "curva": "volta"},
+        {"q": 26, "pose": "aterrissa", "curva": "entra"}, {"q": 33, "pose": "comemora", "curva": "volta"}, {"q": 47, "pose": "aterrissa", "curva": "entra"},
+        {"q": 58, "pose": "parado", "curva": "volta"}
+      ],
+      "marcas": {"Aterrissa": 26, "Aterrissa2": 47},
+      "sons": {"Aterrissa": "passo/aterrissa", "Aterrissa2": "passo/aterrissa"}
+    },
+    "chorar":   {"chaves": [{"q": 0, "pose": "parado"}, {"q": 10, "pose": "choro", "curva": "volta"}, {"q": 22, "pose": "choro"}, {"q": 28, "pose": "choro", "curva": "elastico"}]},
+    "rir": {
+      "chaves": [
+        {"q": 0, "pose": "parado"}, {"q": 8, "pose": "ri", "curva": "volta"}, {"q": 16, "pose": "ri_curva", "curva": "suave"},
+        {"q": 24, "pose": "ri", "curva": "suave"}, {"q": 32, "pose": "ri_curva", "curva": "suave"}, {"q": 44, "pose": "parado", "curva": "suave"}
+      ]
+    },
+    "ficar_bravo": {"chaves": [{"q": 0, "pose": "parado"}, {"q": 4, "pose": "antecipa", "curva": "sai"}, {"q": 10, "pose": "bravo", "curva": "volta"}], "marcas": {"Batida": 10}, "sons": {"Batida": "passo/batida_pe"}},
+    "pose_de_heroi": {"chaves": [{"q": 0, "pose": "parado"}, {"q": 6, "pose": "agacha", "curva": "sai"}, {"q": 16, "pose": "heroi", "curva": "volta"}], "marcas": {"Pose": 16}, "sons": {"Pose": "impacto/brilho_heroi"}},
+    "sentar":   {"chaves": [{"q": 0, "pose": "parado"}, {"q": 14, "pose": "sentado", "curva": "volta"}], "marcas": {"Senta": 14}, "sons": {"Senta": "objetos/almofada"}},
+    "levantar": {"chaves": [{"q": 0, "pose": "sentado"}, {"q": 6, "pose": "agacha", "curva": "sai"}, {"q": 16, "pose": "parado", "curva": "volta"}]},
+    "dormir":   {"chaves": [{"q": 0, "pose": "parado"}, {"q": 18, "pose": "deitado_dorme", "curva": "suave"}]},
+    "mexer_no_celular": {"chaves": [{"q": 0, "pose": "parado"}, {"q": 12, "pose": "celular", "curva": "suave"}]},
+    "se_esconder": {"chaves": [{"q": 0, "pose": "parado"}, {"q": 3, "pose": "susto_alto", "curva": "sai"}, {"q": 10, "pose": "esconde", "curva": "volta"}], "marcas": {"Encolhe": 10}, "sons": {"Encolhe": "movimento/whoosh_curto"}},
+    "lancar_chinelo": {
+      "chaves": [{"q": 0, "pose": "parado"}, {"q": 10, "pose": "lanca_prep", "curva": "sai"}, {"q": 14, "pose": "lanca", "curva": "volta"}, {"q": 40, "pose": "lanca"}, {"q": 52, "pose": "parado", "curva": "suave"}],
+      "marcas": {"Solta": 13}, "sons": {"Solta": "movimento/whoosh_forte"}
+    },
+    "tropecar_e_cair": {
+      "chaves": [{"q": 0, "pose": "parado"}, {"q": 6, "pose": "tropeca", "curva": "sai"}, {"q": 16, "pose": "caido", "curva": "entra"}, {"q": 20, "pose": "caido", "curva": "elastico"}],
+      "marcas": {"Impacto": 16}, "sons": {"Impacto": "impacto/tombo"}
+    },
+    "carregar_poder": {"chaves": [{"q": 0, "pose": "parado"}, {"q": 10, "pose": "carrega_poder", "curva": "volta"}, {"q": 70, "pose": "carrega_poder", "curva": "elastico"}]},
+    "andar": {
+      "ciclo": true,
+      "chaves": [
+        {"q": 0, "pose": "andar_E"}, {"q": 0.25, "pose": "andar_meio_E", "curva": "suave"},
+        {"q": 0.5, "pose": "andar_D", "curva": "suave"}, {"q": 0.75, "pose": "andar_meio_D", "curva": "suave"}, {"q": 1, "pose": "andar_E", "curva": "suave"}
+      ],
+      "marcas": {"Pe_E": 0, "Pe_D": 0.5}
+    },
+    "correr": {
+      "ciclo": true, "ritmo": 1.6,
+      "chaves": [
+        {"q": 0, "pose": "correr_E"}, {"q": 0.25, "pose": "correr_voo_E", "curva": "sai"},
+        {"q": 0.5, "pose": "correr_D", "curva": "entra"}, {"q": 0.75, "pose": "correr_voo_D", "curva": "sai"}, {"q": 1, "pose": "correr_E", "curva": "entra"}
+      ],
+      "marcas": {"Pe_E": 0, "Pe_D": 0.5}
+    },
+    "correr_de_desenho": {
+      "ciclo": true, "ritmo": 3.0,
+      "chaves": [{"q": 0, "pose": "desenho_E"}, {"q": 0.5, "pose": "desenho_D", "curva": "suave"}, {"q": 1, "pose": "desenho_E", "curva": "suave"}],
+      "marcas": {"Pe_E": 0, "Pe_D": 0.5}
+    }
+  }
+}
