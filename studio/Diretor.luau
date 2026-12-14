@@ -1,0 +1,530 @@
+--!nonstrict
+-- Diretor de cena do BloxAnimator: executa um episódio compilado pelo relógio (docs/08, seções 4 e 9).
+--
+-- Onde fica no place:
+--   ServerStorage.BloxAnimator.Diretor   (este ModuleScript)
+--   ServerStorage.BloxAnimator.Claquete  (studio/Claquete.luau)
+--   ServerStorage.BloxAnimator_Episodios.<EP>  (o <EP>.luau que o compilar_episodio.py gera)
+--   ServerStorage.BloxAnimator_Rostos.<Personagem>.<CODIGO>  (Decal de cada rosto do kit, docs/02 seção 3)
+--   ServerStorage.BloxAnimator_Animacoes.<Nome>  (KeyframeSequence feita no Editor de Animação ou vinda do Blender)
+--   workspace.BloxAnimator_Elenco.<Personagem>  (Model R6 com Humanoid)
+--   ServerScriptService.RodarEpisodio  (studio/RodarEpisodio.server.luau)
+--
+-- Como garante a sincronia (as travas do guia 08):
+--   1. Cada evento é disparado pelo os.clock(), não pela contagem de quadros. Movimentos contínuos (câmera, poses,
+--      caminhada, tremor) são calculados a partir do tempo, então um quadro perdido não atrasa o resto.
+--   2. Claquete branca no começo; o tempo zero do episódio é 1 s (pré-rolo) depois dela. Claquete de novo no fim.
+--   4. Cada evento escreve na Saída: BLOX|<EP>|<número>|<tipo>|<tempo real>. O produzir.py lê isso e a montagem põe o
+--      som no tempo real de cada evento.
+--
+-- As animações são poses por dados (animacoes/biblioteca.json): o diretor escreve direto nas juntas (Motor6D.Transform),
+-- sem publicar animação no Roblox. Ações "ks:<Nome>" tocam uma KeyframeSequence do place.
+--
+-- NINGUÉM RODOU ISTO NO STUDIO AINDA (feito no computador que não abre o Roblox). Rodar primeiro o EP000.
+
+local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
+local KeyframeSequenceProvider = game:GetService("KeyframeSequenceProvider")
+
+local Claquete = require(script.Parent:WaitForChild("Claquete"))
+
+local Diretor = {}
+
+local FPS = 60
+local ALTURA_R6 = 3 -- studs do chão até o centro do HumanoidRootPart num R6
+local TRANSICAO = 6 / FPS -- mistura entre uma ação e a próxima
+
+-- Junta R6: peça-mãe, nome do Motor6D e o sinal de cada eixo, para que x>0 seja sempre "para a frente",
+-- y>0 "gira para fora" e z>0 "abre para o lado" (animacoes/biblioteca.json).
+local JUNTAS = {
+	tronco = { "HumanoidRootPart", "RootJoint", Vector3.new(-1, 1, 1) },
+	cabeca = { "Torso", "Neck", Vector3.new(-1, 1, 1) },
+	bracoD = { "Torso", "Right Shoulder", Vector3.new(1, -1, 1) },
+	bracoE = { "Torso", "Left Shoulder", Vector3.new(1, 1, -1) },
+	pernaD = { "Torso", "Right Hip", Vector3.new(1, -1, 1) },
+	pernaE = { "Torso", "Left Hip", Vector3.new(1, 1, -1) },
+}
+local NOMES_JUNTAS = { "tronco", "cabeca", "bracoD", "bracoE", "pernaD", "pernaE", "raiz" }
+
+-- Tremores (docs/05): posição em studs, giro em graus, frequência em Hz.
+local TREMORES = {
+	pancada = { pos = 0.35, giro = 2.5, freq = 18 },
+	explosao = { pos = 0.8, giro = 5, freq = 14 },
+	terremoto = { pos = 0.4, giro = 1.5, freq = 9 },
+	mao = { pos = 0.05, giro = 0.5, freq = 1.2 },
+}
+
+---------------------------------------------------------------------------------------------------------------
+-- Curvas
+---------------------------------------------------------------------------------------------------------------
+local C1 = 1.70158
+local CURVAS = {
+	linear = function(a) return a end,
+	suave = function(a) return a < 0.5 and 4 * a * a * a or 1 - ((-2 * a + 2) ^ 3) / 2 end,
+	entra = function(a) return a * a * a end,
+	sai = function(a) return 1 - (1 - a) ^ 3 end,
+	volta = function(a) return 1 + (C1 + 1) * (a - 1) ^ 3 + C1 * (a - 1) ^ 2 end,
+	elastico = function(a)
+		if a <= 0 then return 0 end
+		if a >= 1 then return 1 end
+		return 2 ^ (-10 * a) * math.sin((a * 10 - 0.75) * (2 * math.pi / 3)) + 1
+	end,
+	seco = function(a) return a >= 1 and 1 or 0 end,
+}
+
+local function curva(nome, a)
+	return (CURVAS[nome or "suave"] or CURVAS.suave)(math.clamp(a, 0, 1))
+end
+
+---------------------------------------------------------------------------------------------------------------
+-- Poses
+---------------------------------------------------------------------------------------------------------------
+local ZERO = { 0, 0, 0 }
+
+local function valor(pose, junta)
+	return (pose and pose[junta]) or ZERO
+end
+
+-- Mistura duas poses (tabelas junta -> {x,y,z}); a pode passar de 1 (curvas "volta" e "elastico").
+local function misturar(p1, p2, a)
+	local r = {}
+	for _, j in NOMES_JUNTAS do
+		local v1, v2 = valor(p1, j), valor(p2, j)
+		r[j] = { v1[1] + (v2[1] - v1[1]) * a, v1[2] + (v2[2] - v1[2]) * a, v1[3] + (v2[3] - v1[3]) * a }
+	end
+	return r
+end
+
+-- Pose de uma ação num instante (segundos desde o início dela).
+local function poseDaAcao(ep, nomeAcao, decorrido, ciclo)
+	local acao = ep.acoes[nomeAcao]
+	if not acao then
+		return ep.poses.parado
+	end
+	local chaves = acao.chaves
+	local f
+	if acao.ciclo then
+		f = (decorrido / ciclo) % 1
+	else
+		f = decorrido * FPS
+	end
+	if #chaves == 1 or f <= chaves[1].q then
+		return ep.poses[chaves[1].pose]
+	end
+	for i = 1, #chaves - 1 do
+		local a, b = chaves[i], chaves[i + 1]
+		if f < b.q then
+			local alfa = (f - a.q) / math.max(b.q - a.q, 1e-6)
+			return misturar(ep.poses[a.pose], ep.poses[b.pose], curva(b.curva, alfa))
+		end
+	end
+	return ep.poses[chaves[#chaves].pose]
+end
+
+---------------------------------------------------------------------------------------------------------------
+-- Elenco
+---------------------------------------------------------------------------------------------------------------
+local function prepararAtor(modelo)
+	local raiz = modelo:FindFirstChild("HumanoidRootPart")
+	assert(raiz, modelo.Name .. ": sem HumanoidRootPart")
+	local hum = modelo:FindFirstChildOfClass("Humanoid")
+	local animate = modelo:FindFirstChild("Animate")
+	if animate then
+		animate:Destroy() -- a animação padrão do Roblox não pode brigar com a do diretor (docs/04, seção 6)
+	end
+	local animador = hum and (hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum))
+	if animador then
+		for _, faixa in animador:GetPlayingAnimationTracks() do
+			faixa:Stop(0)
+		end
+	end
+	raiz.Anchored = true
+	local juntas = {}
+	for nome, def in JUNTAS do
+		local pai = modelo:FindFirstChild(def[1])
+		local motor = pai and pai:FindFirstChild(def[2])
+		if motor and motor:IsA("Motor6D") then
+			local giroC0 = motor.C0 - motor.C0.Position
+			juntas[nome] = { motor = motor, giro = giroC0, inverso = giroC0:Inverse(), sinal = def[3] }
+		else
+			warn(("BloxAnimator: %s não tem a junta R6 %s"):format(modelo.Name, def[2]))
+		end
+	end
+	local cabeca = modelo:FindFirstChild("Head")
+	return {
+		modelo = modelo,
+		raiz = raiz,
+		animador = animador,
+		juntas = juntas,
+		rosto = cabeca and (cabeca:FindFirstChild("face") or cabeca:FindFirstChildOfClass("Decal")),
+		acao = "parado",
+		inicio = 0,
+		de = nil,
+		deInicio = -1,
+		ultimaPose = nil,
+		andar = nil,
+		bipes = {},
+		faixa = nil,
+		fase = math.random() * 3,
+	}
+end
+
+local function aplicarPose(ator, pose)
+	for nome, j in ator.juntas do
+		local v = valor(pose, nome)
+		local s = j.sinal
+		local giro = CFrame.Angles(math.rad(v[1] * s.X), math.rad(v[2] * s.Y), math.rad(v[3] * s.Z))
+		local m = giro
+		if nome == "tronco" then
+			local r = valor(pose, "raiz")
+			m = CFrame.new(r[1], r[2], -r[3]) * giro
+		end
+		j.motor.Transform = j.inverso * m * j.giro
+	end
+end
+
+local function posNaMarca(marca)
+	local chao = marca.Position - Vector3.new(0, marca.Size.Y / 2, 0)
+	return chao + Vector3.new(0, ALTURA_R6, 0)
+end
+
+---------------------------------------------------------------------------------------------------------------
+-- Procura de coisas no place
+---------------------------------------------------------------------------------------------------------------
+local function acharMarca(nome)
+	for _, d in workspace:GetDescendants() do
+		if d.Name == nome and d:IsA("BasePart") then
+			return d
+		end
+	end
+	return nil
+end
+
+local function acharRosto(quem, codigo)
+	local pasta = ServerStorage:FindFirstChild("BloxAnimator_Rostos")
+	local dele = pasta and pasta:FindFirstChild(quem)
+	return dele and dele:FindFirstChild(codigo)
+end
+
+local function acharSequencia(nome)
+	local pasta = ServerStorage:FindFirstChild("BloxAnimator_Animacoes")
+	local ks = pasta and pasta:FindFirstChild(nome)
+	if ks and ks:IsA("KeyframeSequence") then
+		return ks
+	end
+	local salvas = ServerStorage:FindFirstChild("RBX_ANIMSAVES") -- onde o Editor de Animação guarda
+	if salvas then
+		for _, d in salvas:GetDescendants() do
+			if d.Name == nome and d:IsA("KeyframeSequence") then
+				return d
+			end
+		end
+	end
+	return nil
+end
+
+-- Confere, antes de gravar, se tudo que o episódio usa existe no place. Devolve a lista de faltas.
+function Diretor.Conferir(ep)
+	local faltas = {}
+	local elenco = workspace:FindFirstChild("BloxAnimator_Elenco")
+	local vistos = {}
+	for _, e in ep.eventos do
+		if e.quem and not vistos[e.quem] then
+			vistos[e.quem] = true
+			if not (elenco and elenco:FindFirstChild(e.quem)) then
+				table.insert(faltas, "personagem " .. e.quem .. " (workspace.BloxAnimator_Elenco)")
+			end
+		end
+		if (e.tipo == "camera" or e.tipo == "posicionar") and not acharMarca(e.marca) then
+			table.insert(faltas, "marca " .. e.marca)
+		end
+		if e.tipo == "andar" and not acharMarca(e.para) then
+			table.insert(faltas, "marca " .. e.para)
+		end
+		if e.tipo == "rosto" and not acharRosto(e.quem, e.rosto) then
+			table.insert(faltas, ("rosto %s de %s (ServerStorage.BloxAnimator_Rostos)"):format(e.rosto, e.quem))
+		end
+		if e.tipo == "anim" and string.sub(e.anim, 1, 3) == "ks:" and not acharSequencia(string.sub(e.anim, 4)) then
+			table.insert(faltas, "animação " .. e.anim)
+		end
+	end
+	for _, f in faltas do
+		warn("BloxAnimator: falta " .. f)
+	end
+	if #faltas == 0 then
+		print(("BloxAnimator: %s conferido, tudo no lugar."):format(ep.episodio))
+	end
+	return faltas
+end
+
+---------------------------------------------------------------------------------------------------------------
+-- Execução
+---------------------------------------------------------------------------------------------------------------
+function Diretor.Rodar(ep)
+	local camera = workspace.CurrentCamera
+	assert(camera, "Diretor: sem câmera")
+	local okMapa, Mapa = pcall(function()
+		return require(ServerStorage:FindFirstChild("ConstruirMapa"))
+	end)
+
+	local elencoPasta = workspace:FindFirstChild("BloxAnimator_Elenco")
+	local atores = {}
+	local function ator(quem)
+		if atores[quem] == nil then
+			local m = elencoPasta and elencoPasta:FindFirstChild(quem)
+			atores[quem] = m and prepararAtor(m) or false
+			if not m then
+				warn("BloxAnimator: personagem ausente: " .. quem)
+			end
+		end
+		return atores[quem] or nil
+	end
+
+	local camEstado = nil
+	local tremores = {}
+	local marcas = {}
+	local function marca(nome)
+		if marcas[nome] == nil then
+			marcas[nome] = acharMarca(nome) or false
+			if not marcas[nome] then
+				warn("BloxAnimator: marca ausente: " .. nome)
+			end
+		end
+		return marcas[nome] or nil
+	end
+
+	local function registrar(e, agora)
+		print(("BLOX|%s|%d|%s|%.4f"):format(ep.episodio, e.id, e.tipo, agora))
+	end
+
+	-- Executa um evento no instante "agora" (segundos do episódio).
+	local function executar(e, agora)
+		local t = e.tipo
+		if t == "camera" then
+			local m = marca(e.marca)
+			if m then
+				camEstado = {
+					base = m.CFrame, fov = e.fov or m:GetAttribute("FOV") or 70, inicio = e.t, dur = e.dur,
+					mover = e.mover, quanto = e.quanto or 0, inclinar = e.inclinar or 0,
+				}
+			end
+		elseif t == "clima" then
+			if okMapa and Mapa and Mapa.Clima then
+				local ok, erro = pcall(Mapa.Clima, e.nome)
+				if not ok then warn("BloxAnimator: clima " .. e.nome .. ": " .. tostring(erro)) end
+			end
+		elseif t == "posicionar" then
+			local a, m = ator(e.quem), marca(e.marca)
+			if a and m then
+				a.raiz.CFrame = CFrame.lookAt(posNaMarca(m), posNaMarca(m) + m.CFrame.LookVector)
+			end
+		elseif t == "anim" then
+			local a = ator(e.quem)
+			if a then
+				if a.faixa then a.faixa:Stop(0.1); a.faixa = nil end
+				if string.sub(e.anim, 1, 3) == "ks:" then
+					local ks = acharSequencia(string.sub(e.anim, 4))
+					if ks and a.animador then
+						local anim = Instance.new("Animation")
+						anim.AnimationId = KeyframeSequenceProvider:RegisterKeyframeSequence(ks)
+						a.faixa = a.animador:LoadAnimation(anim)
+						a.faixa:Play(0.1)
+					end
+				else
+					a.de, a.deInicio = a.ultimaPose, e.t
+					a.acao, a.inicio = e.anim, e.t
+				end
+			end
+		elseif t == "andar" then
+			local a, m = ator(e.quem), marca(e.para)
+			if a and m then
+				local de = a.raiz.Position
+				local para = posNaMarca(m)
+				a.andar = { de = de, para = para, inicio = e.t, dur = e.dur, ciclo = e.ciclo, modo = e.modo }
+				a.de, a.deInicio = a.ultimaPose, e.t
+				a.acao, a.inicio = e.modo, e.t
+			end
+		elseif t == "rosto" then
+			local a = ator(e.quem)
+			local decal = acharRosto(e.quem, e.rosto)
+			if a and a.rosto and decal then
+				a.rosto.Texture = decal.Texture
+			end
+		elseif t == "fala" then
+			local a = ator(e.quem)
+			if a then a.bipes = e.bipes end
+		elseif t == "tremor" then
+			table.insert(tremores, { def = TREMORES[e.nome] or TREMORES.pancada, inicio = e.t, dur = e.dur, semente = math.random() * 100 })
+		elseif t == "flash" then
+			task.spawn(Claquete.Bater, camera, 3)
+		end
+		registrar(e, agora)
+	end
+
+	local function atualizarAtores(agora)
+		for _, a in atores do
+			if not a then continue end
+			if a.andar then
+				local w = a.andar
+				local p = math.clamp((agora - w.inicio) / w.dur, 0, 1)
+				local pos = w.de:Lerp(w.para, p)
+				local dir = (w.para - w.de) * Vector3.new(1, 0, 1)
+				a.raiz.CFrame = dir.Magnitude > 0.01 and CFrame.lookAt(pos, pos + dir) or CFrame.new(pos) * a.raiz.CFrame.Rotation
+				if p >= 1 then
+					a.andar = nil
+					a.de, a.deInicio = a.ultimaPose, agora
+					a.acao, a.inicio = "parado", agora
+				end
+			end
+			if a.faixa then continue end -- a KeyframeSequence está no comando
+			local ciclo = a.andar and a.andar.ciclo or 1
+			local pose = poseDaAcao(ep, a.acao, agora - a.inicio, ciclo)
+			if a.de and agora - a.deInicio < TRANSICAO then
+				pose = misturar(a.de, pose, curva("suave", (agora - a.deInicio) / TRANSICAO))
+			end
+			a.ultimaPose = pose
+			-- respiração (nunca fica congelado) e aceno de cabeça em cada bipe da fala
+			local extra = {}
+			for j, v in pose do extra[j] = { v[1], v[2], v[3] } end
+			local resp = math.sin((agora + a.fase) * 2 * math.pi / 3)
+			extra.tronco = extra.tronco or { 0, 0, 0 }
+			extra.tronco[1] += 1.2 * resp
+			extra.raiz = extra.raiz or { 0, 0, 0 }
+			extra.raiz[2] += 0.025 * resp
+			for _, b in a.bipes do
+				local d = agora - b
+				if d >= 0 and d < 0.25 then
+					extra.cabeca = extra.cabeca or { 0, 0, 0 }
+					extra.cabeca[1] += 5 * math.exp(-d / 0.07)
+				end
+			end
+			aplicarPose(a, extra)
+		end
+	end
+
+	local function atualizarCamera(agora)
+		if not camEstado then return end
+		local c = camEstado
+		local p = curva("suave", (agora - c.inicio) / math.max(c.dur, 1e-3))
+		local desloc = Vector3.zero
+		if c.mover == "empurrar" then desloc = Vector3.new(0, 0, -c.quanto * p)
+		elseif c.mover == "recuar" then desloc = Vector3.new(0, 0, c.quanto * p)
+		elseif c.mover == "subir" then desloc = Vector3.new(0, c.quanto * p, 0)
+		elseif c.mover == "lateral" then desloc = Vector3.new(c.quanto * p, 0, 0)
+		end
+		local cf = c.base * CFrame.new(desloc) * CFrame.Angles(0, 0, math.rad(c.inclinar))
+		local i = 1
+		while i <= #tremores do
+			local tr = tremores[i]
+			local d = agora - tr.inicio
+			if tr.dur > 0 and d > tr.dur then
+				table.remove(tremores, i)
+			else
+				-- a câmera na mão treme igual o plano todo; os outros começam fortes e somem
+				local forca = (tr.def == TREMORES.mao or tr.dur <= 0) and 1 or (1 - d / tr.dur) ^ 2
+				local f = tr.def.freq * d
+				local s = tr.semente
+				local n = function(k) return math.noise(s + k, f) end
+				cf = cf * CFrame.new(n(1) * tr.def.pos * forca, n(2) * tr.def.pos * forca, 0)
+					* CFrame.Angles(math.rad(n(3) * tr.def.giro * forca), math.rad(n(4) * tr.def.giro * forca), math.rad(n(5) * tr.def.giro * forca))
+				i += 1
+			end
+		end
+		camera.CFrame = cf
+		camera.FieldOfView = c.fov
+	end
+
+	-- Preparação: o que acontece no tempo 0 já vale antes da claquete (o pré-rolo mostra a cena parada).
+	camera.CameraType = Enum.CameraType.Scriptable
+	for _, e in ep.eventos do
+		if e.t <= 0 and (e.tipo == "camera" or e.tipo == "clima" or e.tipo == "posicionar" or e.tipo == "rosto") then
+			executar(e, 0)
+		end
+	end
+	atualizarCamera(0)
+	atualizarAtores(0)
+
+	print(("BLOX|%s|INICIO|%s|%.3f"):format(ep.episodio, "claquete", os.clock()))
+	local zero = Claquete.Bater(camera, 6) + ep.preRolo
+	local proximo = 1
+	local terminou = false
+	local ultimo = os.clock()
+	local conexao
+	conexao = RunService.PreSimulation:Connect(function()
+		local relogio = os.clock()
+		local agora = relogio - zero
+		if relogio - ultimo > 1.5 / FPS and agora > 0 then
+			print(("BLOX|%s|TRANCO|%.4f|%.1f"):format(ep.episodio, agora, (relogio - ultimo) * 1000))
+		end
+		ultimo = relogio
+		while proximo <= #ep.eventos and ep.eventos[proximo].t <= agora do
+			local e = ep.eventos[proximo]
+			proximo += 1
+			if e.tipo == "fim" then
+				terminou = true
+				registrar(e, agora)
+			elseif not (e.t <= 0 and (e.tipo == "camera" or e.tipo == "clima" or e.tipo == "posicionar" or e.tipo == "rosto")) then
+				local ok, erro = pcall(executar, e, agora)
+				if not ok then
+					warn(("BloxAnimator: evento %d (%s) falhou: %s"):format(e.id, e.tipo, tostring(erro)))
+				end
+			end
+		end
+		atualizarCamera(math.max(agora, 0))
+		atualizarAtores(math.max(agora, 0))
+	end)
+	while not terminou do
+		task.wait()
+	end
+	conexao:Disconnect()
+	Claquete.Bater(camera, 6)
+	print(("BLOX|%s|FIM|claquete|%.4f"):format(ep.episodio, os.clock() - zero))
+end
+
+-- Para o Editor de Animação: cria uma KeyframeSequence com uma ação da biblioteca, para ajustar à mão e salvar com
+-- outro nome (o episódio usa "ks:<Nome>"). Só ações que não são ciclos.
+function Diretor.ExportarAcao(ep, nomeAcao, modelo)
+	local acao = ep.acoes[nomeAcao]
+	assert(acao and not acao.ciclo, "ação inexistente ou ciclo: " .. tostring(nomeAcao))
+	local a = prepararAtor(modelo)
+	local ks = Instance.new("KeyframeSequence")
+	ks.Name = nomeAcao
+	for _, chave in acao.chaves do
+		local kf = Instance.new("Keyframe")
+		kf.Time = chave.q / FPS
+		kf.Parent = ks
+		local pose = ep.poses[chave.pose]
+		aplicarPose(a, pose)
+		local function poseDe(parte, pai)
+			local p = Instance.new("Pose")
+			p.Name = parte.Name
+			p.Parent = pai
+			return p
+		end
+		local raiz = poseDe(a.raiz, kf)
+		local torso = modelo:FindFirstChild("Torso")
+		local pTorso = poseDe(torso, raiz)
+		pTorso.CFrame = a.juntas.tronco and a.juntas.tronco.motor.Transform or CFrame.identity
+		for nome, j in a.juntas do
+			if nome ~= "tronco" then
+				local p = poseDe(j.motor.Part1, pTorso)
+				p.CFrame = j.motor.Transform
+				local estilo = (chave.curva == "seco" and Enum.PoseEasingStyle.Constant) or Enum.PoseEasingStyle.Cubic
+				p.EasingStyle = estilo
+			end
+		end
+	end
+	ks.Parent = ServerStorage:FindFirstChild("BloxAnimator_Animacoes") or (function()
+		local f = Instance.new("Folder")
+		f.Name = "BloxAnimator_Animacoes"
+		f.Parent = ServerStorage
+		return f
+	end)()
+	for _, j in a.juntas do
+		j.motor.Transform = CFrame.identity
+	end
+	print("BloxAnimator: ação exportada para ServerStorage.BloxAnimator_Animacoes." .. nomeAcao)
+	return ks
+end
+
+return Diretor

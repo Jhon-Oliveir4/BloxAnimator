@@ -1,0 +1,18 @@
+{
+  "_leia": "Voz em bipes (docs/02-elenco.md, seção 4) e ritmo de passos (docs/04-sonoplastia-e-animacao.md, seção 6) de cada personagem. O compilador lê daqui; mudar aqui muda todos os episódios. Duda e Nogueira não estão na tabela do 02: valores provisórios, ajustar de ouvido.",
+  "tom_base_hz": 330,
+  "personagens": {
+    "Pipo":   {"timbre": "quadrada",   "pitch": 1.12, "melody": 0.22, "every": 2, "letter": 0.036, "length": 0.08, "jitter": 0.05, "passos_s": 2.0, "pan": 0.0},
+    "Zuzu":   {"timbre": "senoide",    "pitch": 1.45, "melody": 0.30, "every": 1, "letter": 0.030, "length": 0.05, "jitter": 0.08, "passos_s": 2.6, "pan": 0.0},
+    "Kika":   {"timbre": "triangular", "pitch": 1.02, "melody": 0.06, "every": 3, "letter": 0.046, "length": 0.09, "jitter": 0.02, "passos_s": 1.6, "pan": 0.0},
+    "Bea":    {"timbre": "quadrada",   "pitch": 1.00, "melody": 0.20, "every": 2, "letter": 0.034, "length": 0.08, "jitter": 0.04, "passos_s": 2.3, "pan": 0.0,
+               "brava": {"pitch": 1.12, "melody": 0.10, "every": 1, "letter": 0.024, "length": 0.06, "jitter": 0.02}},
+    "Beto":   {"timbre": "triangular", "pitch": 0.84, "melody": 0.14, "every": 2, "letter": 0.042, "length": 0.11, "jitter": 0.04, "passos_s": 1.5, "pan": 0.0},
+    "Tito":   {"timbre": "serra",      "pitch": 0.72, "melody": 0.32, "every": 2, "letter": 0.050, "length": 0.12, "jitter": 0.05, "passos_s": 1.4, "pan": 0.0},
+    "Lili":   {"timbre": "senoide",    "pitch": 1.20, "melody": 0.12, "every": 2, "letter": 0.052, "length": 0.10, "jitter": 0.03, "passos_s": 2.8, "pan": 0.0},
+    "Pudim":  {"timbre": "latido",     "pitch": 0.60, "melody": 0.00, "every": 0, "letter": 0.140, "length": 0.14, "jitter": 0.00, "passos_s": 3.0, "pan": 0.0},
+    "Duda":   {"timbre": "quadrada",   "pitch": 1.18, "melody": 0.26, "every": 2, "letter": 0.034, "length": 0.07, "jitter": 0.06, "passos_s": 2.2, "pan": 0.0},
+    "Nogueira": {"timbre": "triangular", "pitch": 0.78, "melody": 0.05, "every": 3, "letter": 0.055, "length": 0.10, "jitter": 0.02, "passos_s": 1.5, "pan": 0.0}
+  },
+  "rostos": ["NEUTRO", "FELIZ", "PLANO", "CHOQUE", "BRAVO", "CHORO", "SUSPEITA", "DERROTA", "DORMINDO", "EPICO"]
+}

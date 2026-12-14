@@ -42,13 +42,14 @@ tempo.
 | [bstummer/CutsceneService](https://github.com/bstummer/CutsceneService) | 11 | MIT | Câmera em curvas suaves (Bézier) entre vários pontos, com plugin de pré-visualização | **Usar** para travellings |
 | [EgoMoose/character-animate](https://github.com/EgoMoose/character-animate) | 23 | MIT | Troca o script de animação padrão; permite controlar o estado do personagem à mão | **Usar** como base de respiração e piscada |
 | [Cautioned/Blender-Animations-Plugin](https://github.com/Cautioned/Blender-Animations-Plugin) | 136 | GPL-3.0 | Animar no Blender e levar para o Roblox, com sincronização ao vivo | **Usar** como ferramenta (o código dele não entra no nosso) |
-| [MaximumADHD/Moonlite](https://github.com/MaximumADHD/Moonlite) | 75 | **sem licença** | Toca dentro do jogo as cenas feitas no Moon Animator 2 (personagens, câmera e propriedades) | **Só com cuidado:** sem licença, o código é do autor. Pedir permissão a ele ou fazer um tocador nosso |
+| [MaximumADHD/Moonlite](https://github.com/MaximumADHD/Moonlite) | 75 | **sem licença** | Toca dentro do jogo as cenas feitas no Moon Animator 2 (personagens, câmera e propriedades) | **Não usar** (14/12/2026): só toca arquivos feitos no Moon Animator 2, que não será comprado. Sem ele, não há o que tocar |
 | [KilledByAPixel/ZzFX](https://github.com/KilledByAPixel/ZzFX) | 833 | MIT | Gerador de efeitos curtos (pop, plim, whoosh de desenho, bipes) | **Usar** para gerar sons nossos |
 | [grumdrig/jsfxr](https://github.com/grumdrig/jsfxr) | 282 | Unlicense | Gerador de efeitos estilo 8-bit | **Usar** |
 | [increpare/bfxr2](https://github.com/increpare/bfxr2) | 380 | MIT | Gerador de efeitos com mais tipos de som | **Usar** |
 
 **Não usar:**
-- **Cópias piratas do Moon Animator** (existe uma no GitHub). O Moon Animator 2 é comprado na loja do Roblox.
+- **Cópias piratas do Moon Animator** (existe uma no GitHub). O Moon Animator 2 só existe legítimo na loja do Roblox, e não
+  será comprado (seção 6).
 - **Repositórios de golpe** que apareceram na busca: "aimbot", instaladores de "glitch", projetos sem licença criados no
   mesmo dia com nome copiado.
 - **Pacotes de "skills" de IA** criados há 1 ou 2 meses com milhares de estrelas (por exemplo, `EL4CTEO/blender-skills` e
@@ -187,14 +188,49 @@ da loja do Roblox.
 - Animação padrão do Roblox (andar e pular de jogador) como atuação principal.
 - Câmera solta na mão do jogador.
 
-### Como se faz
+### Como se faz (tudo grátis e legítimo; decisão de 14/12/2026: o Moon Animator 2 não será comprado)
 
-| Ferramenta | Para quê | Custo |
-|---|---|---|
-| **Moon Animator 2** (loja do Roblox, de xSIXx) | Animar personagens, câmera, luz e objetos numa linha do tempo, quadro a quadro, dentro do Studio. É o que a busca do YouTube sugere nos vídeos do @Mashles27 ("moon animator tutorial") | pago em Robux (cópia legítima, nunca a pirata) |
-| **Editor de Animação do Roblox** | Animações de corpo simples (andar, apontar, sentar) | grátis, já vem no Studio |
-| **Blender + o plugin do Cautioned** | Cenas complexas (luta de anime, perseguição), com mais controle | grátis |
-| **Nosso diretor de cena em Luau** | Lê o episódio JSON e, em cada tempo, posiciona o elenco, toca a animação, troca o rosto, move a câmera (CutsceneService), treme a câmera (RbxCameraShaker), mexe as molas (spr) e mostra o balão | código nosso |
+O Moon Animator 2 faz quatro coisas numa ferramenta só:
+- anima o corpo;
+- anima a câmera;
+- anima objetos e luzes;
+- toca tudo junto.
+
+Aqui cada uma vai para a melhor ferramenta grátis. No conjunto, o resultado fica no mesmo nível ou acima: o Blender é o
+programa de animação 3D usado em filmes e jogos.
+
+O corpo do elenco é **R6** (guia 02, conferido nas referências). Isso decide as ferramentas:
+- a captura por vídeo do Studio gera só **R15**, então não serve;
+- o Mixamo também não encaixa direto no R6.
+
+| O quê | Ferramenta | Por que entrega a qualidade | Custo e licença |
+|---|---|---|---|
+| **Biblioteca de movimentos (a maior parte do vídeo)** | **Poses por dados** em `animacoes/biblioteca.json`, tocadas pelo **diretor de cena** (`studio/Diretor.luau`) direto nas juntas do R6 | Cada ação é feita uma vez com os princípios desta seção: antecipação, curva que passa do ponto e volta, pausa na pose, aterrissagem com peso. O Claude escreve e ajusta as poses. O pé e o som saem do mesmo número: as marcas (`Pe_E`, `Aterrissa`) põem o som no quadro certo, e não precisa publicar nada no Roblox | grátis, código nosso |
+| **Ação especial de um episódio** | **Editor de Animação** do Studio (funciona com R6, tem Editor de Curvas e IK) | Começa de uma ação da biblioteca (`Diretor.ExportarAcao`), você ajusta e salva com outro nome. O roteiro usa `"anim": "ks:<Nome>"` | grátis, já vem no Studio |
+| **Cena de destaque** (luta, perseguição grande) | **Blender** + plugin do Cautioned (v3.1.3), com um rig R6 de IK e FK | Curvas completas, mão e pé presos onde devem e física. O plugin devolve a animação ao Studio, e ela entra no roteiro como `ks:<Nome>` | grátis; Blender é código aberto; plugin GPL-3.0 |
+| **Pés no chão em degrau e rampa** (opcional) | **FootIK** do [luaupawed/roblox-movement-system](https://github.com/luaupawed/roblox-movement-system) | Prende o pé R6 no chão por raio; é só para R6 | grátis, MIT; ainda em fase inicial: testar antes |
+| **Rosto** | Rostos da loja trocados no tempo do roteiro (`rosto` e `rostos` com `cada`) | É o que as referências fazem: a piada está na troca de rosto | grátis |
+| **Câmera, tremor, objetos e tocar tudo junto** | **Diretor de cena** | Faz o papel da linha do tempo do Moon Animator: corta, empurra, recua e inclina a câmera, faz tremor de 4 tipos (pancada, explosão, terremoto e câmera na mão) e anda com o personagem no ritmo dos passos. Tudo pelo relógio do roteiro (guia 08) | grátis, código nosso, sem biblioteca de fora |
+| **Câmera muito elaborada** (voo em volta) | Animar a câmera no Blender e exportar a trajetória para o diretor | O mesmo controle de curva que o corpo tem | grátis; ainda não construído |
+
+**O Claude também anima no Blender:**
+- Ele escreve a animação como script Python do Blender, rodado no computador de gravação: as poses-chave, a antecipação, o
+  exagero, a pausa na pose, os arcos e o estica e encolhe.
+- Você confere a animação e pede ajustes.
+- É o mesmo jeito que o rea-devtest já usa para os modelos (`scripts/blender/rea_forge.py`).
+
+**Para tocar a animação no Studio sem publicar:** durante a gravação, a animação feita no Blender pode tocar direto do place
+(registrada no `KeyframeSequenceProvider`). Assim não é preciso publicar cada animação no Roblox. A frase "funciona sem
+publicar" ainda precisa ser confirmada no computador de gravação.
+
+**Não usar:**
+- **Nenhuma cópia "grátis", "crack" ou engenharia reversa do Moon Animator.** É pirataria de um produto pago e costuma
+  trazer vírus.
+- **O Moonlite:** ele só toca cenas feitas no Moon Animator, então não serve mais.
+- **O Blender MCP (`ahujasid/blender-mcp`):**
+  - tem telemetria que, ligada, dá ao autor o direito de usar o que se faz nele para treinar IA, o que vai contra a regra do
+    projeto (nada com telemetria);
+  - o script direto no Blender faz o mesmo sem isso.
 
 **Princípios de animação** (valem para todo personagem):
 - **Antecipação:** antes de correr, o corpo vai um pouco para trás (4 a 6 quadros).
@@ -243,7 +279,8 @@ celular. Cada uma com marcadores de som (`Pe_E`, `Pe_D`, `Aterrissa`, `Impacto`,
 
 1. Montar a biblioteca: baixar os pacotes Kenney (CC0) e conferir a licença do Sonniss do ano; gerar os sons de desenho e
    os bipes por script.
-2. Comprar o Moon Animator 2 (decisão do dono) ou definir o Blender como ferramenta principal.
-3. Escrever o diretor de cena em Luau, que lê o episódio JSON.
-4. Escrever o `montar_short.py`: claquete, sons do JSON, passos calculados das animações, volumes da seção 3.
+2. ~~Definir a ferramenta de animação~~: poses por dados + Editor de Animação + Blender nas cenas de destaque (seção 6). O
+   Moon Animator 2 não será comprado.
+3. ~~Escrever o diretor de cena~~: `studio/Diretor.luau` (guia 08, seção 8).
+4. ~~Escrever o `montar_short.py`~~: feito (guia 08, seção 8).
 5. Com a autorização do dono, baixar o áudio de 3 vídeos de referência para medir o volume e contar os efeitos por segundo.

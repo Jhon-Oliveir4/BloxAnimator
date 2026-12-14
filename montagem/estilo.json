@@ -1,0 +1,39 @@
+{
+  "_leia": "Padrão único de edição (docs/08-fluxo-gravacao-e-edicao.md, seção 5). Mudar aqui muda todos os episódios. Volumes do docs/04, seção 3.",
+  "formato": {
+    "largura": 1080, "altura": 1920, "fps": 60, "crf": 16, "preset": "slow",
+    "audio_hz": 48000, "audio_kbps": 256, "lufs": -14.0, "pico_dbtp": -1.5, "lra": 11
+  },
+  "area_segura": {"topo": 250, "base": 420, "direita": 140},
+  "fonte": "Arial Black",
+  "titulo": {"tamanho": 84, "cor": "FFFFFF", "destaque": "FF2A2A", "contorno": 8, "sombra": 3, "y": 330, "pop_quadros": 6, "max_chars_linha": 18},
+  "fala": {"tamanho": 66, "cor": "35E6FF", "contorno": 7, "sombra": 3, "y_base": 1440, "max_chars_linha": 20, "max_linhas": 2, "sai_depois": 0.3, "pausa_entre_falantes": 0.25},
+  "texto": {"tamanho": 130, "cor": "FFE14D", "contorno": 10, "sombra": 4, "y": 960, "dur": 0.6, "giro": -8},
+  "efeitos": {
+    "clarao_quadros": 6, "clarao_cor": "FFFFFF",
+    "impacto_quadros": 2, "impacto_contraste": 1.9, "impacto_saturacao": 0.15,
+    "zoom_soco": {"ida": 6, "volta": 10, "escala": 1.12},
+    "linhas_entrada": 4, "linhas_opacidade": 0.55, "raios_opacidade": 0.35
+  },
+  "nitidez": "unsharp=5:5:0.4",
+  "camadas_pico_db": {"voz": -12, "efeito": -6, "movimento": -14, "objeto": -16, "passo": -26, "ambiente": -32, "musica": -16, "interface": -14},
+  "musica_abaixa_db_na_fala": -8,
+  "voz_eco": "aecho=0.8:0.5:38:0.12",
+  "ajustes_quadros": {"impacto": -1, "movimento": -5, "revelacao": 0},
+  "ambiente_entra_s": 0.5,
+  "ambiente_sai_s": 0.3,
+  "tremores": {
+    "pancada":   {"forte": true,  "dur": 0.35},
+    "explosao":  {"forte": true,  "dur": 0.9},
+    "terremoto": {"forte": false, "dur": 2.5},
+    "mao":       {"forte": false, "dur": 0}
+  },
+  "regras": {
+    "plano_min": 1.5, "plano_max": 3.0, "plano_max_troca_de_rosto": 3.0,
+    "acao_no_primeiro_segundo": true,
+    "claroes_por_segundo": 3, "tremores_fortes_por_minuto": 4,
+    "whoosh_min_s": 0.15, "fala_max_s": 2.5, "fala_max_palavras": 6,
+    "gritos_por_episodio": 2, "curto_min": 20, "curto_max": 26,
+    "ritmo_min_s": 1.5, "ritmo_max_s": 3.0
+  }
+}

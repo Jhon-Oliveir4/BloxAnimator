@@ -145,6 +145,10 @@ Para o **compilado do TikTok**: 3 ou 4 avulsos do mesmo tema, com o título troc
 
 ## 4. Procedimento de cada vídeo
 
+O passo a passo técnico (roteiro compilado, gravação pelo MCP do Studio, montagem e conferências automáticas, com o som
+sempre no quadro certo) está no [08-fluxo-gravacao-e-edicao.md](08-fluxo-gravacao-e-edicao.md). Abaixo, o que cada etapa
+precisa garantir.
+
 ### 4.1 Roteiro (Claude escreve, o dono aprova)
 1. Escolher o molde e a situação. Conferir na planilha de ideias que **não repete** a situação dos últimos 15 vídeos.
 2. Escrever a **ficha do episódio**: título, cenário, elenco, e uma linha por tomada
@@ -211,5 +215,5 @@ Para o **compilado do TikTok**: 3 ou 4 avulsos do mesmo tema, com o título troc
 
 1. ~~Definir o elenco~~: feito em [02-elenco.md](02-elenco.md); roteiros em [03-roteiros.md](03-roteiros.md).
 2. Montar o estúdio de shorts no Studio: o mapa já tem construtor ([07-mapa-de-animacao.md](07-mapa-de-animacao.md)); faltam o elenco, o diretor de cena e a biblioteca de reações.
-3. Montagem: um `montar_short.py` (tela cheia, título fixo, compilado), em cima do `conferir_gravacao.py` ([06-montagem-e-mixagem.md](06-montagem-e-mixagem.md)).
+3. Montagem e gravação: as peças do [08-fluxo-gravacao-e-edicao.md](08-fluxo-gravacao-e-edicao.md), seção 8, na ordem; o computador de gravação se prepara pelo [09-instalacao-pc-de-gravacao.md](09-instalacao-pc-de-gravacao.md).
 4. Episódio piloto: 3 avulsos e 1 compilado, conferidos pela lista da seção 4.5.
