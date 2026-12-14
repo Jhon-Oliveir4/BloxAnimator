@@ -2,9 +2,9 @@
 
 Uso:  python conferir_gravacao.py <gravacao.mp4> [--json saida.json]
 
-O que confere (guia: docs/12-camera-efeitos-e-gravacao-vertical.md, seção 3):
+O que confere (guia: docs/05-camera-efeitos-e-gravacao.md, seção 3):
 1. Formato do arquivo: codec, tamanho, quadros por segundo (o esperado é 60).
-2. A claquete: o primeiro quadro branco que o Studio mostra (Shorts/studio/Claquete.luau).
+2. A claquete: o primeiro quadro branco que o Studio mostra (studio/Claquete.luau).
    - O retângulo branco é exatamente a área do jogo (sem as barras do Studio): vira o recorte da montagem.
    - O quadro dele é o tempo zero do episódio: o som se alinha por ele.
 3. A qualidade: o recorte em pé (9:16) tem de ter pelo menos 1080x1920 pixels; acima disso, a redução deixa mais nítido.

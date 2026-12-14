@@ -1,21 +1,17 @@
 # Câmera, efeitos e gravação vertical
 
 Como filmar os shorts: ângulos, movimentos de câmera, tremores, impactos, efeitos visuais (VFX) e a gravação em pé (9:16)
-sem perder qualidade. Complementa o [11-sonoplastia-e-animacao.md](11-sonoplastia-e-animacao.md), que cuida do som e da
+sem perder qualidade. Complementa o [04-sonoplastia-e-animacao.md](04-sonoplastia-e-animacao.md), que cuida do som e da
 atuação. Revisão feita em 14/12/2026.
 
 ---
 
-## 1. Como está hoje
+## 1. Por que gravar de outro jeito
 
-| Parte | Situação | Serve para os shorts? |
-|---|---|---|
-| **OBS** (`_Config-OBS`, perfil "Chaos Racing Gameplay") | Grava **deitado**, 1920×1080, 60 fps, NVENC, qualidade **"Small"** (arquivo pequeno, com mais perda) | **Não.** Veja o problema abaixo |
-| **Vertical na montagem** (`montar_v3.py`) | Recorta o jogo do vídeo deitado, põe no meio e enche o resto com o fundo desfocado | Bom para anúncio de jogo. **Ruim para animação**, que ocupa a tela inteira |
-| **Câmera de trailer** (`TrailerCameraController`, rea-devtest) | 10 tomadas fixas trocadas por tecla, pensadas para tela deitada | Só a ideia. Não lê roteiro nem tempo |
-| **Câmera do Chaos Racing** (`CameraController`) | Tremor com limite (2 graus, 0,4 s, nunca gira), desfoque de fundo, escurecer as bordas | **Sim, a lógica do tremor** serve de base |
-| **Efeitos do Chaos Racing** (`EffectController`) | Fumaça, rastro, explosão de partículas e tremor ligados a cada ação | **Sim, como modelo**: cada ação dispara efeito, som e tremor juntos |
-| **Diretor de cena, câmera vertical, biblioteca de efeitos dos shorts** | Não existem | A fazer (seção 8) |
+Os anúncios dos jogos eram gravados **deitados** (1920×1080), com o OBS em qualidade "Small", e a montagem recortava a parte
+do meio para o vídeo em pé, com fundo desfocado. Isso serve para anúncio, não para animação, que ocupa a tela inteira.
+O que veio dos jogos e continua valendo: tremor com limite, fundo desfocado, e cada ação disparando efeito, som e tremor
+juntos.
 
 **O problema da qualidade:** para tirar um vídeo em pé de uma gravação deitada de 1920×1080, sobra uma faixa de só
 **608×1080 pixels**. Esticada até 1080×1920, ela fica **1,8 vez maior** que o original, e o vídeo fica borrado. Somado à
@@ -75,8 +71,8 @@ uma gravação nativa em 1080: o serrilhado das bordas some, porque o Roblox sua
 1. Baixar o instalador oficial na página de versões do projeto ("VirtualDriverControl", versão 26.12.3) e instalar.
 2. No Virtual Driver Control: 1 tela virtual, resolução personalizada 2160×3840, 60 Hz, placa RTX 3060.
 3. Em Configurações do Windows → Tela: a nova tela fica **à direita** do monitor principal, em escala de **100 %**.
-4. Rodar `_Config-OBS\instalar-shorts-vertical.ps1`, com o OBS fechado. Ele cria o perfil e as cenas "Shorts Vertical" e um
-   atalho na área de trabalho, sem mexer no perfil do Chaos Racing.
+4. Rodar `obs\instalar-shorts-vertical.ps1`, com o OBS fechado. Ele cria o perfil e as cenas "Shorts Vertical" e um
+   atalho na área de trabalho, sem mexer nos outros perfis.
 5. Levar o Studio para a tela virtual: clicar nele e apertar **Win+Shift+→**, depois maximizar.
 6. **Tirar os painéis da tela virtual:** arrastar o Explorer, as Propriedades e a Saída para o monitor KBZ. Na tela virtual
    fica só a área do jogo (com a barra de cima).
@@ -106,17 +102,17 @@ comem altura. Por isso é só o plano B.
 
 ### A claquete faz o recorte sozinha
 
-Em toda tomada, o diretor de cena começa com a **claquete** (`Shorts/studio/Claquete.luau`): a área do jogo fica toda
-branca por 6 quadros. O script `Shorts/scripts/conferir_gravacao.py`:
+Em toda tomada, o diretor de cena começa com a **claquete** (`studio/Claquete.luau`): a área do jogo fica toda
+branca por 6 quadros. O script `montagem/conferir_gravacao.py`:
 - acha esse quadro branco: ele é o **tempo zero** do episódio, onde o som se alinha;
 - mede o retângulo branco: é exatamente a área do jogo, sem a barra do Studio, e vira o **recorte 9:16** da montagem. Ninguém
-  mede recorte à mão, como nos anúncios (`crop=1920:1000:0:40`);
+  mede recorte à mão;
 - avisa se o recorte ficou menor que 1080×1920 (a imagem esticaria) e se houve **trancos** (quadro repetido no meio de um
   movimento);
 - grava o resultado num `.json` que a montagem lê.
 
 ```
-python Shorts\scripts\conferir_gravacao.py Gravacoes\2026-12-20_15-00-00.mp4 --json ep001-tomada1.json
+python montagem\conferir_gravacao.py Gravacoes\2026-12-20_15-00-00.mp4 --json ep001-tomada1.json
 ```
 
 ### Ajustes do Studio
@@ -130,15 +126,15 @@ python Shorts\scripts\conferir_gravacao.py Gravacoes\2026-12-20_15-00-00.mp4 --j
   - testar gravar no modo **Run** (F8, sem jogador), que não mostra os botões do Roblox no canto.
 - **O roteiro roda sozinho:** nada de teclado durante a tomada (a regra do WASD).
 
-### Ajustes do OBS (perfil "Shorts Vertical", já pronto em `_Config-OBS`)
+### Ajustes do OBS (perfil "Shorts Vertical", já pronto em `obs`)
 
-| Item | Perfil do Chaos Racing (hoje) | Perfil "Shorts Vertical" |
+| Item | Perfil antigo (anúncios dos jogos) | Perfil "Shorts Vertical" |
 |---|---|---|
 | Tela (base e saída) | 1920×1080 | **2160×3840**, igual à tela virtual, sem reduzir na gravação |
 | Saída | Simples, qualidade "Small" | **Avançada: HEVC (H.265) pela NVENC, CQP 16, preset P7** (quase sem perda) |
 | Formato | MP4 híbrido | MP4 híbrido no OBS 30.2 ou mais novo; MKV nos antigos (o instalador escolhe). Nos dois, o arquivo não se perde se o OBS travar |
 | Quadros | 60 | 60 |
-| Áudio | do jogo | **nenhum** (o som entra na montagem, 11-sonoplastia, seção 4) |
+| Áudio | do jogo | **nenhum** (o som entra na montagem, 04-sonoplastia, seção 4) |
 | Cena | recorte medido à mão | janela inteira do Studio, pixel por pixel; o recorte vem da claquete |
 
 **Espaço em disco:** nessa qualidade, um minuto gravado ocupa perto de 1 GB (estimativa). O SSD de 1 TB comporta centenas de
@@ -157,7 +153,7 @@ nitidez.
 
 - No OBS, a contagem de quadros pulados deve ser **0** (menu Exibir → Estatísticas).
 - O `conferir_gravacao.py` aponta cada tranco pelo segundo. Tranco é refazer a tomada ou baixar um degrau da tela virtual.
-- A folha de miniaturas continua sendo a conferência visual de cada vídeo (03-montagem, "Folha de miniaturas").
+- A folha de miniaturas continua sendo a conferência visual de cada vídeo ([06-montagem-e-mixagem.md](06-montagem-e-mixagem.md), seção 4).
 
 ---
 
@@ -234,7 +230,7 @@ parecem trocar de lugar.
 | **Terremoto** | ameaça chegando, vovô contando história épica | 0,5 a 1 grau, contínuo |
 | **Mão** (câmera "na mão") | cenas de tensão e de medo | 0,2 a 0,4 grau, contínuo |
 
-Nos jogos, a regra é nunca girar a câmera (para ninguém enjoar). **Nos shorts, o giro de até 3 graus é permitido**, porque
+Em jogo, a regra é nunca girar a câmera (para ninguém enjoar). **Nos shorts, o giro de até 3 graus é permitido**, porque
 é curto e faz parte da piada. **No máximo 4 tremores fortes por minuto**; mais que isso cansa.
 
 ---
@@ -255,7 +251,7 @@ Nos jogos, a regra é nunca girar a câmera (para ninguém enjoar). **Nos shorts
 | Confete e serpentina | ParticleEmitter | comemoração |
 | Aura de poder | ParticleEmitter + Beam + Highlight | imaginação, "modo épico" |
 | Brilho (a bola rosa do @v1tin, o objeto mágico) | PointLight + Bloom | objeto importante |
-| Cor da hora (dia quente, noite roxa) | ColorCorrection + Atmosphere | troca de cena (10-roteiros, mecanismo 4) |
+| Cor da hora (dia quente, noite roxa) | ColorCorrection + Atmosphere | troca de cena (03-roteiros, mecanismo 4) |
 | Fundo desfocado no close | DepthOfField | todo close |
 | Clarão rápido | ColorCorrection (`Brightness`) | só se precisar acontecer junto do 3D |
 
@@ -270,7 +266,7 @@ Nos jogos, a regra é nunca girar a câmera (para ninguém enjoar). **Nos shorts
 | **Fundo de raios** atrás do personagem | glória, vitória |
 | **Quadro de impacto** (2 quadros de alto contraste ou negativo) | o golpe principal do episódio |
 | **Borrão de movimento** | chicote e gestos rápidos |
-| **Legendas e título fixo** | sempre (10-roteiros, seção 4) |
+| **Legendas e título fixo** | sempre (03-roteiros, seção 4) |
 
 ### Segurança para crianças
 
@@ -279,7 +275,7 @@ Nos jogos, a regra é nunca girar a câmera (para ninguém enjoar). **Nos shorts
 
 ### Imagem e som juntos
 
-Cada efeito do roteiro tem o seu som, no mesmo tempo, na lista de eventos do episódio (11-sonoplastia, seção 4):
+Cada efeito do roteiro tem o seu som, no mesmo tempo, na lista de eventos do episódio (04-sonoplastia, seção 4):
 
 ```json
 { "t": 12.40, "fx": "poeira_aterrissa", "som": "impacto/pof", "tremor": "pancada" }
@@ -291,7 +287,7 @@ Cada efeito do roteiro tem o seu som, no mesmo tempo, na lista de eventos do epi
 
 | # | O que | Onde | Por quê |
 |---|---|---|---|
-| 1 | ~~Perfil e cenas do OBS "Shorts Vertical"~~ **feito** | `_Config-OBS` | — |
+| 1 | ~~Perfil e cenas do OBS "Shorts Vertical"~~ **feito** | `obs` | — |
 | 2 | Instalar a tela virtual no PC de gravação (seção 3) | o dono, no PC da RTX 3060 | instalar driver pede administrador |
 | 3 | Diretor de cena em Luau, que lê o JSON do episódio: posição, animação, rosto, câmera, tremor e efeito em cada tempo | jogo de gravação | substitui as teclas da câmera de trailer |
 | 4 | Câmera vertical com os planos da seção 5 e os movimentos da seção 6 (CutsceneService, RbxCameraShaker, spr) | jogo de gravação | — |

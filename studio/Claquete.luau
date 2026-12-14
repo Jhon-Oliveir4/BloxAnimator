@@ -1,9 +1,9 @@
 --!strict
 -- Claquete: cobre a câmera com um quadro todo branco por alguns quadros, no começo de cada tomada.
 --
--- Para que serve (docs/12-camera-efeitos-e-gravacao-vertical.md, seção 3):
+-- Para que serve (docs/05-camera-efeitos-e-gravacao.md, seção 3):
 --   1. O retângulo branco mostra exatamente onde está a área do jogo na gravação do OBS. O script
---      Shorts/scripts/conferir_gravacao.py usa esse retângulo como recorte, então as barras do Studio
+--      montagem/conferir_gravacao.py usa esse retângulo como recorte, então as barras do Studio
 --      nunca entram no vídeo e ninguém precisa medir recorte à mão.
 --   2. O primeiro quadro branco é o tempo zero do episódio: o som da montagem se alinha por ele.
 --

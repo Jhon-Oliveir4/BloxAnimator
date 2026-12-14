@@ -1,6 +1,6 @@
-# Shorts de animação Roblox: procedimento
+# Shorts de animação Roblox: referências, formato e procedimento
 
-Guia para produzir shorts de animação (YouTube Shorts, TikTok, Instagram Reels) com o mesmo fluxo dos anúncios:
+Guia para produzir shorts de animação (YouTube Shorts, TikTok, Instagram Reels), sempre pelo mesmo fluxo:
 **animação, câmera e bipes de voz em Luau no Roblox Studio → OBS → montagem por script (Python + FFmpeg)**.
 Público: **10 a 14 anos**. Estilo de referência: **@YourNoobDude**, **@Mashles27**, **@StreenMann** e **@v1tin**
 (comparação na seção 1.1). Pesquisa feita em 14/12/2026.
@@ -115,7 +115,7 @@ Público: **10 a 14 anos**. Estilo de referência: **@YourNoobDude**, **@Mashles
 | Título | Escrito no topo durante o vídeo inteiro, curto, com no máximo 2 linhas |
 | Fala | Só bipes melódicos e balões curtos. A história precisa funcionar **sem ler e sem som** |
 | Tema | Situação de casa, de escola, de irmãos, de avós, de pet, de videogame. Luta "épica" só como piada (o irmão vira herói de anime para pegar o último biscoito), sem sangue |
-| Cenários | A casa da família é o cenário base. Variações: escola, mercado, praia, neve, festa, e os mapas dos nossos jogos (FASTFOOD, Chaos Racing) como "passeio da família" |
+| Cenários | A casa da família é o cenário base. Variações: escola, mercado, praia, neve, festa e parque (mapa de animação: [07-mapa-de-animacao.md](07-mapa-de-animacao.md)) |
 
 ### Os 6 moldes de roteiro
 
@@ -155,11 +155,11 @@ Para o **compilado do TikTok**: 3 ou 4 avulsos do mesmo tema, com o título troc
 1. A ficha vira um módulo Luau (`Episodios/EPxxx.luau`) que o **diretor de cena** executa sozinho:
    posiciona o elenco, troca rostos, toca animações e emotes, move a câmera e dispara os bipes no tempo certo.
 2. Reaproveitar sempre: o elenco, a casa, as posições de câmera, a biblioteca de reações e o kit de sons.
-   A voz com melodia já existe nos jogos (`SoundController.Voice`).
+   A voz com melodia segue os perfis do [02-elenco.md](02-elenco.md), seção 4.
 3. Interface do jogo escondida, nenhuma janela do Studio aparecendo (a janela "[Server] problems" nunca).
 
 ### 4.3 Gravação (OBS)
-- Mesma configuração dos anúncios: 1920×1080, 60 fps, gravando em paisagem. O vertical é feito na montagem.
+- Em pé, num monitor virtual de 2160×3840, 60 fps, perfil "Shorts Vertical" do OBS ([05-camera-efeitos-e-gravacao.md](05-camera-efeitos-e-gravacao.md), seção 3).
 - Uma tomada por "Play". Se algo sair errado, grava de novo: o episódio é sempre igual porque é script.
 
 ### 4.4 Montagem (script Python + FFmpeg)
@@ -201,15 +201,15 @@ Para o **compilado do TikTok**: 3 ou 4 avulsos do mesmo tema, com o título troc
 
 ## 7. Som
 
-- **Bipes**: a mesma ideia do `SoundController.Voice` dos jogos, um timbre por personagem.
-- **Trilha**: composta por script, como o `compor_trilha.py`. A trilha de anime do canal de referência **não** é opção:
+- **Bipes**: um timbre e um perfil de voz por personagem ([02-elenco.md](02-elenco.md), seção 4).
+- **Trilha**: composta por script nosso. A trilha de anime do canal de referência **não** é opção:
   dá reclamação de direitos e tira o dinheiro do vídeo.
-- **Músicas do Roblox** (biblioteca APM): só dentro do Roblox. Não use no vídeo (veja [07-direitos-e-cuidados.md](07-direitos-e-cuidados.md)).
+- **Músicas do Roblox** (biblioteca APM): só dentro do Roblox. Não use no vídeo (veja [04-sonoplastia-e-animacao.md](04-sonoplastia-e-animacao.md), seção 1).
 - Música da moda: o dono pode pôr pelo app da rede, baixinha, na hora de publicar.
 
 ## 8. Próximas etapas
 
-1. ~~Definir o elenco~~: feito em [09-elenco.md](09-elenco.md); roteiros em [10-roteiros.md](10-roteiros.md).
-2. Montar o estúdio de shorts no Studio: a casa, o elenco, o diretor de cena, as câmeras e a biblioteca de reações.
-3. Adaptar a montagem: um `montar_short.py` em cima do `montar_v3.py` (tela cheia, título fixo, compilado).
+1. ~~Definir o elenco~~: feito em [02-elenco.md](02-elenco.md); roteiros em [03-roteiros.md](03-roteiros.md).
+2. Montar o estúdio de shorts no Studio: o mapa já tem construtor ([07-mapa-de-animacao.md](07-mapa-de-animacao.md)); faltam o elenco, o diretor de cena e a biblioteca de reações.
+3. Montagem: um `montar_short.py` (tela cheia, título fixo, compilado), em cima do `conferir_gravacao.py` ([06-montagem-e-mixagem.md](06-montagem-e-mixagem.md)).
 4. Episódio piloto: 3 avulsos e 1 compilado, conferidos pela lista da seção 4.5.

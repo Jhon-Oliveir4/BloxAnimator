@@ -1,6 +1,110 @@
-# TASKS — registro do trabalho
+# TASKS — registro do trabalho do BloxAnimator
 
 O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como foi verificado e o que ficou pendente.
+
+---
+
+## 14/12/2026 — Mapa com objetos 3D de verdade, acabamento e luz caprichada
+
+**Pedido:**
+- O mapa deve ter objetos 3D de verdade, que já existem no Roblox, como foi feito no rea-devtest.
+- O ambiente deve ser bonito, com atenção aos pequenos detalhes, e a iluminação conta muito.
+
+**Como o rea-devtest faz (estudado antes de mudar):**
+- O `PropLibrary.luau` carrega peças do "Synty City Pack", publicado pela conta Roblox, pelo número.
+- Ele limpa os scripts e as peças que mexem e encaixa cada uma no tamanho certo.
+- Aceita também um modelo escolhido pelo dono em ServerStorage.
+- O `LightingSetup.luau` guarda a luz aprovada depois de duas rodadas ("nem fraca, nem forte").
+- O Chaos Racing tem a lista de modelos clássicos da conta Roblox (árvores, pedra, flores, tocha, poço).
+
+**O que foi feito em `studio/ConstruirMapa.luau`:**
+- **Objetos:**
+  - Novo `Mobiliar()`: carrega os modelos da conta Roblox, limpa, encaixa sem deformar e reveza as variações.
+  - A ordem de preferência: o modelo do dono em `ServerStorage.BloxAnimator_Modelos.<Tipo>`, depois o da conta Roblox,
+    depois a caixa azul com o texto de busca.
+  - São **112 lugares**: **80 já com modelo 3D**, entre árvores, postes, bancos, lixeiras, vasos, floreiras, guarda-sol,
+    mesas e cadeiras, carros, prédios ao longe, pedras, flores, tochas e poço.
+  - Ficam **32 caixas azuis**, para os tipos sem modelo conferido: sofá, camas, geladeira, carteiras e outros.
+  - Corrigido o carro, que estava atravessado na rua.
+- **Detalhes, feitos com blocos:**
+  - janelas com vidro, moldura, peitoril e travessa;
+  - batentes e rodapé;
+  - telhado de duas águas com beiral, cumeeira e oitões;
+  - na casa: degrau e marquise na porta, canteiros, entrada da garagem e varanda;
+  - guias na rua e prédios ao longe;
+  - na escola: beiral, marquise, faixa no corredor e quadra pintada.
+- **Luz:**
+  - O dia usa os números aprovados no rea-devtest.
+  - O céu tem sol, estrelas, nuvens e raios de sol suaves.
+  - Os climas acendem e apagam as luzes dos cômodos, dos postes, da arandela e das tochas.
+  - O estúdio ganhou uma luz de contorno.
+- `docs/07-mapa-de-animacao.md` foi reescrito nas seções 4 a 6.
+
+**Também nesta rodada:**
+- O repositório foi renomeado no GitHub para **BloxAnimator**, com a descrição nova.
+- A cópia local já aponta para o endereço novo.
+
+**Verificado:**
+- todo lugar tem um tipo que existe no catálogo;
+- blocos e parênteses do Luau estão equilibrados;
+- conferidos à mão: as posições (nada atravessa parede nem fica no meio da rua), a direção dos bancos e das cadeiras e a
+  conta do telhado.
+
+**Não verificado:**
+- o mapa não rodou no Studio;
+- não se sabe se os modelos carregam pela Command Bar;
+- não se conferiu a frente de cada modelo nem o lado do telhado.
+
+---
+
+## 14/12/2026 — Limpeza: o repositório vira o BloxAnimator, e o mapa de animação
+
+**Pedido:**
+- Limpar o resíduo do começo do repositório e o código que não serve mais.
+- Tirar tudo dos outros jogos (FASTFOOD e Chaos Racing) e focar em animações curtas; propaganda pode, mas não é o foco.
+- Trocar o nome para algo como "bloxanimator".
+- Deixar pronto um código que cria, no Roblox Studio, um mapa só para animações.
+- As configurações atuais (perfil "Shorts Vertical", claquete, conferência e guias de animação) são as principais e ficam.
+
+**O que foi feito:**
+- **Saiu:**
+  - a pasta FASTFOOD inteira: vozes, efeitos, roteiro, scripts `montar_v2`, `montar_v3`, `montar_trailer`,
+    `gerar_vozes`, `compor_trilha` e o projeto antigo do DaVinci;
+  - o guia do Chaos Racing e o perfil, as cenas e os scripts do OBS do Chaos Racing;
+  - a configuração do DaVinci do Chaos Racing e o `LEIA-ME.md`;
+  - os guias antigos 01, 02, 05, 06 e 07 (fluxo de anúncios, gravação do jogo, histórico do FASTFOOD, mapa das gravações,
+    direitos dos anúncios).
+  - Tudo continua no histórico do Git, se um dia for preciso.
+- **Ficou, só mudando de pasta e sem mudar o conteúdo:**
+  - `obs/` (perfil, cenas e instalador "Shorts Vertical");
+  - `studio/Claquete.luau`;
+  - `montagem/conferir_gravacao.py`.
+- **Guias renumerados na ordem do fluxo:** 01 referências e formato, 02 elenco, 03 roteiros, 04 sonoplastia e animação,
+  05 câmera, efeitos e gravação, 06 montagem e mixagem, 07 mapa de animação. As ligações e menções foram corrigidas, e as
+  menções aos jogos saíram.
+- **Os antigos 03 e 04 viraram o `06-montagem-e-mixagem.md`:** ficaram só as receitas de FFmpeg e de mixagem que valem
+  para os shorts.
+- **`studio/ConstruirMapa.luau`**, conforme a regra de fazer por código só blocos e chão:
+  - **Bairro:** casa dos Tuti em 2 andares com escada, quintal com cerca, rua com faixas.
+  - **Escola:** sala com lousa, corredor, refeitório e pátio.
+  - **Mundo da imaginação:** ilha flutuante.
+  - **Estúdio:** fundo infinito curvo.
+  - **Bastidor:** onde o avatar nasce no Play.
+  - **Marcas:** 19 de câmera e 18 de ator.
+  - **Lugares:** 41 caixas, uma para cada móvel da loja, com o texto de busca (na rodada seguinte, 112 lugares com
+    objetos 3D da loja).
+  - **Climas:** 5 (dia quente, madrugada azul, noite roxa, imaginação e estúdio), com luz contida.
+  - **Ao rodar de novo:** reconstrói só a própria pasta e nunca apaga a dos móveis.
+- `docs/07-mapa-de-animacao.md`, `README.md` novo e `.gitignore` novo.
+
+**Verificado:**
+- todas as ligações entre os documentos existem;
+- não sobrou menção a FASTFOOD, Chaos Racing, `rea-devtest` nem aos scripts apagados;
+- os 4 arquivos atuais mudaram só de pasta;
+- as contas de geometria do mapa foram revisadas à mão: portas, janelas, escada, curva do estúdio e distância entre os
+  cenários.
+
+**Não verificado:** o `ConstruirMapa.luau` não rodou no Studio, e este computador não tem ferramenta de checagem de Luau.
 
 ---
 
