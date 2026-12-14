@@ -1,10 +1,11 @@
-# vídeos e projetos pesados ficam fora (Vídeos\Anuncios\...)
+# vídeos, áudios gerados e projetos pesados ficam fora (Vídeos\Shorts\...)
 *.mp4
 *.mov
 *.mkv
+*.wav
 *.drp
-# trilha gerada por compor_trilha.py
-FASTFOOD/audio/musica/*.wav
+*.rbxl
+*.rbxlx
 # Python
 __pycache__/
 *.pyc

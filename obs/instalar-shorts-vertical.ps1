@@ -1,6 +1,6 @@
-# Instala o perfil "Shorts Vertical" e a colecao de cenas "Shorts Vertical" no OBS, sem mexer no perfil do Chaos Racing.
+# Instala o perfil "Shorts Vertical" e a colecao de cenas "Shorts Vertical" no OBS, sem mexer nos outros perfis.
 # Grava em pe, 2160x3840 a 60 quadros, HEVC NVENC quase sem perda, sem audio (o som entra na montagem).
-# Guia: docs/12-camera-efeitos-e-gravacao-vertical.md, secao 3.
+# Guia: docs/05-camera-efeitos-e-gravacao.md, secao 3.
 #
 # Uso:  powershell -ExecutionPolicy Bypass -File instalar-shorts-vertical.ps1
 # Teste sem tocar no OBS de verdade:  -ConfigOBS <pasta> -SemAtalho

@@ -1,8 +1,8 @@
 # Roteiros: como criar, modelo e episódios prontos
 
 Como sai a ideia, como vira roteiro e como o roteiro vira cena em Luau. Os personagens, rostos e vozes estão em
-[09-elenco.md](09-elenco.md). O formato, os canais de referência e as regras das plataformas estão em
-[08-shorts-de-animacao.md](08-shorts-de-animacao.md).
+[02-elenco.md](02-elenco.md). O formato, os canais de referência e as regras das plataformas estão em
+[01-referencias-e-formato.md](01-referencias-e-formato.md).
 
 Duração dos roteiros desta página: **61 a 75 s** (passam do minuto, então valem para o pagamento do TikTok). Cada um tem
 um **corte curto** de 20 a 25 s para o Shorts e o Reels (seção 6).
@@ -147,8 +147,8 @@ Uma linha por cena, nesta tabela (cena com mais de 4 s vira 2 ou 3 planos na hor
 - **Tempo:** início–fim em segundos.
 - **Plano:** o plano principal da cena (aberto, médio, close, close extremo, de cima, ponto de vista, câmera lenta,
   travelling). Com setas (`médio → close`), a ordem dos planos dentro da cena.
-- **Rosto:** código do kit (09-elenco.md, seção 3). `A→B` = troca no mesmo plano.
-- **Bipes:** o texto do balão gera os bipes. `[grito]` e `[sussurro]` mudam o perfil (09-elenco.md, seção 4).
+- **Rosto:** código do kit (02-elenco.md, seção 3). `A→B` = troca no mesmo plano.
+- **Bipes:** o texto do balão gera os bipes. `[grito]` e `[sussurro]` mudam o perfil (02-elenco.md, seção 4).
 - **Som:** efeito e o que a trilha faz (entra, para, sobe).
 - **Impacto:** qual dos 8 mecanismos da seção 1 o plano usa.
 
@@ -269,10 +269,10 @@ Cada episódio acima já diz quais trechos entram. O título no topo é o mesmo.
 
 1. Cada linha da tabela vira uma entrada no módulo do episódio (`Episodios/EP001.luau`): tempo, câmera, personagem,
    animação, rosto, balão e som.
-2. O texto da coluna **Bipes** é passado ao perfil de voz do personagem (09-elenco.md, seção 4).
-   Os sons, os volumes e o tempo de cada efeito seguem o [11-sonoplastia-e-animacao.md](11-sonoplastia-e-animacao.md).
+2. O texto da coluna **Bipes** é passado ao perfil de voz do personagem (02-elenco.md, seção 4).
+   Os sons, os volumes e o tempo de cada efeito seguem o [04-sonoplastia-e-animacao.md](04-sonoplastia-e-animacao.md).
 3. O texto da coluna **Texto na tela** vai para a legenda da montagem; o título do topo é o mesmo do episódio inteiro.
-4. Depois da gravação, conferir pela lista da seção 4.5 do [08-shorts-de-animacao.md](08-shorts-de-animacao.md) e
+4. Depois da gravação, conferir pela lista da seção 4.5 do [01-referencias-e-formato.md](01-referencias-e-formato.md) e
    medir na folha de miniaturas: a imagem precisa mudar a cada 1,5 a 3 s (fora o close de troca de rosto).
 
 **Limites de conteúdo (valem para todo roteiro):** o chinelo voador nunca acerta ninguém, passa rente ou para na frente;

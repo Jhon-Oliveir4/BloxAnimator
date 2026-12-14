@@ -1,7 +1,7 @@
 # Elenco: a Família Tuti
 
 Bíblia dos personagens dos shorts de animação: quem é cada um, como é desenhado, como reage, quais rostos usa e qual é a
-voz em bipes. Todo roteiro ([10-roteiros.md](10-roteiros.md)) usa só personagens daqui. Personagem novo entra primeiro
+voz em bipes. Todo roteiro ([03-roteiros.md](03-roteiros.md)) usa só personagens daqui. Personagem novo entra primeiro
 aqui, depois no roteiro.
 
 ---
@@ -77,9 +77,9 @@ Regras de uso:
 
 ## 4. Vozes em bipes
 
-Mesma técnica do `SoundController.Voice` dos jogos (`rea-devtest` e `chaos-racing`): um bipe curto por letra, numa melodia
+Um bipe curto por letra, numa melodia
 feita da própria frase. A frase sobe na pergunta, fica mais alta na exclamação e desce na afirmação. Os campos abaixo são
-os do perfil de voz que já existe no código:
+os do perfil de voz:
 
 - `pitch`: altura (1,0 = normal);
 - `melody`: quanto a frase sobe e desce;
@@ -103,9 +103,8 @@ os do perfil de voz que já existe no código:
 | Prof. Nogueira | triangular muito grave | 0,66 | 0,04 | 3 | 0,058 | 0,13 | 0,01 | lento e reto |
 
 **Regras de voz:**
-- **Timbre próprio.** Os bipes dos jogos usam sons da loja do Roblox. Para os vídeos, geramos os nossos por script
-  (quadrada, triangular, senoide e dente de serra), como o `compor_trilha.py` faz com a música. Assim nada tem dono de
-  fora.
+- **Timbre próprio.** Nada de sons da loja do Roblox: geramos os nossos por script (quadrada, triangular, senoide e
+  dente de serra). Assim nada tem dono de fora.
 - Nunca dois personagens com o mesmo timbre **e** a mesma faixa de `pitch` em cena juntos.
 - **Grito** = a mesma voz com `pitch` +0,15 e `letter` −0,008, mais volume. **Sussurro** = `every` +1 e volume −40 %.
 - O texto que gera os bipes é o mesmo texto do balão. Frase curta: no máximo 6 palavras por balão.
@@ -121,4 +120,3 @@ os do perfil de voz que já existe no código:
 | Escola: sala de aula, corredor, refeitório, pátio | episódios de escola | branca e clara |
 | Quintal e rua | passeios, chegada de visita | sol forte |
 | "Mundo da imaginação" | lutas épicas, histórias do Vô Tito | céu aberto, cores saturadas, vento e partículas |
-| Mapas dos nossos jogos (FASTFOOD, Chaos Racing) | "a família vai ao restaurante", "a família na corrida" | a do próprio mapa |

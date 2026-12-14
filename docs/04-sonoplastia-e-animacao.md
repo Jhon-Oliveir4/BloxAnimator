@@ -1,8 +1,8 @@
 # Sonoplastia e animação
 
 Como cada som entra no tempo certo e no volume certo, e como a animação é feita de verdade (quadro a quadro, nunca um
-personagem andando com WASD e a câmera seguindo). Vale para todo episódio de [10-roteiros.md](10-roteiros.md), com as
-vozes de [09-elenco.md](09-elenco.md). Pesquisa feita em 14/12/2026.
+personagem andando com WASD e a câmera seguindo). Vale para todo episódio de [03-roteiros.md](03-roteiros.md), com as
+vozes de [02-elenco.md](02-elenco.md). Pesquisa feita em 14/12/2026.
 
 ---
 
@@ -87,7 +87,7 @@ menos 4 variações**, sorteadas sem repetir a mesma duas vezes seguidas, senão
 
 ## 3. Volumes
 
-Medidos no vídeo final. O alvo final de **-14 LUFS** é o mesmo dos anúncios ([04-audio-vozes-trilha.md](04-audio-vozes-trilha.md)).
+Medidos no vídeo final. O alvo final é **-14 LUFS** ([06-montagem-e-mixagem.md](06-montagem-e-mixagem.md)).
 
 | Camada | Nível | Regras |
 |---|---|---|
@@ -97,8 +97,8 @@ Medidos no vídeo final. O alvo final de **-14 LUFS** é o mesmo dos anúncios (
 | **Portas e objetos** | pico -16 dBFS | Mais baixo quando a câmera está longe |
 | **Passos** | pico -24 a -28 dBFS | Mais altos no close, mais baixos no plano aberto. Esquerda e direita conforme o personagem está na tela |
 | **Ambiente** | -36 a -40 LUFS, contínuo | **Nunca zero** (silêncio total soa como erro), a não ser num "silêncio" de propósito do roteiro |
-| **Música** | -22 LUFS sem fala; abaixa 8 dB quando alguém fala | O mesmo abaixamento automático dos anúncios |
-| **Final** | **-14 LUFS**, pico real -1,5 dBTP | `loudnorm` no fim, como nos anúncios |
+| **Música** | -22 LUFS sem fala; abaixa 8 dB quando alguém fala | Abaixamento automático ([06-montagem-e-mixagem.md](06-montagem-e-mixagem.md), seção 3) |
+| **Final** | **-14 LUFS**, pico real -1,5 dBTP | `loudnorm` no fim |
 
 **Teste obrigatório:** ouvir o vídeo no alto-falante do celular a 50 % do volume **e** no fone. Se alguma voz incomodar ou
 algum passo sumir, voltar à tabela.
@@ -174,7 +174,7 @@ A voz em bipes é a parte que mais pode irritar. Regras:
     `every` desse personagem.
 
 Os bipes dos vídeos são **gerados por nós** (onda quadrada, triangular, senoide e dente de serra, filtradas), não os sons
-da loja do Roblox que os jogos usam.
+da loja do Roblox.
 
 ---
 

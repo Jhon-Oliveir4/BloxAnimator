@@ -1,51 +1,55 @@
-# Anúncios e trailers de jogos Roblox
+# BloxAnimator
 
-Kit para produzir anúncios curtos (TikTok, Reels, Shorts) e trailers dos jogos Roblox, quase tudo automático:
-gravar no Roblox Studio com o OBS, montar com Python + FFmpeg, vozes neurais grátis e trilha original gerada por código.
+Produção de **animações curtas em Roblox** para TikTok, Instagram Reels e YouTube Shorts. O público é de **10 a 14 anos**,
+no estilo de @YourNoobDude, @Mashles27, @StreenMann e @v1tin. As mesmas ferramentas servem para vídeo de propaganda,
+mas esse não é o foco.
 
-Os vídeos (gravações e exportados) **não** ficam no repositório: ficam em `Vídeos\Anuncios\<jogo>\`.
+**O fluxo:**
+1. A animação, a câmera e os efeitos são feitos por scripts **Luau** no **Roblox Studio**.
+2. O **OBS** grava em pé, num monitor virtual em 4K.
+3. A montagem e todo o som são feitos por **Python e FFmpeg**.
 
-## Comece por aqui
+Nada de dublagem: os personagens falam em **bipes melódicos**, então o vídeo funciona em qualquer país.
+
+Os vídeos (gravações e exportados) **não** ficam no repositório: ficam em `Vídeos\Shorts\`.
+
+## Guias
 
 | Documento | Para quê |
 |---|---|
-| [docs/01-fluxo-de-producao.md](docs/01-fluxo-de-producao.md) | Passo a passo de um vídeo novo, do zero ao arquivo final |
-| [docs/02-gravacao-no-studio.md](docs/02-gravacao-no-studio.md) | Câmera de trailer, teclas do jogo, OBS, como gravar sem bagunçar a tela |
-| [docs/03-montagem-ffmpeg.md](docs/03-montagem-ffmpeg.md) | Como os scripts montam o vídeo e receitas de FFmpeg que funcionaram |
-| [docs/04-audio-vozes-trilha.md](docs/04-audio-vozes-trilha.md) | Vozes grátis, trilha original, mixagem e volume |
-| [docs/05-historico-fastfood.md](docs/05-historico-fastfood.md) | Cada versão feita, o que deu errado e o que foi aprovado |
-| [docs/06-mapa-das-gravacoes.md](docs/06-mapa-das-gravacoes.md) | Em que segundo de cada gravação está cada cena boa |
-| [docs/07-direitos-e-cuidados.md](docs/07-direitos-e-cuidados.md) | Música, vozes, nome do jogo: o que pode e o que não pode |
-| [docs/08-shorts-de-animacao.md](docs/08-shorts-de-animacao.md) | Shorts de animação (estilo @YourNoobDude, @Mashles27, @StreenMann, @v1tin): pesquisa, formato, roteiro e procedimento |
-| [docs/09-elenco.md](docs/09-elenco.md) | A Família Tuti: personagens, peças-assinatura, rostos e vozes em bipes |
-| [docs/10-roteiros.md](docs/10-roteiros.md) | Decupagem das referências, de onde vêm as ideias, modelo de roteiro e 3 episódios de 1 minuto prontos |
-| [docs/11-sonoplastia-e-animacao.md](docs/11-sonoplastia-e-animacao.md) | Direitos do som, biblioteca de efeitos, volumes, tempo de cada som, voz em bipes que não cansa, animação de verdade e repositórios do GitHub |
-| [docs/12-camera-efeitos-e-gravacao-vertical.md](docs/12-camera-efeitos-e-gravacao-vertical.md) | Gravação em pé sem perder qualidade, área segura, planos, movimentos e tremores de câmera, efeitos visuais |
-| [Shorts/](Shorts) | Ferramentas dos shorts: `studio/Claquete.luau` e `scripts/conferir_gravacao.py` (recorte 9:16, tempo zero, trancos) |
-| [_Config-OBS/instalar-shorts-vertical.ps1](_Config-OBS/instalar-shorts-vertical.ps1) | Perfil e cenas do OBS para gravar em pé, 2160×3840 |
+| [docs/01-referencias-e-formato.md](docs/01-referencias-e-formato.md) | Os 4 canais de referência, formatos e durações, regras das plataformas, procedimento de cada vídeo, público de 10 a 14 anos |
+| [docs/02-elenco.md](docs/02-elenco.md) | A Família Tuti: personagens, peças-assinatura, rostos e vozes em bipes |
+| [docs/03-roteiros.md](docs/03-roteiros.md) | Decupagem das referências, de onde vêm as ideias, modelo de roteiro e 3 episódios de 1 minuto prontos |
+| [docs/04-sonoplastia-e-animacao.md](docs/04-sonoplastia-e-animacao.md) | Direitos do som, biblioteca de efeitos, volumes, tempo de cada som, voz que não cansa, animação de verdade |
+| [docs/05-camera-efeitos-e-gravacao.md](docs/05-camera-efeitos-e-gravacao.md) | Gravação em pé em 4K sem virar o monitor, área segura, planos, movimentos, tremores e efeitos visuais |
+| [docs/06-montagem-e-mixagem.md](docs/06-montagem-e-mixagem.md) | Receitas de FFmpeg para o recorte, os textos, o clarão, a mixagem e o volume final |
+| [docs/07-mapa-de-animacao.md](docs/07-mapa-de-animacao.md) | O mapa de gravação no Studio: cenários, objetos 3D da loja, marcas de câmera e de ator, luz e climas |
 | [TASKS.md](TASKS.md) | Registro do trabalho: pedidos, o que foi feito, verificado e pendente |
-| [LEIA-ME.md](LEIA-ME.md) | Mapa das pastas no PC |
 
 ## Pastas
 
 ```
-README.md                 este arquivo
-LEIA-ME.md                mapa das pastas no PC
-docs\                     guias e histórico
-_Config-OBS\              cenas e perfil do OBS + scripts para instalar
-_Config-DaVinci\          projeto 9x16 e fontes no DaVinci Resolve
-Chaos-Racing\             guia de vídeos do Chaos Racing
-FASTFOOD\
-  roteiro-v2.md           roteiro dos anúncios verticais
-  scripts\                montar_v2/v3 (9:16), montar_trailer (16:9), gerar_vozes, compor_trilha
-  audio\                  vozes geradas e efeitos (a trilha .wav é gerada pelo script)
-  v1-davinci\             montagem antiga do vídeo 1 no DaVinci
+README.md                    este arquivo
+TASKS.md                     registro do trabalho (o mais recente no topo)
+docs\                        guias, na ordem do fluxo
+studio\                      código Luau para o Roblox Studio
+  ConstruirMapa.luau         monta o mapa de animação (cenários, objetos 3D da loja, marcas, luz e climas)
+  Claquete.luau              quadro branco no começo de cada tomada (tempo zero e recorte)
+obs\                         OBS para gravar em pé
+  instalar-shorts-vertical.ps1   instala o perfil e as cenas "Shorts Vertical"
+montagem\                    scripts Python + FFmpeg
+  conferir_gravacao.py       confere a gravação: claquete, recorte 9:16, nitidez e trancos
 ```
 
-## Resultado aprovado (dezembro de 2026)
+## Situação (14/12/2026)
 
-| Vídeo | Formato | Script |
-|---|---|---|
-| Anúncio 3 (tour do lobby + gameplay, voz Antonio) | 1080x1920, 60 fps, 31 s | `FASTFOOD/scripts/montar_v3.py` |
-| Trailer com textos | 1920x1080, 60 fps, 48 s | `montar_trailer.py` |
-| Trailer sem textos (site do jogo) | 1920x1080, 60 fps, 48 s | `montar_trailer.py --sem-texto` |
+- **Prontos:** os guias de referência, elenco, roteiros, som, câmera e montagem; o perfil do OBS; a claquete; a conferência
+  da gravação; o construtor do mapa.
+- **Ainda não testados no Studio nem no PC de gravação:** o mapa, a claquete, o OBS e a tela virtual.
+- **A fazer:**
+  - o diretor de cena, que lê o roteiro e anima;
+  - a câmera vertical;
+  - a biblioteca de efeitos;
+  - o `montar_short.py`;
+  - os rostos e as roupas da loja;
+  - o piloto de 15 s do EP001.
