@@ -19,6 +19,7 @@ Os vídeos (gravações e exportados) **não** ficam no repositório: ficam em `
 | [docs/08-shorts-de-animacao.md](docs/08-shorts-de-animacao.md) | Shorts de animação (estilo @YourNoobDude, @Mashles27, @StreenMann, @v1tin): pesquisa, formato, roteiro e procedimento |
 | [docs/09-elenco.md](docs/09-elenco.md) | A Família Tuti: personagens, peças-assinatura, rostos e vozes em bipes |
 | [docs/10-roteiros.md](docs/10-roteiros.md) | Decupagem das referências, de onde vêm as ideias, modelo de roteiro e 3 episódios de 1 minuto prontos |
+| [docs/11-sonoplastia-e-animacao.md](docs/11-sonoplastia-e-animacao.md) | Direitos do som, biblioteca de efeitos, volumes, tempo de cada som, voz em bipes que não cansa, animação de verdade e repositórios do GitHub |
 | [LEIA-ME.md](LEIA-ME.md) | Mapa das pastas no PC |
 
 ## Pastas
