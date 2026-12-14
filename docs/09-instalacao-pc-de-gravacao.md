@@ -158,14 +158,15 @@ Preencha ao instalar. Atualizar qualquer item pede um novo teste de sincronia (o
 
 | Item | Versão | Data | Observação |
 |---|---|---|---|
-| Driver NVIDIA | | | |
-| Virtual Display Driver | | | |
-| Python | | | |
-| FFmpeg | | | |
-| OBS Studio | | | |
-| Roblox Studio | | | |
+| Driver NVIDIA | 621.01 (Windows: 32.0.16.2101) | 14/12/2026 | já estava instalado; não conferido se é o ramo "Studio" |
+| Virtual Display Driver | | | ainda não instalado: só as 2 telas físicas |
+| Git | 2.56.1.windows.2 | 14/12/2026 | winget `Git.Git` |
+| Python | 3.12.10 | 14/12/2026 | já estava instalado |
+| FFmpeg | 9.1 (full_build) | 14/12/2026 | já estava instalado |
+| OBS Studio | 33.0.3 | 14/12/2026 | já estava instalado; perfil "Shorts Vertical" instalado pelo script |
+| Roblox Studio | 0.750.0.7502041 | 14/12/2026 | já estava instalado |
 | MCP do Studio (ferramentas que apareceram) | | | |
-| Blender | | | |
+| Blender | 5.3.1 | 14/12/2026 | winget `BlenderFoundation.Blender` |
 | Plugin do Cautioned (Studio e Blender) | | | |
 | Apex Animator (se usar) | | | |
 

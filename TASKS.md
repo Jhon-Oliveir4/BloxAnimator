@@ -4,6 +4,32 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Instalação do computador de gravação (guia 09)
+
+**Pedido:** "Verifique o meu repositório e instale as especificações e programas necessários."
+
+**Feito:**
+- Repositório clonado em `Downloads\BEL DEV\BloxAnimator`.
+- Instalados pelo winget, com a aprovação de administrador feita pelo dono: Git 2.56.1 e Blender 5.3.1.
+- Já estavam instalados: driver NVIDIA 621.01, Python 3.12.10, FFmpeg 9.1, OBS 33.0.3 e Roblox Studio 0.750.
+- Perfil e cenas "Shorts Vertical" instalados no OBS, com o atalho na Área de Trabalho.
+- Biblioteca de sons gerada (`produzir.py sons`): 92 arquivos e `sons/sons.json`.
+- Tabela de versões do guia 09 (seção 7) preenchida.
+
+**Verificado:**
+- 25 testes passaram.
+- `git --version` e `blender --version` respondem.
+- O MCP do Studio está conectado, mas não havia place aberto.
+
+**Pendente (com o dono):**
+- Tela virtual em pé (pede administrador).
+- Senha do WebSocket do OBS na variável `OBS_WS_SENHA`.
+- Plugins do Cautioned no Studio e no Blender.
+- Abrir o OBS pelo atalho e conferir HEVC NVENC, CQP 16, P7.
+- Abrir o place `BloxAnimator - Mapa` e rodar a conferência do MCP (guia 09, seção 2).
+
+---
+
 ## 14/12/2026 — Biblioteca de sons gerada por script e limpeza deste computador
 
 **Pedido:** "Monte a biblioteca de sons e em seguida limpe os arquivos que estão no local deste computador, deixe tudo no
