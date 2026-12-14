@@ -154,6 +154,7 @@ local function prepararAtor(modelo)
 	return {
 		modelo = modelo,
 		raiz = raiz,
+		escala = modelo:GetScale(),
 		animador = animador,
 		juntas = juntas,
 		rosto = cabeca and (cabeca:FindFirstChild("face") or cabeca:FindFirstChildOfClass("Decal")),
@@ -183,9 +184,10 @@ local function aplicarPose(ator, pose)
 	end
 end
 
-local function posNaMarca(marca)
+-- "escala" é a do Model (Model:GetScale()): o Snuffles é um R6 em 60%, e o centro dele fica mais baixo.
+local function posNaMarca(marca, escala)
 	local chao = marca.Position - Vector3.new(0, marca.Size.Y / 2, 0)
-	return chao + Vector3.new(0, ALTURA_R6, 0)
+	return chao + Vector3.new(0, ALTURA_R6 * (escala or 1), 0)
 end
 
 ---------------------------------------------------------------------------------------------------------------
@@ -316,7 +318,8 @@ function Diretor.Rodar(ep)
 		elseif t == "posicionar" then
 			local a, m = ator(e.quem), marca(e.marca)
 			if a and m then
-				a.raiz.CFrame = CFrame.lookAt(posNaMarca(m), posNaMarca(m) + m.CFrame.LookVector)
+				local pos = posNaMarca(m, a.escala)
+				a.raiz.CFrame = CFrame.lookAt(pos, pos + m.CFrame.LookVector)
 			end
 		elseif t == "anim" then
 			local a = ator(e.quem)
@@ -339,7 +342,7 @@ function Diretor.Rodar(ep)
 			local a, m = ator(e.quem), marca(e.para)
 			if a and m then
 				local de = a.raiz.Position
-				local para = posNaMarca(m)
+				local para = posNaMarca(m, a.escala)
 				a.andar = { de = de, para = para, inicio = e.t, dur = e.dur, ciclo = e.ciclo, modo = e.modo }
 				a.de, a.deInicio = a.ultimaPose, e.t
 				a.acao, a.inicio = e.modo, e.t

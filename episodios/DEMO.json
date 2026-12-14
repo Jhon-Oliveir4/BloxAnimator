@@ -33,7 +33,7 @@
       {"t": 0, "tipo": "silencio", "dur": 0.3},
       {"t": 0.3, "tipo": "anim", "quem": "Ruby", "anim": "ficar_bravo"},
       {"t": 0.3, "tipo": "rosto", "quem": "Ruby", "rosto": "BRAVO"},
-      {"t": 0.5, "tipo": "fala", "quem": "Ruby", "texto": "BETO!", "perfil": "grito"},
+      {"t": 0.5, "tipo": "fala", "quem": "Ruby", "texto": "BUBBA!", "perfil": "grito"},
       {"t": 0.5, "tipo": "tela", "efeito": "clarao"},
       {"t": 0.5, "tipo": "tremor", "nome": "explosao"}
     ]},

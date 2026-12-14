@@ -4,6 +4,49 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Elenco do DEMO montado: Bubba, Ruby e Snuffles com rostos de desenho
+
+**Pedido:** puxar da loja do Roblox rostos de expressão exagerada iguais aos dos vídeos de referência, sem os
+rostos clássicos ("genéricos, sem expressões exageradas").
+
+**Referência:** capas dos vídeos mais vistos dos 4 canais (`metricas/referencias.json`). Os canais usam rostos
+desenhados à mão: sobrancelha marcada, olhos grandes, boca exagerada e fundo transparente sobre a cabeça R6.
+
+**Feito:**
+- Rostos: 30 decals gratuitos da Creator Store nesse traço, 10 por personagem (kit da docs/02, seção 3), em
+  `ServerStorage.BloxAnimator_Rostos`. O Snuffles usa um kit inteiro de um mesmo autor (focinho com 10 expressões).
+- Atores R6 em `workspace.BloxAnimator_Elenco`, montados com `HumanoidDescription` (catálogo Roblox, sem scripts):
+  - Bubba: camisa xadrez com camiseta mostarda, jeans, cabelo clássico da Roblox, bigode largo.
+  - Ruby: blusa vermelha com avental, saia longa marrom, coque alto com lápis espetado.
+  - Snuffles: caramelo, orelhas caídas, bandana vermelha, R6 em 60%.
+- Novo `studio/MontarElenco.luau`: refaz o elenco e os rostos do zero, com todos os IDs e os ajustes medidos no Studio:
+  - bigode menor e mais alto, para não tapar a boca;
+  - coque mais alto, para a franja não cobrir os olhos;
+  - lápis atravessando o coque.
+- `studio/Diretor.luau`: a altura do ator na marca considera a escala do modelo. Sem isso, o Snuffles flutuaria
+  1,2 stud.
+- `episodios/DEMO.json`: o grito "BETO!" virou "BUBBA!".
+
+**Correções pedidas pelo dono no caminho:**
+- Pés atravessando o chão: o pivô desses modelos fica 1,5 stud abaixo da raiz. Agora o posicionamento é pela raiz.
+- Cabelo flutuando atrás da cabeça: cabelos novos de UGC não encaixam no R6. O Bubba passou a usar um cabelo da
+  própria Roblox.
+- Calças do Bubba e da Ruby trocadas.
+- Nada de renda nem short curto: animação infantil. A Ruby ficou com saia longa.
+
+**Verificado:**
+- `MontarElenco.Montar()` rodado no Studio: o resultado é igual ao montado à mão. Pés em y = 0; ajustes aplicados.
+- Fotos de frente e de lado, e grade das 10 expressões de cada um.
+- Diretor atualizado no Studio e carregando (`require` ok). Testes: 36 OK. Place salvo.
+
+**Não verificado:** o DEMO ainda não rodou com esse elenco (Run/F8). As animações continuam as feitas em código;
+o Blender ainda não foi instalado.
+
+**Pendente:** plugin do Blender (precisa do "pode" para instalar), animações do DEMO no Blender, rodar o DEMO e
+gravar vídeo. Os outros 8 personagens da família ainda não foram montados.
+
+---
+
 ## 14/12/2026 — Luz e fundo da casa refeitos
 
 **Pedido:** "Iluminação e background ficaram ruins."
