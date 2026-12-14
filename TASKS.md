@@ -4,6 +4,62 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Casa redecorada e primeiro DEMO rodado no Studio
+
+**Pedido:** "Os móveis estão de qualquer jeito: tem um sofá na porta, a televisão está de costas, não tem detalhes pequenos
+como cortinas, tapetes, quadros na parede, lâmpadas, portas de verdade. Deixe um ambiente organizado e bonito e em seguida
+rode o demo." Depois: "verifique a TASKS.md e veja o que precisa ser feito para começar a demo".
+
+**Causa:** o construtor girava o modelo da loja 90° sozinho quando o lado comprido não batia com a caixa. Por isso a TV
+ficou de costas e o sofá atravessado na porta de entrada.
+
+**Feito (`studio/ConstruirMapa.luau`):**
+- `lugar(...)` aceita a frente do móvel (`"-z"`, `"+z"`, `"-x"`, `"+x"`); com frente marcada o modelo nunca vira sozinho.
+  O atributo `Giro` do modelo guardado corrige a frente de cada modelo da loja (Sofa 180, Poltrona -90, conferidos por foto).
+- Atributo `Colcha` no lugar da cama: cada quarto pinta a sua colcha (azul, amarela, rosa).
+- Novo tipo `Poltrona` (loja: 5474392942).
+- Layout novo:
+  - sala: TV num rack na parede do fundo, sofá de frente para ela, poltrona de lado, mesa de centro, porta de entrada livre;
+  - cozinha: pia e fogão no fundo, coifa, armário alto, bancada com micro-ondas, geladeira de peças, mesa no meio;
+  - quartos: camas com cabeceira na parede, criados-mudos com abajur, guarda-roupas, estantes, escrivaninhas com cadeira.
+- `decorarCasa`, feita de peças, sem loja:
+  - 6 portas de verdade, abertas para dentro;
+  - 11 cortinas com varão (até o chão na sala);
+  - quadros com desenhos originais e relógios;
+  - tapetes, luminária de chão, abajures (luz do grupo Casa);
+  - estantes com livros, mancebo, banco com casacos, baú de brinquedos e pufes.
+- Marcas novas para o layout: `Sala_Sofa`, `Sala_TV`, `Porta_Frente` (agora dentro da sala), `Cozinha_*`, `Quarto_*`,
+  `Sala_Aberto`, `Sala_Sofa_Close`, `Quarto_Pipo_Aberto`.
+
+**Verificado:**
+- Fotos pelo MCP da sala, da cozinha, do hall e dos dois quartos.
+- Place salvo.
+- **DEMO rodado no Run (F8)** com bonecos R6 provisórios (Beto, Bea e Pudim, sem rosto) e
+  `BloxGravarMesmoComFaltas`:
+  - 34 eventos, de 0 a 15,0 s;
+  - claquete no começo e no fim;
+  - cada evento a menos de 15 ms da hora marcada;
+  - a câmera do Studio seguiu as marcas (visto pela tela).
+- Depois do teste, os bonecos e os dois atributos foram apagados (o place não finge ter elenco).
+
+**Aprendido no Studio (guia 08, seção 9):**
+- No Run (F8) o diretor comanda a câmera do Studio; no Play ele não comanda (a tela mostra o jogador).
+- No Run, o `screen_capture` do MCP não funciona: a foto é da tela do computador.
+- No modo de edição a claquete trava (o `Heartbeat` não roda): o teste é sempre no Run.
+
+**Para começar o DEMO de verdade, ainda falta (com o dono):**
+1. Elenco: Beto, Bea e Pudim montados em `workspace.BloxAnimator_Elenco` e os rostos do kit em
+   `ServerStorage.BloxAnimator_Rostos` (tarefa "Skins do elenco", pausada).
+2. Senha do WebSocket do OBS na variável `OBS_WS_SENHA`.
+3. Tela virtual em pé (pede administrador).
+4. Gravar: `python montagem/produzir.py gravar DEMO iniciar`, atributo `BloxEpisodio` = `DEMO`, Run (F8).
+
+**Não verificado:**
+- O modelo `Geladeira` da loja continua em `BloxAnimator_Modelos`, mas não é mais usado (a geladeira agora é de peças).
+- As marcas fora da casa não mudaram e não foram revistas agora.
+
+---
+
 ## 14/12/2026 — Place salvo, iluminação, qualidade e móveis da casa
 
 **Pedido:** "Pode configurar tudo, inclusive a mobília da casa está bagunçada e a iluminação precisa de configurações.
