@@ -1,0 +1,63 @@
+{
+  "name": "Shorts Vertical",
+  "current_scene": "Studio em pe (monitor virtual)",
+  "current_program_scene": "Studio em pe (monitor virtual)",
+  "scene_order": [{ "name": "Studio em pe (monitor virtual)" }],
+  "sources": [
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Studio em pe (monitor virtual)",
+      "uuid": "9a4e7c20-5d3b-4f8a-b1c2-5f0a7e000001",
+      "enabled": true,
+      "volume": 1.0,
+      "muted": false,
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Studio - janela inteira",
+            "source_uuid": "9a4e7c20-5d3b-4f8a-b1c2-5f0a7e000002",
+            "visible": true,
+            "locked": true,
+            "id": 1,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "rot": 0.0,
+            "scale": { "x": 1.0, "y": 1.0 },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": { "x": 0.0, "y": 0.0 },
+            "crop_left": 0, "crop_top": 0, "crop_right": 0, "crop_bottom": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "window_capture",
+      "versioned_id": "window_capture",
+      "name": "Studio - janela inteira",
+      "uuid": "9a4e7c20-5d3b-4f8a-b1c2-5f0a7e000002",
+      "enabled": true,
+      "volume": 1.0,
+      "muted": true,
+      "settings": {
+        "window": "Roblox Studio:Qt5159QWindowIcon:RobloxStudioBeta.exe",
+        "priority": 2,
+        "method": 2,
+        "cursor": false,
+        "client_area": true,
+        "capture_audio": false
+      }
+    }
+  ],
+  "groups": [],
+  "transitions": [],
+  "current_transition": "Fade",
+  "transition_duration": 300,
+  "quick_transitions": [],
+  "modules": {},
+  "preview_locked": true,
+  "scaling_enabled": false
+}

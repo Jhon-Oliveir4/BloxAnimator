@@ -4,6 +4,62 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Gravação em pé com a melhor qualidade, sem virar o monitor
+
+**Pedido:** é preciso virar o monitor? Achar um jeito melhor de gravar com a melhor qualidade e implementar. Máquina de
+gravação: RTX 3060 de 12 GB, Core i5 de 11ª geração, 16 GB, SSD NVMe de 1 TB, monitores KBZ Full HD 180 Hz e LG Full HD 75 Hz.
+Este computador (SST-0275) só prepara os arquivos; tudo vai para o PC de gravação.
+
+**O que foi feito:**
+- Solução escolhida: um **monitor virtual em pé, 2160×3840 a 60 Hz** (Virtual Display Driver: 10,9 mil estrelas, MIT,
+  assinado, desde 2023). O Studio desenha com o dobro do tamanho final e a redução deixa a imagem mais nítida. Plano B sem
+  instalar nada: DSR 4,00x da NVIDIA. Virar o monitor ficou descartado (daria 1080×1920 sem sobra).
+- `_Config-OBS/Perfil - Shorts Vertical` (2160×3840, 60 quadros, HEVC NVENC CQP 16, preset P7, sem áudio),
+  `_Config-OBS/Cenas - Shorts Vertical.json` (janela inteira do Studio, pixel por pixel) e
+  `_Config-OBS/instalar-shorts-vertical.ps1` (instala sem mexer no perfil do Chaos Racing e escolhe o encoder pela versão
+  do OBS).
+- `Shorts/studio/Claquete.luau`: 6 quadros brancos no começo de cada tomada.
+- `Shorts/scripts/conferir_gravacao.py`: acha a claquete (tempo zero), mede a área do jogo e calcula o recorte 9:16, avisa se
+  a imagem ficaria menor que 1080×1920 e aponta trancos; grava um `.json` para a montagem.
+- Guia 12, seção 3, reescrita com o passo a passo para esse PC.
+
+**Verificado:**
+- o instalador rodou numa pasta de teste e gerou o perfil e as cenas certos;
+- os arquivos JSON são válidos;
+- as contas do `conferir_gravacao.py` passaram nos testes com imagens sintéticas: caixa branca com barra e ícone, recortes
+  9:16, tranco no meio do movimento contra pose parada.
+
+**Não verificado:**
+- nada rodou no PC de gravação: tela virtual, OBS de verdade e claquete no Studio;
+- se a RTX 3060 mantém 60 quadros em 2160×3840;
+- o script com vídeo de verdade, porque este computador não tem FFmpeg.
+
+---
+
+## 14/12/2026 — Câmera, efeitos e gravação vertical (guia 12)
+
+**Pedido:** rever animação, ângulos, efeitos e tremores de câmera, impacto, efeitos visuais e sonoros, e como gravar sem
+perder qualidade, sempre em pé (9:16). Ver como está hoje e o que melhorar.
+
+**O que foi feito:**
+- Revisão do que existe: o perfil do OBS grava deitado (1920×1080) com qualidade "Small"; recortar um vídeo em pé dessa
+  gravação deixa só 608×1080 pixels, esticados 1,8 vez. A câmera de trailer (rea-devtest) é por tecla e deitada. O tremor e
+  os efeitos do Chaos Racing servem de modelo.
+- As folhas de quadros do @v1tin e do @YourNoobDude foram revistas: filmagem em pé de verdade, ângulo novo a cada 1 a 2 s,
+  grande-angular no rosto, câmera inclinada, clarões de tela inteira, fundo de raios, brilho e cor por hora do dia.
+- `docs/12-camera-efeitos-e-gravacao-vertical.md`:
+  - gravação com um monitor em pé;
+  - ajustes do Studio e um perfil novo do OBS (1080×1920, CQP 16, áudio mudo);
+  - área segura do celular e campo de visão por tipo de plano;
+  - 9 planos, movimentos de câmera, 4 tipos de tremor;
+  - efeitos no Studio e na montagem, com limite de clarões para crianças;
+  - a lista do que falta fazer.
+
+**Não verificado:** o monitor do computador de gravação; o controle de câmera no modo Run do Studio; as medidas exatas da
+área segura de cada plataforma. Nenhum valor foi testado no Studio. **Nada foi montado** (pedido do dono).
+
+---
+
 ## 14/12/2026 — Skins do elenco: rostos e roupas da loja do Roblox (pausado)
 
 **Pedido:**
