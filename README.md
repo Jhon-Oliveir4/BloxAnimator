@@ -52,9 +52,10 @@ montagem\                    scripts Python + FFmpeg
   produzir.py                um comando por etapa: compilar, gravar, montar, tudo
   compilar_episodio.py       roteiro -> tempos exatos para o Studio e para a montagem (+ bipes.py, as vozes)
   montar_short.py            vídeo final + corte curto + conferências (estilo.json = padrão visual)
+  gerar_sons.py              gera a biblioteca de sons por síntese (nada baixado)
   preparar_sons.py           mede o ataque de cada som da biblioteca
   obs_controle.py            liga e desliga a gravação do OBS
-  testes\                    22 testes (python -m unittest discover -s montagem/testes)
+  testes\                    25 testes (python -m unittest discover -s montagem/testes)
 saida\                       o que o compilador e a montagem geram (fora do git)
 ```
 
@@ -65,11 +66,11 @@ saida\                       o que o compilador e a montagem geram (fora do git)
   - o perfil do OBS;
   - o construtor do mapa;
   - a produção inteira (guia 08, seção 8): compilador, vozes, diretor de cena, biblioteca de animação R6, montagem,
-    conferências e controle do OBS.
+    conferências e controle do OBS;
+  - a biblioteca de sons, gerada por script (`sons/LEIA.md`).
 - **Ainda não testados no Studio nem no PC de gravação:** o mapa, o diretor, a montagem com FFmpeg, o OBS e a tela virtual.
 - **A fazer:**
   - instalar o computador de gravação (guia 09);
   - gravar o EP000 (teste de sincronia) e o DEMO (confere os eixos das poses);
-  - a biblioteca de sons (`sons/LEIA.md`);
   - o elenco R6 vestido, com os rostos e as roupas da loja;
   - o piloto de 15 s do EP001.

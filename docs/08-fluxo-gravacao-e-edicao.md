@@ -205,14 +205,14 @@ menor tempo possível"). Nenhuma usa pacote de fora: só Python, FFmpeg e o Stud
 
 | # | Peça | O que faz |
 |---|---|---|
-| 1 | `montagem/preparar_sons.py` | Mede o ataque e o pico de cada som de `sons/` e gera o `sons/sons.json` (trava 6). Não altera os arquivos |
+| 1 | `montagem/gerar_sons.py` + `preparar_sons.py` | Geram a biblioteca de sons por síntese (27 sons, 92 arquivos, sem nada baixado; `sons/LEIA.md`). Medem o ataque e o pico de cada um e escrevem o `sons/sons.json` (trava 6) |
 | 2 | `montagem/compilar_episodio.py` + `montagem/bipes.py` | Roteiro → `saida/EP/EP.json` + `EP.luau`. Gera as vozes em bipes, põe os passos e os sons das marcas das animações no quadro certo, aplica os ajustes de ouvido (impacto 1 quadro antes, whoosh 5 antes) e confere as regras da seção 6.1 |
 | 3 | `studio/Diretor.luau` + `studio/RodarEpisodio.server.luau` | Toca o episódio pelo relógio: claquetes, câmeras com movimento, poses R6 por dados, caminhada com ritmo de passos, rostos, aceno de cabeça em cada bipe, respiração, tremores e clarões. Escreve na Saída o tempo real de cada evento (trava 4) |
 | 4 | `montagem/montar_short.py` + `montagem/estilo.json` | Monta e confere o vídeo. Recorta pelo quadro da claquete e confere a claquete de fim. Aplica zoom soco, clarão, quadro de impacto, linhas de velocidade e raios. Põe o título com a palavra em destaque, as falas e as onomatopeias com animação de entrada. Mixa o som na amostra exata: a música abaixa sozinha na fala, há eco curto na voz e o volume é ajustado em duas passadas. Faz o corte curto, a folha de miniaturas e as conferências da seção 6.2 |
 | 5 | `montagem/produzir.py` + `montagem/obs_controle.py` | Um comando por etapa. O controle do OBS usa o protocolo WebSocket 5, escrito só com a biblioteca padrão, e a senha fica na variável `OBS_WS_SENHA` |
 | 6 | `episodios/EP000.json` | Teste de sincronia: 19 clarões no Studio com 19 bipes. A montagem mede a distância clarão × bipe no vídeo final |
 | 7 | `episodios/DEMO.json` | Exemplo que usa todos os recursos (não é para postar) |
-| — | `montagem/testes/` | 22 testes que rodam sem FFmpeg e sem Studio: `python -m unittest discover -s montagem/testes` |
+| — | `montagem/testes/` | 25 testes que rodam sem FFmpeg e sem Studio: `python -m unittest discover -s montagem/testes` |
 
 ### 8.1 Como escrever o roteiro (`episodios/EPxxx.json`)
 
@@ -261,7 +261,7 @@ absoluto.
 
 No computador de gravação, na pasta do repositório:
 
-1. `python montagem/preparar_sons.py`: só quando a biblioteca de sons mudar.
+1. `python montagem/produzir.py sons`: gera e mede a biblioteca de sons. Rode uma vez, e de novo só quando ela mudar.
 2. `python montagem/produzir.py compilar EP001`: corrija o que ele apontar até aparecer "Pronto para gravar".
 3. No Studio, pelo MCP ou à mão:
    - `ServerStorage.BloxAnimator.Diretor` e `.Claquete`: os dois arquivos de `studio/`;
@@ -284,7 +284,7 @@ O resultado sai em `saida/EP001/`: `EP001_final.mp4`, `EP001_curto.mp4`, `folha.
   - nenhum dos dois caminhos foi testado ainda.
 - **A RTX 3060:** falta ver se ela grava sem tranco em 2160×3840 com a iluminação Future. O EP000 mostra isso.
 - **O som das referências:** ninguém ouviu. As regras de som do 04 são o ponto de partida até a medição.
-- **As peças da seção 8 só rodaram em teste** (22 testes, sem FFmpeg e sem Studio). Neste computador não há FFmpeg nem Roblox.
+- **As peças da seção 8 só rodaram em teste** (25 testes, sem FFmpeg e sem Studio). Neste computador não há FFmpeg nem Roblox.
   Ainda falta ver no computador de gravação:
   - se o diretor, rodando no servidor em Run (F8), comanda a câmera do Studio. Se não comandar, ele passa a rodar num
     LocalScript em Play;

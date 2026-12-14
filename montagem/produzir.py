@@ -1,5 +1,8 @@
 """Um comando para o episódio inteiro (docs/08, seção 3). Para no primeiro erro e diz o que fazer.
 
+  python montagem/produzir.py sons
+      gera a biblioteca de sons (gerar_sons.py) e mede o ataque de cada arquivo (preparar_sons.py).
+
   python montagem/produzir.py compilar EP001
       roteiro -> saida/EP001/ (EP001.json, EP001.luau, vozes). Confere as regras antes de gravar.
 
@@ -23,6 +26,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import compilar_episodio  # noqa: E402
+import gerar_sons  # noqa: E402
 import montar_short  # noqa: E402
 import obs_controle  # noqa: E402
 
@@ -64,12 +68,20 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="Produção de um episódio do BloxAnimator", epilog=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("etapa", choices=["compilar", "gravar", "montar", "tudo"])
-    p.add_argument("ep", help="ex.: EP001")
+    p.add_argument("etapa", choices=["sons", "compilar", "gravar", "montar", "tudo"])
+    p.add_argument("ep", nargs="?", help="ex.: EP001")
     p.add_argument("acao", nargs="?", choices=["iniciar", "parar", "estado"], help="só para 'gravar'")
     p.add_argument("--tomada")
     p.add_argument("--registro")
     a = p.parse_args()
+    if a.etapa == "sons":
+        pasta = os.path.join(RAIZ, "sons")
+        print(f"{gerar_sons.gerar(pasta)} arquivos gerados em {pasta}")
+        import subprocess
+        subprocess.run([sys.executable, "-I", os.path.join(AQUI, "preparar_sons.py"), pasta], check=True)
+        return
+    if not a.ep:
+        raise SystemExit("Falta o episódio (ex.: EP001)")
     if a.etapa == "compilar":
         compilar(a.ep)
     elif a.etapa == "gravar":
