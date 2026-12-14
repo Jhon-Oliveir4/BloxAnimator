@@ -270,6 +270,7 @@ Cada episódio acima já diz quais trechos entram. O título no topo é o mesmo.
 1. Cada linha da tabela vira uma entrada no módulo do episódio (`Episodios/EP001.luau`): tempo, câmera, personagem,
    animação, rosto, balão e som.
 2. O texto da coluna **Bipes** é passado ao perfil de voz do personagem (09-elenco.md, seção 4).
+   Os sons, os volumes e o tempo de cada efeito seguem o [11-sonoplastia-e-animacao.md](11-sonoplastia-e-animacao.md).
 3. O texto da coluna **Texto na tela** vai para a legenda da montagem; o título do topo é o mesmo do episódio inteiro.
 4. Depois da gravação, conferir pela lista da seção 4.5 do [08-shorts-de-animacao.md](08-shorts-de-animacao.md) e
    medir na folha de miniaturas: a imagem precisa mudar a cada 1,5 a 3 s (fora o close de troca de rosto).
