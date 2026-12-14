@@ -42,18 +42,21 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     pasta = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "sons"))
     sons = {}
-    for raiz, _, arquivos in os.walk(pasta):
+    for raiz, pastas, arquivos in os.walk(pasta):
+        pastas.sort()
         for nome in sorted(arquivos):
             if not nome.lower().endswith(EXTENSOES):
                 continue
             caminho = os.path.join(raiz, nome)
             chave = os.path.relpath(caminho, pasta).replace("\\", "/").rsplit(".", 1)[0]
-            r = cg.rodar([cg.FFMPEG, "-v", "error", "-i", caminho, "-ac", "1", "-ar", str(TAXA), "-f", "f32le", "-"])
-            if r.returncode != 0:
-                print(f"  ignorado (não abriu): {chave}")
-                continue
-            x = array.array("f")
-            x.frombytes(r.stdout[: len(r.stdout) // 4 * 4])
+            x = None if cg.tem_ffmpeg() else cg.ler_wav(caminho, canais=1, taxa=TAXA)
+            if x is None:
+                r = cg.rodar([cg.FFMPEG, "-v", "error", "-i", caminho, "-ac", "1", "-ar", str(TAXA), "-f", "f32le", "-"])
+                if r.returncode != 0:
+                    print(f"  ignorado (não abriu): {chave}")
+                    continue
+                x = array.array("f")
+                x.frombytes(r.stdout[: len(r.stdout) // 4 * 4])
             sons[chave] = {"arquivo": caminho, **medir(x)}
             if sons[chave]["ataque"] > 0.03:
                 print(f"  {chave}: {sons[chave]['ataque'] * 1000:.0f} ms de silêncio no começo (a montagem compensa)")

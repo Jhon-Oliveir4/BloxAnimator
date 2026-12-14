@@ -4,6 +4,36 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Biblioteca de sons gerada por script e limpeza deste computador
+
+**Pedido:** "Monte a biblioteca de sons e em seguida limpe os arquivos que estão no local deste computador, deixe tudo no
+github configurado."
+
+**Feito:**
+- `montagem/gerar_sons.py`: 27 sons (92 arquivos) gerados por síntese, com semente fixa.
+  - Nada foi baixado e os sons são nossos, sem licença de terceiros.
+  - Lista: impactos (tombo, "tum", tapa, brilho, bonk, boing, pof), whooshes, passos em 4 chãos, aterrissagem, objetos,
+    interface, 3 ambientes e 3 músicas em loop.
+  - Cobre todos os sons que a biblioteca de animação e os roteiros usam.
+- `produzir.py sons` gera e mede a biblioteca.
+- O `preparar_sons.py` e a mixagem leem WAV sem FFmpeg, como reserva.
+- `sons/LEIA.md`, guias 04 e 08, README.
+
+**Verificado:**
+- 25 testes. Os 3 novos conferem:
+  - que todo som usado existe no catálogo;
+  - que gerar de novo dá arquivos idênticos;
+  - que as variações são diferentes entre si.
+- Os 27 sons medidos: pico igual (-1 dBFS), ataque medido, nenhum valor inválido.
+- O DEMO compilou com a biblioteca real.
+- A mixagem do DEMO levou 1,6 s e chegou a -5,1 dBFS antes do volume final.
+
+**Não verificado:**
+- Ninguém ouviu os sons ainda. A vitrine (44 s) e o som do DEMO mixado foram enviados ao dono pela conversa.
+- O volume final e o FFmpeg só rodam no computador de gravação.
+
+---
+
 ## 14/12/2026 — Produção automática: animações R6 prontas e vídeo final montado e conferido
 
 **Pedido:** pesquisar repositórios, sistemas e plugins do próprio Studio que ajudem a otimizar o processo, e subir a PR

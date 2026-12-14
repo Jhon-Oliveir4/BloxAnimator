@@ -21,6 +21,8 @@ RAIZ = os.path.dirname(MONTAGEM)
 sys.path.insert(0, MONTAGEM)
 
 import bipes  # noqa: E402
+import conferir_gravacao as cg  # noqa: E402
+import gerar_sons as gs  # noqa: E402
 import compilar_episodio as ce  # noqa: E402
 import montar_short as ms  # noqa: E402
 import obs_controle as obs  # noqa: E402
@@ -253,6 +255,35 @@ class TesteMontagem(unittest.TestCase):
 
     def test_picos_de_brilho(self):
         self.assertEqual(ms.picos_de_brilho([10, 10, 200, 200, 10, 250], 60), [round(2 / 60, 4), round(5 / 60, 4)])
+
+
+class TesteBibliotecaDeSons(unittest.TestCase):
+    def test_todo_som_usado_existe_no_catalogo(self):
+        import glob
+        import re as _re
+        usados = set()
+        for arq in glob.glob(os.path.join(RAIZ, "animacoes", "*.json")) + glob.glob(os.path.join(RAIZ, "episodios", "*.json")):
+            with open(arq, encoding="utf8") as f:
+                usados |= set(_re.findall(r'"((?:impacto|movimento|passo|objetos|ambiente|musica|interface)/[a-z_]+)"', f.read()))
+        usados.add("passo/madeira")  # chão padrão do andar
+        self.assertEqual(sorted(usados - set(gs.CATALOGO)), [])
+
+    def test_gera_igual_e_le_sem_ffmpeg(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gs.gerar(os.path.join(tmp, "a"), {"impacto/bonk", "passo/grama"})
+            gs.gerar(os.path.join(tmp, "b"), {"impacto/bonk", "passo/grama"})
+            for nome in ("impacto/bonk_1.wav", "passo/grama_6.wav"):
+                with open(os.path.join(tmp, "a", nome), "rb") as f1, open(os.path.join(tmp, "b", nome), "rb") as f2:
+                    self.assertEqual(f1.read(), f2.read())
+            x = cg.ler_wav(os.path.join(tmp, "a", "impacto", "bonk_1.wav"), canais=2)
+            self.assertGreater(len(x), 1000)
+            self.assertLessEqual(max(abs(v) for v in x), 0.9)
+
+    def test_variacoes_diferentes(self):
+        import random
+        a = gs.impacto_tombo(random.Random(1))
+        b = gs.impacto_tombo(random.Random(2))
+        self.assertNotEqual(a[:2000], b[:2000])
 
 
 class TesteObs(unittest.TestCase):

@@ -60,6 +60,10 @@ tempo.
 
 ## 2. A biblioteca de sons
 
+**Feita em 14/12/2026:** 27 sons gerados por script (`montagem/gerar_sons.py`, lista em `sons/LEIA.md`). Cobrem tudo o que a
+biblioteca de animação e os roteiros usam hoje. A tabela abaixo continua valendo como a lista completa a alcançar. Os
+bancos gratuitos (Kenney, Sonniss) entram quando um som precisar soar realista, com download autorizado.
+
 Pasta `audio/sfx/<categoria>/`, um arquivo por variação: `passo_grama_01.wav` … `passo_grama_06.wav`. **Cada som tem pelo
 menos 4 variações**, sorteadas sem repetir a mesma duas vezes seguidas, senão vira "metralhadora". Ao lado de cada pasta, um
 `LICENCAS.md` com a origem e a licença de cada arquivo.

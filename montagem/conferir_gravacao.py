@@ -37,6 +37,36 @@ MEXENDO = 0.6           # diferença média acima disto: há movimento
 ALVO_L, ALVO_A = 1080, 1920
 
 
+def tem_ffmpeg() -> bool:
+    return os.path.exists(FFMPEG) or shutil.which("ffmpeg") is not None
+
+
+def ler_wav(caminho: str, canais: int = 1, taxa: int = 48000):
+    """WAV PCM 16 bits na taxa pedida, sem FFmpeg (reserva para testar a biblioteca neste computador).
+
+    Devolve array('f') intercalado com 'canais' canais, ou None se o arquivo não for desse tipo.
+    """
+    import array
+    import wave
+    try:
+        with wave.open(caminho) as w:
+            if w.getsampwidth() != 2 or w.getframerate() != taxa:
+                return None
+            ch = w.getnchannels()
+            bruto = array.array("h")
+            bruto.frombytes(w.readframes(w.getnframes()))
+    except (wave.Error, EOFError):
+        return None
+    saida = array.array("f")
+    for i in range(0, len(bruto) - ch + 1, ch):
+        quadro = [bruto[i + c] / 32768 for c in range(ch)]
+        if canais == 1:
+            saida.append(sum(quadro) / ch)
+        else:
+            saida.extend([quadro[0], quadro[-1]])
+    return saida
+
+
 # ---------- partes puras (testáveis sem FFmpeg) ----------
 
 def caixa_branca(pixels: bytes, largura: int, altura: int, limiar: int = BRANCO) -> tuple[int, int, int, int] | None:

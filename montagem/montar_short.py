@@ -242,6 +242,10 @@ def gerar_overlays(pasta: str, estilo: dict) -> dict[str, str]:
 # =====================================================================================================================
 def decodificar(arquivo: str, cache: str) -> array.array:
     """Arquivo de som -> estéreo intercalado float32 a 48 kHz (com cache)."""
+    if not cg.tem_ffmpeg():
+        dados = cg.ler_wav(arquivo, canais=2, taxa=TAXA)
+        if dados is not None:
+            return dados
     os.makedirs(cache, exist_ok=True)
     chave = re.sub(r"[^A-Za-z0-9_.-]", "_", os.path.abspath(arquivo))[-150:] + ".f32"
     destino = os.path.join(cache, chave)
