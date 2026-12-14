@@ -67,8 +67,10 @@ local function rgb(r, g, b)
 end
 
 local COR = {
-	fachada = rgb(236, 214, 180),
-	sala = rgb(240, 226, 200),
+	-- A fachada também é o lado de dentro das paredes de fora: a sala usa a mesma cor para não ficar com duas paredes
+	-- de tons diferentes no mesmo plano.
+	fachada = rgb(242, 232, 214),
+	sala = rgb(242, 232, 214),
 	cozinha = rgb(205, 232, 215),
 	hall = rgb(228, 220, 238),
 	quartoZuko = rgb(215, 235, 190),
@@ -317,6 +319,8 @@ end
 local function luz(pai, nome, O, pos, cor, brilho, alcance)
 	local disco = cilindro(pai, nome .. "_Luminaria", O, pos + Vector3.new(0, 0.15, 0), 0.3, 2.2, rgb(250, 248, 242), MAT.SmoothPlastic)
 	semToque(disco)
+	-- Sem sombra: a luminária fica entre a luz e o teto, e a sombra dela deixava o teto cinza-escuro.
+	disco.CastShadow = false
 	return lampada(pai, nome, O, pos - Vector3.new(0, 0.6, 0), cor or rgb(255, 226, 190), brilho or 1.2, alcance or 22, "Casa")
 end
 
@@ -1025,8 +1029,11 @@ local function construirCasa(pai, O, marcas, lugares)
 	-- Sala: TV no rack da parede do fundo, sofá de frente para ela, poltrona de lado, a porta de entrada livre.
 	lugar(lugares, "TV", O, Vector3.new(-5, 2.1 + 2.5, -14.7), Vector3.new(7, 5, 1.2), "TV", "+z")
 	lugar(lugares, "Roteador", O, Vector3.new(-0.9, 2.1 + 0.5, -14.6), Vector3.new(1, 1, 1.5), "Roteador", "+z")
+	-- Tecido: os modelos da loja vêm cinza-escuro; cor viva lê melhor no celular (sofá azul-petróleo, poltrona mostarda).
 	lugar(lugares, "Sofa", O, Vector3.new(-5, 1.8, -2.6), Vector3.new(10, 3.6, 5.2), "Sofa", "-z")
+		:SetAttribute("Tecido", rgb(58, 128, 152))
 	lugar(lugares, "Poltrona", O, Vector3.new(-15.5, 2.15, -8.8), Vector3.new(5.3, 4.3, 3.7), "Poltrona", "+x")
+		:SetAttribute("Tecido", rgb(224, 164, 58))
 	lugar(lugares, "Tapete", O, Vector3.new(-5, 0.1, -8.8), Vector3.new(12, 0.2, 7.5), "Tapete", "-z")
 	lugar(lugares, "Vaso_Sala", O, Vector3.new(-20, 2.3, 14), Vector3.new(2.4, 4.6, 2.2), "Vaso")
 	-- Cozinha: pia e fogão na parede do fundo, mesa no meio, a geladeira (de peças) perto do hall.
@@ -1068,6 +1075,82 @@ local function construirCasa(pai, O, marcas, lugares)
 	return casa
 end
 
+-- Árvore de desenho feita de peças: tronco e 3 copas redondas. "e" é a escala (1 = 10 studs de altura).
+local function arvoreDePecas(pai, O, pos, e, cor, sombra)
+	local m = Instance.new("Model")
+	m.Name = "Arvore"
+	local tronco = cilindro(m, "Tronco", O, pos + Vector3.new(0, 3 * e, 0), 6 * e, 1.3 * e, rgb(112, 82, 58), MAT.Wood)
+	semToque(tronco)
+	local copas = {
+		{ Vector3.new(0, 7.4, 0), 6.6 },
+		{ Vector3.new(1.9, 6.2, 1.1), 4.8 },
+		{ Vector3.new(-1.7, 6.5, -0.9), 5.2 },
+	}
+	for i, c in ipairs(copas) do
+		local tom = i == 1 and cor or cor:Lerp(rgb(60, 110, 50), 0.25)
+		bola(m, "Copa", O, pos + c[1] * e, c[2] * e, tom)
+	end
+	for _, p in ipairs(m:GetChildren()) do
+		p.CastShadow = sombra
+	end
+	m.Parent = pai
+	return m
+end
+
+-- Fundo do bairro: chão até o horizonte, morros em volta e árvores em fileiras. Substitui os prédios cinza, que
+-- apareciam pelas janelas da casa como caixas sem detalhe. Tudo de peças, sem loja; semente fixa (sai sempre igual).
+local function construirHorizonte(pai, O)
+	local fundo = pasta("Horizonte", pai)
+	local sorte = Random.new(11)
+	-- Chão grande, um pouco abaixo da grama do bairro (não pisca), até onde a névoa esconde a borda.
+	local chao = caixa(fundo, "Chao_Horizonte", O, -900, 900, -3, -0.25, -900, 900, rgb(104, 152, 78), MAT.Grass)
+	chao.CastShadow = false
+	-- Morros: cúpulas grandes meio enterradas, em dois anéis; os de trás ficam azulados pela atmosfera.
+	local verdes = { rgb(96, 150, 74), rgb(118, 166, 82), rgb(84, 136, 70), rgb(132, 172, 90) }
+	for anel, raio in ipairs({ 420, 620 }) do
+		local quantos = anel == 1 and 16 or 20
+		for i = 1, quantos do
+			local ang = (i + sorte:NextNumber(-0.3, 0.3)) / quantos * math.pi * 2
+			local d = sorte:NextNumber(220, 360) * (anel == 1 and 1 or 1.5)
+			local r = raio + sorte:NextNumber(-40, 40)
+			local centro = Vector3.new(math.cos(ang) * r, -d * sorte:NextNumber(0.34, 0.42), math.sin(ang) * r)
+			local morro = bloco("Morro", Vector3.new(d, d, d), CFrame.new(O + centro), verdes[sorte:NextInteger(1, #verdes)], MAT.Grass, fundo)
+			morro.Shape = Enum.PartType.Ball
+			morro.CastShadow = false
+			semToque(morro)
+		end
+	end
+	-- Árvores: fileira atrás das casas da frente, atrás do quintal e dos lados, e um anel solto mais longe.
+	local arvores = pasta("Arvores", fundo)
+	local copa = { rgb(92, 158, 70), rgb(110, 170, 74), rgb(78, 140, 66), rgb(126, 178, 84) }
+	local function fileira(x0, x1, z0, z1, passo, e0, e1, sombra)
+		local n = math.floor(math.max(math.abs(x1 - x0), math.abs(z1 - z0)) / passo)
+		for i = 0, n do
+			local t = n == 0 and 0 or i / n
+			local pos = Vector3.new(x0 + (x1 - x0) * t + sorte:NextNumber(-4, 4), 0, z0 + (z1 - z0) * t + sorte:NextNumber(-5, 5))
+			arvoreDePecas(arvores, O, pos, sorte:NextNumber(e0, e1), copa[sorte:NextInteger(1, #copa)], sombra)
+		end
+	end
+	fileira(-150, 150, 128, 128, 14, 1.6, 2.4, false) -- atrás das casas do outro lado da rua
+	fileira(-150, 150, -110, -110, 13, 1.6, 2.6, false) -- atrás do quintal
+	-- Dos lados, sem atravessar a rua (z de 30 a 58).
+	fileira(-120, -120, -100, 18, 15, 1.6, 2.4, false)
+	fileira(-120, -120, 72, 110, 15, 1.6, 2.4, false)
+	fileira(120, 120, -100, 18, 15, 1.6, 2.4, false)
+	fileira(120, 120, 72, 110, 15, 1.6, 2.4, false)
+	for i = 1, 40 do
+		local ang = i / 40 * math.pi * 2 + sorte:NextNumber(-0.05, 0.05)
+		local r = sorte:NextNumber(190, 290)
+		local pos = Vector3.new(math.cos(ang) * r, 0, math.sin(ang) * r)
+		local escala = sorte:NextNumber(2, 3.2)
+		local cor = copa[sorte:NextInteger(1, #copa)]
+		if pos.Z < 22 or pos.Z > 66 then
+			arvoreDePecas(arvores, O, pos, escala, cor, false)
+		end
+	end
+	return fundo
+end
+
 local function construirQuintalERua(pai, O, marcas, lugares)
 	local externo = pasta("Externo", pai)
 	local D = 16
@@ -1091,13 +1174,13 @@ local function construirQuintalERua(pai, O, marcas, lugares)
 	caixa(externo, "Piso_Varanda", O, -20, -4, -1, 0.15, -30, -18, COR.calcada, MAT.Slate)
 
 	-- Rua: calçada com guia, asfalto com faixa tracejada e faixa de pedestres, calçada do outro lado.
-	caixa(externo, "Calcada", O, -160, 160, -1, CALCADA, 30, 35.6, COR.calcada, MAT.Concrete)
-	caixa(externo, "Guia", O, -160, 160, -1, CALCADA + 0.05, 35.6, 36, COR.guia, MAT.Concrete)
-	caixa(externo, "Asfalto", O, -160, 160, -1, 0, 36, 52, COR.asfalto, MAT.Asphalt)
-	caixa(externo, "Guia_Oposta", O, -160, 160, -1, CALCADA + 0.05, 52, 52.4, COR.guia, MAT.Concrete)
-	caixa(externo, "Calcada_Oposta", O, -160, 160, -1, CALCADA, 52.4, 58, COR.calcada, MAT.Concrete)
+	caixa(externo, "Calcada", O, -400, 400, -1, CALCADA, 30, 35.6, COR.calcada, MAT.Concrete)
+	caixa(externo, "Guia", O, -400, 400, -1, CALCADA + 0.05, 35.6, 36, COR.guia, MAT.Concrete)
+	caixa(externo, "Asfalto", O, -400, 400, -1, 0, 36, 52, COR.asfalto, MAT.Asphalt)
+	caixa(externo, "Guia_Oposta", O, -400, 400, -1, CALCADA + 0.05, 52, 52.4, COR.guia, MAT.Concrete)
+	caixa(externo, "Calcada_Oposta", O, -400, 400, -1, CALCADA, 52.4, 58, COR.calcada, MAT.Concrete)
 	local faixas = pasta("Faixas", externo)
-	for x = -156, 152, 8 do
+	for x = -396, 392, 8 do
 		caixa(faixas, "Tracejado", O, x, x + 4, 0, 0.05, 43.8, 44.2, COR.faixa, MAT.SmoothPlastic)
 	end
 	for z = 37, 50, 2 do
@@ -1146,10 +1229,15 @@ local function construirQuintalERua(pai, O, marcas, lugares)
 	lugar(lugares, "Casa_Vizinha_1", O, Vector3.new(-70, 12, 0), Vector3.new(30, 24, 30), "CasaVizinha")
 	lugar(lugares, "Casa_Vizinha_2", O, Vector3.new(70, 12, 0), Vector3.new(30, 24, 30), "CasaVizinha")
 
-	-- Prédios ao longe, atrás da rua: dão profundidade aos planos abertos (a névoa da atmosfera clareia um pouco).
-	for i, p in ipairs({ { -130, 140 }, { -70, 165 }, { -10, 135 }, { 50, 160 }, { 110, 140 } }) do
-		lugar(lugares, "Predio_" .. i, O, Vector3.new(p[1], 50, p[2]), Vector3.new(42, 100, 42), "Predio")
+	-- Casas do outro lado da rua e atrás do quintal: é o que se vê pelas janelas da casa (antes eram prédios cinza
+	-- ao longe e grama lisa até o horizonte).
+	for i, x in ipairs({ -75, -5, 65 }) do
+		lugar(lugares, "Casa_Vizinha_Frente_" .. i, O, Vector3.new(x, 12, 92), Vector3.new(30, 24, 30), "CasaVizinha", "-z")
 	end
+	for i, x in ipairs({ -45, 45 }) do
+		lugar(lugares, "Casa_Vizinha_Fundo_" .. i, O, Vector3.new(x, 12, -88), Vector3.new(30, 24, 30), "CasaVizinha", "+z")
+	end
+	construirHorizonte(externo, O)
 
 	ator(marcas, "Quintal_Centro", O, Vector3.new(0, 0, -36), Vector3.new(0, 0, -16))
 	ator(marcas, "Calcada_Frente", O, Vector3.new(-12, CALCADA + 0.1, 33), Vector3.new(-12, CALCADA + 0.1, 16))
@@ -1742,6 +1830,33 @@ function M.Mobiliar()
 							end
 						end
 					end
+					-- Tecido: pinta o estofado inteiro (tudo que não é madeira, metal, almofada, manta ou cesto).
+					local tecido = caixaLugar:GetAttribute("Tecido")
+					if typeof(tecido) == "Color3" then
+						for _, peca in ipairs(m:GetDescendants()) do
+							local nomeMin = peca.Name:lower()
+							if
+								peca:IsA("BasePart")
+								and peca.Transparency < 1
+								and peca.Material ~= MAT.Wood
+								and peca.Material ~= MAT.Metal
+								and not nomeMin:find("pillow")
+								and not nomeMin:find("blanket")
+								and not nomeMin:find("basket")
+							then
+								for _, aparencia in ipairs(peca:GetChildren()) do
+									if aparencia:IsA("SurfaceAppearance") then
+										aparencia:Destroy()
+									end
+								end
+								if peca:IsA("UnionOperation") then
+									peca.UsePartColor = true
+								end
+								peca.Color = tecido
+								peca.Material = MAT.Fabric
+							end
+						end
+					end
 					m.Name = caixaLugar.Name:sub(7)
 					m:SetAttribute("Tipo", tipo)
 					m.Parent = objetos
@@ -1780,16 +1895,19 @@ end
 -- luzes: quanto cada grupo de luz acende (0 = apagado): Casa (teto dos cômodos), Rua (postes e arandela),
 -- Tocha (imaginação), Estudio (estúdio e bastidor).
 local CLIMAS = {
+	-- 14/12/2026: o dono achou a luz chapada e o teto escuro. Sol de fim de tarde entrando pela frente e pelo lado
+	-- (latitude 55, 15h12), ambiente mais claro e neutro, cor um pouco mais viva e mais contraste.
 	dia_quente = {
-		ClockTime = 14.6,
-		Brightness = 2.1,
+		ClockTime = 15.2,
+		Latitude = 55,
+		Brightness = 2.6,
 		Exposicao = -0.05,
-		Ambient = rgb(92, 90, 94),
+		Ambient = rgb(128, 124, 124),
 		OutdoorAmbient = rgb(142, 142, 148),
-		CorTopo = rgb(255, 244, 228),
-		Tint = rgb(255, 250, 244),
-		Saturation = 0.1,
-		Contrast = 0.07,
+		CorTopo = rgb(255, 236, 210),
+		Tint = rgb(255, 252, 250),
+		Saturation = 0.18,
+		Contrast = 0.1,
 		Densidade = 0.25,
 		Haze = 0.55,
 		Glare = 0.1,
@@ -1935,15 +2053,16 @@ function M.Clima(nome)
 		end
 	end
 	Lighting.ClockTime = c.ClockTime
-	Lighting.GeographicLatitude = 28
+	Lighting.GeographicLatitude = c.Latitude or 28
 	Lighting.Brightness = c.Brightness
 	Lighting.Ambient = c.Ambient
 	Lighting.OutdoorAmbient = c.OutdoorAmbient
 	Lighting.ColorShift_Top = c.CorTopo
 	Lighting.ColorShift_Bottom = rgb(0, 0, 0)
 	Lighting.GlobalShadows = true
-	Lighting.EnvironmentDiffuseScale = 0.5
-	Lighting.EnvironmentSpecularScale = 0.4
+	-- Luz do céu que entra pela janela e rebate: tira o ar de "caixa escura" dos cômodos.
+	Lighting.EnvironmentDiffuseScale = 1
+	Lighting.EnvironmentSpecularScale = 0.6
 	Lighting.ExposureCompensation = c.Exposicao
 	pcall(function()
 		Lighting.ShadowSoftness = 0.25

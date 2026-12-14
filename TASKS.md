@@ -4,6 +4,37 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Luz e fundo da casa refeitos
+
+**Pedido:** "Iluminação e background ficaram ruins."
+
+**Causa (vista nas fotos):**
+- Teto cinza-escuro: a luminária ficava entre a lâmpada e o teto e fazia sombra nele.
+- Luz chapada e amarelada: ambiente escuro e acinzentado, filtro quente e o sol quase sem entrar pelas janelas.
+- Fundo: prédios cinza ao longe, grama lisa até o horizonte, rua que acabava em x = ±160 e o vazio azul depois.
+- Sofá e poltrona cinza-escuros, paredes de fora com outro tom por dentro.
+
+**Feito (`studio/ConstruirMapa.luau`):**
+- Luminárias sem sombra. `dia_quente`: sol de fim de tarde entrando pela frente e pelo lado (latitude 55, 15h12),
+  ambiente mais claro e neutro, mais cor e contraste, luz do céu rebatendo dentro (`EnvironmentDiffuseScale` 1).
+- Atributo `Tecido` no lugar: pinta o estofado do modelo da loja (sofá azul-petróleo, poltrona mostarda).
+- Paredes da sala e de fora no mesmo branco quente.
+- `construirHorizonte`, feito de peças e com semente fixa:
+  - chão até o horizonte;
+  - 36 morros em dois anéis;
+  - fileiras de árvores de desenho e um anel solto mais longe.
+- Rua, calçadas e faixa tracejada até x = ±400. Os prédios saíram; entraram 3 casas do outro lado da rua e 2 atrás
+  do quintal.
+
+**Verificado:** fotos pelo MCP da sala (dos dois lados), da cozinha, do quarto da Vexa, da fachada e da vista para a
+rua. Place salvo.
+
+**Não verificado:**
+- Os climas `madrugada_azul`, `noite_roxa` e `imaginacao` não mudaram e não foram revistos com o fundo novo.
+- As casas vizinhas são todas o mesmo modelo da loja.
+
+---
+
 ## 14/12/2026 — Casa redecorada e primeiro DEMO rodado no Studio
 
 **Pedido:** "Os móveis estão de qualquer jeito: tem um sofá na porta, a televisão está de costas, não tem detalhes pequenos
