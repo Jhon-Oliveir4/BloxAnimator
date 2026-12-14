@@ -1,0 +1,26 @@
+{
+  "_leia": "Plano de envios e metas. Mude aqui a demanda (videos_por_dia, dias), as plataformas, os horários iniciais e os testes. Horários em horário de Brasília. Os horários iniciais valem até haver 3+ vídeos por faixa nos nossos dados; daí a agenda passa a usar os melhores pelos dados.",
+  "videos_por_dia": 2,
+  "dias": 7,
+  "plataformas": {
+    "youtube":   {"ativa": true, "feito_para_criancas": false, "_decisao": "público geral (adolescentes e adultos), decisão do dono em 14/12/2026"},
+    "tiktok":    {"ativa": true, "feito_para_criancas": false},
+    "instagram": {"ativa": true, "feito_para_criancas": false}
+  },
+  "horarios_iniciais": {
+    "_por_que": "Referências publicam em horário fixo (Mashles27 20h, StreenMann 18h, v1tin 12h, YourNoobDude 10h). Estudos 2026: Shorts melhor no fim da tarde e à noite (Buffer); TikTok 14h-18h no horário do público (Sprout) = 16h-20h de Brasília para os EUA; Reels à noite (Buffer).",
+    "youtube":   ["12:30", "20:00", "18:00"],
+    "tiktok":    ["16:00", "20:30", "12:30"],
+    "instagram": ["12:00", "20:00", "18:00"]
+  },
+  "intervalo_minimo_h": 4,
+  "proporcao_exploracao": 0.2,
+  "hashtags_base": ["#roblox", "#robloxanimation"],
+  "max_hashtags": {"youtube": 3, "tiktok": 5, "instagram": 5},
+  "testes": [
+    {"nome": "formula_titulo", "plataforma": "youtube", "bracos": ["When …", "POV"],
+     "_por_que": "O YouTube não faz teste A/B de título em Shorts (Test & Compare é só para vídeo longo): o teste alterna a fórmula entre episódios."}
+  ],
+  "metas": {"ficou_pct": 70, "retencao_pct": 80, "seguidores_por_mil": 2.0, "ctr_pct": 5},
+  "pasta_envios": "envios"
+}

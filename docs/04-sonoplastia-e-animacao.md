@@ -72,7 +72,7 @@ menos 4 variações**, sorteadas sem repetir a mesma duas vezes seguidas, senão
 |---|---|---|
 | **Passos** por chão | madeira, piso frio, tapete, grama, terra, asfalto, neve, água rasa, escada | Kenney RPG Audio, Sonniss |
 | **Passos** por jeito | andar, correr, ponta dos pés, pulo, aterrissagem, escorregão | Kenney, Sonniss |
-| **Passos** por personagem | Tito (pesado e lento), Zuzu (botas de borracha que rangem), Bea (passo rápido), Pudim (patinhas + unhas no piso) | Sonniss + edição |
+| **Passos** por personagem | Jet (pesado e lento), Pip (botas de borracha que rangem), Ruby (passo rápido), Snuffles (patinhas + unhas no piso) | Sonniss + edição |
 | **Roupas** | pano, capa de chuva farfalhando, sentar no sofá, deitar na cama | Kenney RPG Audio (roupas) |
 | **Portas** | maçaneta, abrir, ranger, fechar, bater, trinco, batida na porta, campainha, porta de geladeira, janela | Sonniss |
 | **Casa e objetos** | prato, copo, talher, caixa de pizza, controle, notificação de celular, câmera do celular, TV liga/desliga, chiado de TV, papel, livro, tricô | Kenney, Sonniss |
@@ -138,7 +138,7 @@ O problema que isto evita: o som entrar antes ou depois do movimento. A regra é
 **Formato de um som no episódio:**
 
 ```json
-{ "t": 1.50, "som": "impacto/crunch", "vol": -8, "pan": 0.0, "obs": "Pudim morde o cabo" }
+{ "t": 1.50, "som": "impacto/crunch", "vol": -8, "pan": 0.0, "obs": "Snuffles morde o cabo" }
 ```
 
 `t` em segundos, `vol` em dB em relação ao nível da camada, `pan` de -1 (esquerda) a 1 (direita).
@@ -149,13 +149,13 @@ O problema que isto evita: o som entrar antes ou depois do movimento. A regra é
 |---|---|---|---|---|
 | 0,00 | ambiente/casa_dia | 0 | 0 | fundo da casa |
 | 0,00 | musica/ep001 | 0 | 0 | trilha alegre |
-| 0,20 | impacto/crunch | -6 | 0 | Pudim morde o cabo |
+| 0,20 | impacto/crunch | -6 | 0 | Snuffles morde o cabo |
 | 1,10 | musica/parar | — | — | a música para de repente |
 | 1,30 | tela/erro_baixo | -10 | 0 | a luz do roteador fica vermelha |
-| 1,50 | objetos/erro_jogo | -12 | 0,3 | a tela do Pipo congela |
-| 2,60 | voz/pipo "NOOO!" | grito | 0,3 | Pipo grita |
-| 4,00 | movimento/whoosh_curto | -14 | -0,4 | corte para a Kika |
-| 4,20 | ambiente/vento_leve | -6 | 0 | Kika de pé na cama com o celular |
+| 1,50 | objetos/erro_jogo | -12 | 0,3 | a tela do Zuko congela |
+| 2,60 | voz/pipo "NOOO!" | grito | 0,3 | Zuko grita |
+| 4,00 | movimento/whoosh_curto | -14 | -0,4 | corte para a Vexa |
+| 4,20 | ambiente/vento_leve | -6 | 0 | Vexa de pé na cama com o celular |
 | 5,10 | voz/kika "..." | 0 | -0,4 | 3 bipes retos |
 
 ---
@@ -165,7 +165,7 @@ O problema que isto evita: o som entrar antes ou depois do movimento. A regra é
 A voz em bipes é a parte que mais pode irritar. Regras:
 
 1. **No máximo 6 palavras por balão**, e no máximo **2,5 s de bipes seguidos**. Mais que isso, quebrar em dois balões.
-2. **Um bipe a cada 2 letras** (`every = 2`). Um bipe por letra só na Zuzu e nos gritos.
+2. **Um bipe a cada 2 letras** (`every = 2`). Um bipe por letra só na Pip e nos gritos.
 3. **Som macio:** filtro que corta os agudos acima de 5 kHz (onda quadrada pura é estridente) e um eco curto de sala.
 4. **Variação:** cada voz tem 4 amostras sorteadas, e a altura varia até 3 % (`jitter`). Nunca o mesmo bipe idêntico em
    sequência.
@@ -240,7 +240,7 @@ publicar" ainda precisa ser confirmada no computador de gravação.
 - **Antecipação:** antes de correr, o corpo vai um pouco para trás (4 a 6 quadros).
 - **Exagero:** o susto é um pulo de meio corpo, não um passo atrás.
 - **Estica e encolhe:** o bloco do corpo encolhe ao aterrissar e estica no pulo (2 a 4 quadros, 10 a 15 %).
-- **Continuação:** pompom, capa, bigode, orelhas e lenço do Pudim continuam se mexendo depois que o corpo para (molas `spr`).
+- **Continuação:** pompom, capa, bigode, orelhas e lenço do Snuffles continuam se mexendo depois que o corpo para (molas `spr`).
 - **Pausa na pose:** toda pose importante fica parada de 6 a 12 quadros, para dar tempo de ler.
 - **Arcos:** braço e cabeça se movem em curva, nunca em linha reta.
 - **Respiração e piscada:** personagem parado nunca fica congelado (respira a cada 3 s, pisca a cada 2 a 5 s).
@@ -249,14 +249,14 @@ publicar" ainda precisa ser confirmada no computador de gravação.
 
 | Personagem | Andar | Ritmo dos passos |
 |---|---|---|
-| Pipo | animado, braços soltos | 2 passos/s |
-| Zuzu | pulando, as botas batem | 2,6 passos/s |
-| Kika | arrastado, olhando o celular | 1,6 passos/s |
-| Bea | rápido e firme | 2,3 passos/s |
-| Beto | lento, barriga para a frente | 1,5 passos/s |
-| Vô Tito | pesado, com pose de herói | 1,4 passos/s |
-| Vó Lili | miúdo e rápido (surpreendentemente rápido) | 2,8 passos/s |
-| Pudim | trote redondo, quica | 4 patas, 3 contatos/s |
+| Zuko | animado, braços soltos | 2 passos/s |
+| Pip | pulando, as botas batem | 2,6 passos/s |
+| Vexa | arrastado, olhando o celular | 1,6 passos/s |
+| Ruby | rápido e firme | 2,3 passos/s |
+| Bubba | lento, barriga para a frente | 1,5 passos/s |
+| Vô Jet | pesado, com pose de herói | 1,4 passos/s |
+| Vó Tiny | miúdo e rápido (surpreendentemente rápido) | 2,8 passos/s |
+| Snuffles | trote redondo, quica | 4 patas, 3 contatos/s |
 
 **Biblioteca de animações (primeira leva):** parado (respirando), andar, correr, correr de desenho, ponta dos pés, pular,
 aterrissar, escorregar e cair, sentar, levantar, deitar, dormir, apontar, dar de ombros, mão na testa, chorar, rir,

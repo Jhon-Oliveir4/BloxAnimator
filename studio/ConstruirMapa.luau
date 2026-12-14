@@ -20,7 +20,7 @@
 --          atributo "Loja" (o que buscar na Toolbox) e "Tipo" (o nome da pasta em BloxAnimator_Modelos).
 --     Cada modelo é limpo antes de entrar: sem scripts, sons, luzes ou peças que mexem; tudo ancorado; sem neon.
 --     O modelo é aumentado ou encolhido, sem deformar, até caber na caixa do seu lugar.
---   * Bairro: casa dos Tuti com 2 andares, quintal, rua com postes, árvores e carros, prédios ao longe.
+--   * Bairro: casa dos Blitz com 2 andares, quintal, rua com postes, árvores e carros, prédios ao longe.
 --   * Escola: sala de aula com lousa, corredor, refeitório e pátio.
 --   * Mundo da imaginação: ilha flutuante com árvores, pedras, flores, tochas e poço.
 --   * Estúdio de fundo infinito (fundo curvo, sem canto), para closes e reações.
@@ -71,8 +71,8 @@ local COR = {
 	sala = rgb(240, 226, 200),
 	cozinha = rgb(205, 232, 215),
 	hall = rgb(228, 220, 238),
-	quartoPipo = rgb(215, 235, 190),
-	quartoKika = rgb(190, 215, 225),
+	quartoZuko = rgb(215, 235, 190),
+	quartoVexa = rgb(190, 215, 225),
 	piso_madeira = rgb(160, 118, 84),
 	piso_cozinha = rgb(228, 228, 222),
 	carpete = rgb(176, 196, 214),
@@ -798,7 +798,7 @@ local function microondas(p, x, y, z)
 end
 
 ---------------------------------------------------------------------------
--- Bairro: casa dos Tuti, quintal e rua
+-- Bairro: casa dos Blitz, quintal e rua
 ---------------------------------------------------------------------------
 
 -- Tudo o que é de peças dentro da casa: portas, cortinas, quadros, móveis de parede, luminárias e tapetes.
@@ -817,23 +817,23 @@ local function decorarCasa(casa, O, A2)
 	porta(portas, O, "Porta_SalaCozinha", Vector3.new(2, 0, -6), -Z, X, 4, branca)
 	porta(portas, O, "Porta_CozinhaHall", Vector3.new(12, 0, 0), -X, Z, 4, branca)
 	porta(portas, O, "Porta_Quintal", Vector3.new(18, 0, -16), -X, Z, 4, madeira)
-	porta(portas, O, "Porta_QuartoPipo", Vector3.new(2, P2, 8), -Z, X, 4, branca)
-	porta(portas, O, "Porta_QuartoKika", Vector3.new(18, P2, 0), -X, -Z, 4, branca)
+	porta(portas, O, "Porta_QuartoZuko", Vector3.new(2, P2, 8), -Z, X, 4, branca)
+	porta(portas, O, "Porta_QuartoVexa", Vector3.new(18, P2, 0), -X, -Z, 4, branca)
 
 	-- Cortinas.
 	local cortinas = pasta("Cortinas", d)
-	local corSala, corPipo, corKika, corCozinha = rgb(200, 126, 98), rgb(110, 164, 206), rgb(238, 168, 198), rgb(250, 236, 196)
+	local corSala, corZuko, corVexa, corCozinha = rgb(200, 126, 98), rgb(110, 164, 206), rgb(238, 168, 198), rgb(250, 236, 196)
 	cortina(cortinas, O, Vector3.new(-18, 0, 16), "-z", 4, J0, J1, 0.4, corSala)
 	cortina(cortinas, O, Vector3.new(-4, 0, 16), "-z", 4, J0, J1, 0.4, corSala)
 	cortina(cortinas, O, Vector3.new(-22, 0, 0), "+x", 8, J0, J1, 0.4, corSala)
 	cortina(cortinas, O, Vector3.new(-15, 0, -16), "+z", 6, J0, J1, 0.4, corSala)
 	cortina(cortinas, O, Vector3.new(22, 0, -8), "-x", 4, J0, J1, J0 - 0.8, corCozinha)
-	cortina(cortinas, O, Vector3.new(-15, A2, 16), "-z", 6, J0, J1, J0 - 0.8, corPipo)
-	cortina(cortinas, O, Vector3.new(-4, A2, 16), "-z", 4, J0, J1, J0 - 0.8, corPipo)
-	cortina(cortinas, O, Vector3.new(-13, A2, -16), "+z", 6, J0, J1, J0 - 0.8, corPipo)
-	cortina(cortinas, O, Vector3.new(-22, A2, 0), "+x", 8, J0, J1, J0 - 0.8, corPipo)
-	cortina(cortinas, O, Vector3.new(13, A2, -16), "+z", 6, J0, J1, J0 - 0.8, corKika)
-	cortina(cortinas, O, Vector3.new(22, A2, -8), "-x", 4, J0, J1, J0 - 0.8, corKika)
+	cortina(cortinas, O, Vector3.new(-15, A2, 16), "-z", 6, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(-4, A2, 16), "-z", 4, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(-13, A2, -16), "+z", 6, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(-22, A2, 0), "+x", 8, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(13, A2, -16), "+z", 6, J0, J1, J0 - 0.8, corVexa)
+	cortina(cortinas, O, Vector3.new(22, A2, -8), "-x", 4, J0, J1, J0 - 0.8, corVexa)
 
 	-- Sala: rack da TV, mesa de centro, mesinha com abajur, luminária de chão, estante, aparador, quadros e relógio.
 	local sala = pasta("Sala", d)
@@ -887,8 +887,8 @@ local function decorarCasa(casa, O, A2)
 	quadro(hall, O, Vector3.new(21.5, A2 + 6, 4), "-x", 3, 2.2, "paisagem")
 	tapete(hall, O, Vector3.new(12, P2, 5), 8, 3, rgb(214, 190, 150), rgb(160, 130, 100))
 
-	-- Quarto do Pipo e da Zuzu.
-	local qp = pasta("QuartoPipoZuzu", d)
+	-- Quarto do Zuko e da Pip.
+	local qp = pasta("QuartoZukoPip", d)
 	criadoMudo(qp, O, Vector3.new(-21.5, P2, -6.5), "+x", rgb(200, 230, 250))
 	criadoMudo(qp, O, Vector3.new(-21.5, P2, 6.5), "+x", rgb(255, 220, 240))
 	guardaRoupa(qp, O, Vector3.new(1.5, P2, -6), "-x", 4, 7.5, rgb(150, 192, 222))
@@ -901,8 +901,8 @@ local function decorarCasa(casa, O, A2)
 	quadro(qp, O, Vector3.new(-4, A2 + 7.2, -15.5), "+z", 3, 2, "abstrato")
 	quadro(qp, O, Vector3.new(-19.8, A2 + 6.5, -15.5), "+z", 2.4, 2, "paisagem")
 
-	-- Quarto da Kika.
-	local qk = pasta("QuartoKika", d)
+	-- Quarto da Vexa.
+	local qk = pasta("QuartoVexa", d)
 	criadoMudo(qk, O, Vector3.new(3.45, P2, -15.5), "+z", rgb(255, 210, 230))
 	guardaRoupa(qk, O, Vector3.new(10.5, P2, -0.5), "-z", 4, 7.5, rgb(240, 204, 222))
 	mesaDeEstudo(qk, O, Vector3.new(2.5, P2, -4.2), "+x", 4, rgb(250, 250, 250), 9)
@@ -932,8 +932,8 @@ local function construirCasa(pai, O, marcas, lugares)
 	caixa(laje, "Laje", O, -W, 4, A2 - 1, A2, 10, D, COR.laje, MAT.SmoothPlastic)
 	caixa(laje, "Laje", O, 20, W, A2 - 1, A2, 10, D, COR.laje, MAT.SmoothPlastic)
 	-- Pisos do 2º andar por cima da laje.
-	caixa(casa, "Piso_QuartoPipoZuzu", O, -W, 2, A2, A2 + 0.2, -D, D, COR.carpete, MAT.Fabric)
-	caixa(casa, "Piso_QuartoKika", O, 2, W, A2, A2 + 0.2, -D, 0, COR.piso_madeira, MAT.WoodPlanks)
+	caixa(casa, "Piso_QuartoZukoPip", O, -W, 2, A2, A2 + 0.2, -D, D, COR.carpete, MAT.Fabric)
+	caixa(casa, "Piso_QuartoVexa", O, 2, W, A2, A2 + 0.2, -D, 0, COR.piso_madeira, MAT.WoodPlanks)
 	caixa(casa, "Piso_HallCima", O, 2, W, A2, A2 + 0.2, 0, 10, COR.piso_madeira, MAT.WoodPlanks)
 
 	-- Escada: 16 degraus de 0,75 de altura, subindo no sentido +x.
@@ -1000,9 +1000,9 @@ local function construirCasa(pai, O, marcas, lugares)
 	parede(paredes, "Sala_Cozinha", O, Vector2.new(2, -D), Vector2.new(2, 0), 0, A2, COR.sala, { vao(-D, -10, -6, PORTA) })
 	parede(paredes, "Sala_Hall", O, Vector2.new(2, 0), Vector2.new(2, D), 0, A2, COR.sala, { vao(0, 2, 8, { 0, 9 }) })
 	parede(paredes, "Cozinha_Hall", O, Vector2.new(2, 0), Vector2.new(W, 0), 0, A2, COR.cozinha, { vao(2, 8, 12, PORTA) })
-	-- 2º andar: quarto do Pipo e da Zuzu | hall (porta); quarto da Kika | hall (porta).
-	parede(paredes, "QuartoPipo_Hall", O, Vector2.new(2, -D), Vector2.new(2, D), A2, TOPO - A2, COR.quartoPipo, { vao(-D, 4, 8, PORTA) })
-	parede(paredes, "QuartoKika_Hall", O, Vector2.new(2, 0), Vector2.new(W, 0), A2, TOPO - A2, COR.quartoKika, { vao(2, 14, 18, PORTA) })
+	-- 2º andar: quarto do Zuko e da Pip | hall (porta); quarto da Vexa | hall (porta).
+	parede(paredes, "QuartoZuko_Hall", O, Vector2.new(2, -D), Vector2.new(2, D), A2, TOPO - A2, COR.quartoZuko, { vao(-D, 4, 8, PORTA) })
+	parede(paredes, "QuartoVexa_Hall", O, Vector2.new(2, 0), Vector2.new(W, 0), A2, TOPO - A2, COR.quartoVexa, { vao(2, 14, 18, PORTA) })
 
 	-- Entrada: degrau, marquise sobre a porta e arandela (acende à noite com os postes).
 	caixa(casa, "Degrau_Entrada", O, -15, -9, -1, 0.4, D + 0.5, D + 3, COR.calcada, MAT.Concrete)
@@ -1014,8 +1014,8 @@ local function construirCasa(pai, O, marcas, lugares)
 	luz(luzes, "Luz_Sala", O, Vector3.new(-10, A2 - 1.2, 0))
 	luz(luzes, "Luz_Cozinha", O, Vector3.new(12, A2 - 1.2, -8), rgb(255, 240, 220))
 	luz(luzes, "Luz_Hall", O, Vector3.new(12, A2 - 1.2, 6))
-	luz(luzes, "Luz_QuartoPipoZuzu", O, Vector3.new(-10, TOPO - 0.4, 0))
-	luz(luzes, "Luz_QuartoKika", O, Vector3.new(12, TOPO - 0.4, -8))
+	luz(luzes, "Luz_QuartoZukoPip", O, Vector3.new(-10, TOPO - 0.4, 0))
+	luz(luzes, "Luz_QuartoVexa", O, Vector3.new(12, TOPO - 0.4, -8))
 	luz(luzes, "Luz_HallCima", O, Vector3.new(12, TOPO - 0.4, 4))
 
 	-- Objetos da loja. A caixa de cada um tem a frente marcada ("-z", "+z", "-x", "+x"): o móvel olha para lá.
@@ -1033,14 +1033,14 @@ local function construirCasa(pai, O, marcas, lugares)
 	lugar(lugares, "Fogao", O, Vector3.new(11.8, 1.95, -14.1), Vector3.new(3.6, 3.9, 2.8), "Fogao", "+z")
 	lugar(lugares, "Mesa_Cozinha", O, Vector3.new(11.5, 2.5, -6.6), Vector3.new(8, 5, 8), "MesaJantar", "-z")
 	lugar(lugares, "Vaso_Hall", O, Vector3.new(20, 1.4, 1.8), Vector3.new(2, 2.8, 2), "Arbusto")
-	-- Quarto do Pipo e da Zuzu: camas com a cabeceira na parede da esquerda, escrivaninha no fundo.
-	lugar(lugares, "Cama_Pipo", O, Vector3.new(-17.5, P2 + 1.75, -10), Vector3.new(5, 3.5, 8), "Cama", "+x")
+	-- Quarto do Zuko e da Pip: camas com a cabeceira na parede da esquerda, escrivaninha no fundo.
+	lugar(lugares, "Cama_Zuko", O, Vector3.new(-17.5, P2 + 1.75, -10), Vector3.new(5, 3.5, 8), "Cama", "+x")
 		:SetAttribute("Colcha", rgb(70, 130, 200))
-	lugar(lugares, "Cama_Zuzu", O, Vector3.new(-17.5, P2 + 1.75, 10), Vector3.new(5, 3.5, 8), "Cama", "+x")
+	lugar(lugares, "Cama_Pip", O, Vector3.new(-17.5, P2 + 1.75, 10), Vector3.new(5, 3.5, 8), "Cama", "+x")
 		:SetAttribute("Colcha", rgb(250, 190, 70))
-	lugar(lugares, "Escrivaninha_Pipo", O, Vector3.new(-4, P2 + 1.45, -13.75), Vector3.new(9.8, 2.9, 3.5), "Escrivaninha", "+z")
-	-- Quarto da Kika: cama com a cabeceira na parede do fundo.
-	lugar(lugares, "Cama_Kika", O, Vector3.new(6.6, P2 + 1.75, -11.5), Vector3.new(5, 3.5, 8), "Cama", "+z")
+	lugar(lugares, "Escrivaninha_Zuko", O, Vector3.new(-4, P2 + 1.45, -13.75), Vector3.new(9.8, 2.9, 3.5), "Escrivaninha", "+z")
+	-- Quarto da Vexa: cama com a cabeceira na parede do fundo.
+	lugar(lugares, "Cama_Vexa", O, Vector3.new(6.6, P2 + 1.75, -11.5), Vector3.new(5, 3.5, 8), "Cama", "+z")
 		:SetAttribute("Colcha", rgb(236, 140, 186))
 	lugar(lugares, "Caixa_Hall_1", O, Vector3.new(17, P2 + 1.1, 6), Vector3.new(2.2, 2.2, 2.2), "CaixaPapelao", 15)
 	lugar(lugares, "Caixa_Hall_2", O, Vector3.new(19.5, P2 + 0.8, 7.5), Vector3.new(1.6, 1.6, 1.6), "CaixaPapelao", -20)
@@ -1054,8 +1054,8 @@ local function construirCasa(pai, O, marcas, lugares)
 	ator(marcas, "Cozinha_Mesa", O, Vector3.new(11.5, 0.1, -1.6), Vector3.new(11.5, 0.1, -6.6))
 	ator(marcas, "Hall_PeDaEscada", O, Vector3.new(4, 0.1, 13), Vector3.new(20, 0.1, 13))
 	ator(marcas, "Porta_Frente", O, Vector3.new(-12, 0.1, 12.5), Vector3.new(-5, 0.1, -3))
-	ator(marcas, "Quarto_Pipo", O, Vector3.new(-8, P2 + 0.1, -6), Vector3.new(-4, P2 + 0.1, -14))
-	ator(marcas, "Quarto_Kika", O, Vector3.new(12, P2 + 0.1, -6), Vector3.new(6.6, P2 + 0.1, -11.5))
+	ator(marcas, "Quarto_Zuko", O, Vector3.new(-8, P2 + 0.1, -6), Vector3.new(-4, P2 + 0.1, -14))
+	ator(marcas, "Quarto_Vexa", O, Vector3.new(12, P2 + 0.1, -6), Vector3.new(6.6, P2 + 0.1, -11.5))
 
 	-- Marcas de câmera (enquadramento em pé; FOV conforme o plano).
 	camera(marcas, "Casa_Fachada", O, Vector3.new(-6, 7, 70), Vector3.new(-6, 10, 0), 60)
@@ -1064,7 +1064,7 @@ local function construirCasa(pai, O, marcas, lugares)
 	camera(marcas, "Sala_Sofa_Close", O, Vector3.new(-5, 5.2, -10), Vector3.new(-5, 4.2, -2.9), 50)
 	camera(marcas, "Cozinha_Aberto", O, Vector3.new(4, 9, -1.5), Vector3.new(16, 3, -13), 70)
 	camera(marcas, "Escada_DeBaixo", O, Vector3.new(4, 2, 13), Vector3.new(20, 12, 13), 60)
-	camera(marcas, "Quarto_Pipo_Aberto", O, Vector3.new(0.6, A2 + 9, 14.7), Vector3.new(-16, A2 + 2, -8), 70)
+	camera(marcas, "Quarto_Zuko_Aberto", O, Vector3.new(0.6, A2 + 9, 14.7), Vector3.new(-16, A2 + 2, -8), 70)
 	return casa
 end
 
@@ -1125,7 +1125,7 @@ local function construirQuintalERua(pai, O, marcas, lugares)
 	lugar(lugares, "Cadeira_Varanda_1", O, Vector3.new(-14.8, 0.15 + 1.55, -24), Vector3.new(1.6, 3.1, 1.9), "CadeiraCafe", -90)
 	lugar(lugares, "Cadeira_Varanda_2", O, Vector3.new(-9.2, 0.15 + 1.55, -24), Vector3.new(1.6, 3.1, 1.9), "CadeiraCafe", 90)
 	lugar(lugares, "Floreira_Quintal", O, Vector3.new(-30, 0.3 + 1.4, -52), Vector3.new(5, 2.7, 1.6), "Floreira")
-	lugar(lugares, "Casinha_Pudim", O, Vector3.new(26, 2.5, -24), Vector3.new(5, 5, 5), "CasinhaCachorro")
+	lugar(lugares, "Casinha_Snuffles", O, Vector3.new(26, 2.5, -24), Vector3.new(5, 5, 5), "CasinhaCachorro")
 	lugar(lugares, "Balanco", O, Vector3.new(-6, 5, -46), Vector3.new(8, 10, 4), "Balanco")
 	lugar(lugares, "Varal", O, Vector3.new(8, 3, -54), Vector3.new(14, 6, 1), "Varal")
 
@@ -1246,7 +1246,7 @@ local function construirEscola(pai, O, marcas, lugares)
 	lugar(lugares, "Floreira_Entrada_2", O, Vector3.new(8, 0.1 + 1.4, 14), Vector3.new(5, 2.7, 1.6), "Floreira")
 
 	ator(marcas, "Professor_Lousa", O, Vector3.new(-26, 0.1, -8), Vector3.new(-10, 0.1, -8))
-	ator(marcas, "Carteira_Pipo", O, Vector3.new(-12, 0.1, -10), Vector3.new(-30, 0.1, -10))
+	ator(marcas, "Carteira_Zuko", O, Vector3.new(-12, 0.1, -10), Vector3.new(-30, 0.1, -10))
 	ator(marcas, "Corredor", O, Vector3.new(0, 0.1, 8), Vector3.new(-20, 0.1, 8))
 	ator(marcas, "Patio_Centro", O, Vector3.new(0, 0.2, 28), Vector3.new(0, 0.2, 12))
 

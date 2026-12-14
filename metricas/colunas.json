@@ -1,0 +1,23 @@
+{
+  "_leia": "Apelidos dos cabeçalhos das planilhas exportadas (YouTube Studio, TikTok Studio, Instagram/Meta). A comparação ignora maiúsculas, acentos e o '(%)' do fim. Se uma exportação nova trouxer um nome diferente, acrescente aqui: o analisar.py avisa quais colunas não reconheceu.",
+  "video_id": ["content", "conteudo", "video", "video id", "id do video", "post id", "id da publicacao", "id", "media id"],
+  "titulo": ["video title", "titulo do video", "title", "titulo"],
+  "texto_post": ["description", "descricao", "legenda", "caption", "post message", "mensagem", "video description"],
+  "link": ["link", "permalink", "url", "video link"],
+  "data": ["video publish time", "horario de publicacao do video", "publish time", "publish date", "data de publicacao", "date", "data", "post time", "created time", "publicado em"],
+  "duracao_s": ["duration", "duracao", "video duration", "duracao do video"],
+  "visualizacoes": ["views", "visualizacoes", "video views", "plays", "reproducoes", "total views", "total plays"],
+  "impressoes": ["impressions", "impressoes"],
+  "alcance": ["reach", "alcance", "accounts reached", "contas alcancadas"],
+  "ctr_pct": ["impressions click-through rate", "taxa de cliques de impressoes", "ctr", "taxa de cliques"],
+  "ficou_pct": ["stayed to watch", "ficaram para assistir", "viewed vs swiped away", "assistiram x deslizaram", "viewed", "assistiram"],
+  "retencao_pct": ["average percentage viewed", "porcentagem media visualizada", "porcentagem media assistida"],
+  "tempo_medio_s": ["average view duration", "duracao media da visualizacao", "average watch time", "tempo medio de exibicao", "tempo medio assistido", "tempo medio de visualizacao"],
+  "conclusao_pct": ["watched full video", "completion rate", "assistiu ao video completo", "taxa de conclusao", "full video watched rate"],
+  "curtidas": ["likes", "curtidas", "gostei"],
+  "comentarios": ["comments", "comentarios", "comments added", "comentarios adicionados"],
+  "compartilhamentos": ["shares", "compartilhamentos"],
+  "salvamentos": ["saves", "salvamentos", "favorites", "favoritos"],
+  "seguidores": ["subscribers", "inscritos", "subscribers gained", "inscritos ganhos", "follows", "new followers", "seguidores", "novos seguidores", "seguidores ganhos"],
+  "visitas_perfil": ["profile views", "visitas ao perfil", "profile visits", "visualizacoes do perfil"]
+}

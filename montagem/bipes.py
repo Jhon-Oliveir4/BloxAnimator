@@ -26,7 +26,7 @@ def _onda(timbre: str, fase: float) -> float:
         return 4 * x - 1 if x < 0.5 else 3 - 4 * x
     if timbre == "serra":
         return 2 * x - 1
-    return math.sin(2 * math.pi * x)  # senoide e latido
+    return math.sin(2 * math.pi * x)  # senoide, latido e miado
 
 
 def _letras(texto: str) -> int:
@@ -50,7 +50,7 @@ def perfil_efetivo(voz: dict, perfil: str) -> dict:
 def tempos_dos_bipes(texto: str, voz: dict, perfil: str = "normal") -> list[float]:
     """Instantes (s, a partir do começo da fala) em que cada bipe começa. Não depende do sorteio."""
     v = perfil_efetivo(voz, perfil)
-    if v["timbre"] == "latido":
+    if v["timbre"] in ("latido", "miado"):
         n = 1 if _letras(texto) <= 3 else 2
         return [i * (v["length"] + 0.12) for i in range(n)]
     every = max(1, int(v["every"]))
@@ -113,6 +113,8 @@ def sintetizar(texto: str, voz: dict, tom_base: float, perfil: str = "normal", s
             f = freq
             if timbre == "latido":  # "uóf": duas notas que caem
                 f = freq * (1.25 if tt < comp * 0.35 else 0.85)
+            elif timbre == "miado":  # "miau": sobe e desce numa curva só
+                f = freq * (0.8 + 0.55 * math.sin(math.pi * min(1.0, tt / comp)))
             fase += f / TAXA
             bruto = _onda(timbre, fase)
             filtro += alfa * (bruto - filtro)

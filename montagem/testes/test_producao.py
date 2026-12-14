@@ -62,24 +62,30 @@ class TesteBiblioteca(unittest.TestCase):
 
 class TesteBipes(unittest.TestCase):
     def test_mesma_semente_mesmo_som(self):
-        v = ELENCO["personagens"]["Pipo"]
+        v = ELENCO["personagens"]["Zuko"]
         a = bipes.sintetizar("Oi tudo bem?", v, 330, "pergunta", 5)
         b = bipes.sintetizar("Oi tudo bem?", v, 330, "pergunta", 5)
         self.assertEqual(a, b)
 
     def test_bipes_cabem_no_audio(self):
-        v = ELENCO["personagens"]["Kika"]
+        v = ELENCO["personagens"]["Vexa"]
         tempos = bipes.tempos_dos_bipes("whatever bro", v)
         som = bipes.sintetizar("whatever bro", v, 330)
         self.assertGreaterEqual(len(som) / 48000, tempos[-1] + v["length"] - 1e-3)
 
     def test_grito_mais_agudo_e_mais_bipes(self):
-        v = ELENCO["personagens"]["Bea"]
+        v = ELENCO["personagens"]["Ruby"]
         self.assertGreater(len(bipes.tempos_dos_bipes("BETO VEM", v, "grito")), len(bipes.tempos_dos_bipes("BETO VEM", v)))
 
     def test_latido(self):
-        v = ELENCO["personagens"]["Pudim"]
+        v = ELENCO["personagens"]["Snuffles"]
         self.assertEqual(len(bipes.tempos_dos_bipes("uof", v)), 1)
+
+    def test_miado(self):
+        v = ELENCO["personagens"]["Wafflez"]
+        self.assertEqual(len(bipes.tempos_dos_bipes("Miau miau miau!", v)), 2)
+        som = bipes.sintetizar("Miau!", v, 330, perfil="normal", semente=3)
+        self.assertGreater(len(som), 1000)
 
 
 class TesteCompilador(unittest.TestCase):
@@ -117,7 +123,7 @@ class TesteCompilador(unittest.TestCase):
         wh = next(s for s in sons if s["som"] == "movimento/whoosh_forte")
         chinelo = next(e for e in comp["estudio"] if e.get("anim") == "lancar_chinelo")
         self.assertAlmostEqual(wh["t"], chinelo["t"] + 13 / 60 - 5 / 60, places=3)
-        # passos da corrida de desenho: 2.2 passos/s do Beto? não: Beto 1.5 passos/s x ritmo 3.0 -> ciclo de 2/4.5 s
+        # passos da corrida de desenho: 2.2 passos/s do Bubba? não: Bubba 1.5 passos/s x ritmo 3.0 -> ciclo de 2/4.5 s
         passos = [s for s in sons if s["som"] == "passo/madeira"]
         ciclo = 2 / (1.5 * 3.0)
         self.assertEqual(len(passos), len([k for k in range(20) if k * ciclo / 2 < 1.6 - 1e-6]))
@@ -130,7 +136,7 @@ class TesteCompilador(unittest.TestCase):
         fonte = ce.ler_json(os.path.join(RAIZ, "episodios", "DEMO.json"))
         fonte["teste"] = False
         fonte["planos"][0]["dur"] = 5.0
-        fonte["planos"][0]["eventos"].append({"t": 0.1, "tipo": "fala", "quem": "Beto",
+        fonte["planos"][0]["eventos"].append({"t": 0.1, "tipo": "fala", "quem": "Bubba",
                                               "texto": "this is a very very long line that never ends ok and goes on and on forever and ever", "perfil": "normal"})
         caminho = os.path.join(self.tmp.name, "RUIM.json")
         fonte["episodio"] = "RUIM"

@@ -17,3 +17,6 @@ saida/
 # biblioteca de sons (arquivos de terceiros ficam no computador de gravação; a lista de licenças fica no git)
 sons/*
 !sons/LEIA.md
+# métricas exportadas das plataformas e pastas de envio (ficam no computador de gravação)
+metricas/entrada/
+envios/

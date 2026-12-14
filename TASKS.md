@@ -29,12 +29,14 @@ ficou de costas e o sofá atravessado na porta de entrada.
   - tapetes, luminária de chão, abajures (luz do grupo Casa);
   - estantes com livros, mancebo, banco com casacos, baú de brinquedos e pufes.
 - Marcas novas para o layout: `Sala_Sofa`, `Sala_TV`, `Porta_Frente` (agora dentro da sala), `Cozinha_*`, `Quarto_*`,
-  `Sala_Aberto`, `Sala_Sofa_Close`, `Quarto_Pipo_Aberto`.
+  `Sala_Aberto`, `Sala_Sofa_Close`, `Quarto_Zuko_Aberto`.
+- **Branch dos Blitz juntado** (`feature/elenco-blitz-e-metricas`, que não tinha entrado no `main`): a casa nova ficou,
+  com os nomes novos nos quartos, camas, portas e marcas (Pipo → Zuko, Zuzu → Pip, Kika → Vexa, Pudim → Snuffles).
 
 **Verificado:**
 - Fotos pelo MCP da sala, da cozinha, do hall e dos dois quartos.
 - Place salvo.
-- **DEMO rodado no Run (F8)** com bonecos R6 provisórios (Beto, Bea e Pudim, sem rosto) e
+- **DEMO rodado no Run (F8)** com bonecos R6 provisórios, sem rosto, ainda com os nomes antigos (antes de juntar o branch dos Blitz) e
   `BloxGravarMesmoComFaltas`:
   - 34 eventos, de 0 a 15,0 s;
   - claquete no começo e no fim;
@@ -48,11 +50,13 @@ ficou de costas e o sofá atravessado na porta de entrada.
 - No modo de edição a claquete trava (o `Heartbeat` não roda): o teste é sempre no Run.
 
 **Para começar o DEMO de verdade, ainda falta (com o dono):**
-1. Elenco: Beto, Bea e Pudim montados em `workspace.BloxAnimator_Elenco` e os rostos do kit em
-   `ServerStorage.BloxAnimator_Rostos` (tarefa "Skins do elenco", pausada).
-2. Senha do WebSocket do OBS na variável `OBS_WS_SENHA`.
-3. Tela virtual em pé (pede administrador).
-4. Gravar: `python montagem/produzir.py gravar DEMO iniciar`, atributo `BloxEpisodio` = `DEMO`, Run (F8).
+1. Elenco: Bubba, Ruby e Snuffles (os do DEMO) montados em `workspace.BloxAnimator_Elenco` e os rostos do kit em
+   `ServerStorage.BloxAnimator_Rostos`, com os rostos exagerados da loja do Roblox.
+2. Animações das cenas de destaque no Blender (plugin do Cautioned), não só as poses por dados.
+3. Luz e fundo melhores: o teto fica escuro, a luz é chapada e pela janela só aparecem prédios cinza.
+4. Senha do WebSocket do OBS na variável `OBS_WS_SENHA`.
+5. Tela virtual em pé (pede administrador).
+6. Gravar: `python montagem/produzir.py gravar DEMO iniciar`, atributo `BloxEpisodio` = `DEMO`, Run (F8).
 
 **Não verificado:**
 - O modelo `Geladeira` da loja continua em `BloxAnimator_Modelos`, mas não é mais usado (a geladeira agora é de peças).
@@ -145,6 +149,56 @@ preenchidos, nenhuma caixa azul. O place salvo.
 - Plugins do Cautioned no Studio e no Blender.
 - Abrir o OBS pelo atalho e conferir HEVC NVENC, CQP 16, P7.
 - Abrir o place `BloxAnimator - Mapa` e rodar a conferência do MCP (guia 09, seção 2).
+
+---
+
+## 14/12/2026 — Elenco "Os Blitz", público geral e módulo de métricas, referências e agenda de envios
+
+**Pedido:**
+- Nomes novos para o elenco, mais legais. O dono escolheu a base "Os Blitz" e os nomes Zuko, Tiny, Bubba, Snuffles,
+  Rocket, Wafflez, Pip e Jet.
+- Um módulo para analisar leads, CTR e melhorias que também:
+  - organize os envios por demanda (ex.: 2 vídeos por dia);
+  - escolha os melhores horários, títulos e hashtags;
+  - faça testes;
+  - entregue um relatório de melhorias e tendências;
+  - analise as referências.
+- A publicação é feita pelo Claude no navegador do computador de gravação.
+- **Decisão do dono:** o canal passa a ser de público geral (adolescentes e adultos, o público atual do Roblox), sem
+  mirar em criança pequena, e os vídeos vão como "não é feito para crianças".
+
+**Feito:**
+- **Elenco renomeado em todo o projeto** (guias, `elenco.json`, DEMO, mapa, testes). Família Blitz:
+  - Zuko, Pip e Vexa (os filhos);
+  - Mama Ruby e Papa Bubba;
+  - Vô Jet e Vó Tiny;
+  - Snuffles, o cachorro;
+  - Rocket, o amigo, e Prof. Crank.
+- **Personagem novo:** Wafflez, o gato que rouba a comida, com voz de miado.
+- **Público geral** no README, no CLAUDE.md e no guia 01 (seção 6), com o dado de idade do Roblox (fev. 2026).
+- **`metricas/`:**
+  - leitura de CSV e XLSX em português e inglês;
+  - análise de leads, CTR, gancho, retenção, fórmula do título, hashtags, horário, dia, duração, molde, elenco, testes
+    A/B entre episódios e tendências semanais;
+  - análise das referências;
+  - relatório de melhorias com a prova ao lado de cada uma;
+  - pacote `para_o_claude.md`;
+  - agenda por demanda com pastas de envio prontas e o registro do que foi publicado.
+- **Comandos novos:** `produzir.py metricas | agenda | publicado`.
+- **Dados públicos de 160 vídeos** dos 4 canais de referência em `metricas/referencias.json`, sem descrições nem contatos.
+- Guia 10 e regras no CLAUDE.md.
+
+**Verificado:**
+- 36 testes.
+  - 9 deles são do módulo novo, com dados inventados: leitura de CSV e XLSX, fórmulas, análise completa, vencedor do teste,
+    agenda com 2 por dia, pastas, registro de publicação, marcação "feito para crianças" e vídeo com menos de 48 h.
+- Relatório gerado com as referências reais.
+
+**Não verificado:**
+- Os nomes das colunas de cada plataforma vieram de guias de terceiros. A primeira exportação real pode pedir apelidos
+  novos em `colunas.json`.
+- A publicação pelo navegador ainda não foi feita.
+- As vozes de Wafflez e do resto do elenco ninguém ouviu.
 
 ---
 

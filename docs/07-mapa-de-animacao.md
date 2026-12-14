@@ -37,7 +37,7 @@ Ficam afastados uns dos outros, para que um não apareça no fundo do outro.
 
 | Cenário | Onde (x) | O que tem |
 |---|---|---|
-| **Bairro** | 0 | Casa dos Tuti em 2 andares: no térreo, sala, cozinha e hall com escada; em cima, o quarto do Pipo e da Zuzu, o quarto da Kika e o hall. Quintal com cerca, varanda com guarda-sol e árvores. Frente com canteiros, vasos e garagem com carro. Rua com postes, árvores, banco, faixa de pedestres e prédios ao longe |
+| **Bairro** | 0 | Casa dos Blitz em 2 andares: no térreo, sala, cozinha e hall com escada; em cima, o quarto do Zuko e da Pip, o quarto da Vexa e o hall. Quintal com cerca, varanda com guarda-sol e árvores. Frente com canteiros, vasos e garagem com carro. Rua com postes, árvores, banco, faixa de pedestres e prédios ao longe |
 | **Escola** | 220 | Sala de aula com lousa, corredor, refeitório com mesas redondas, pátio com quadra, bancos e árvores |
 | **Mundo da imaginação** | 440 | Ilha flutuante com camadas de pedra, 4 ilhotas, arena com 4 tochas, árvores, pedras, flores e poço |
 | **Estúdio** | -220 | Fundo infinito: o chão faz uma curva até a parede, sem canto. Serve para closes, reações e efeitos |
@@ -61,7 +61,7 @@ Ficam na pasta `BloxAnimator_Mapa/Marcas` e são **invisíveis**.
   - `Camera_Arena_DeBaixo` (grande-angular);
   - `Camera_Estudio_Close` e `Camera_Estudio_GrandeAngular`.
 - **`Ator_*`**: onde o personagem fica e para onde olha. Exemplos: `Ator_Sala_Sofa`, `Ator_Cozinha_Geladeira`,
-  `Ator_Carteira_Pipo`, `Ator_Arena_Heroi` e `Ator_Arena_Rival`.
+  `Ator_Carteira_Zuko`, `Ator_Arena_Heroi` e `Ator_Arena_Rival`.
 
 São 19 marcas de câmera e 18 de ator no total. As marcas são o ponto de partida: o diretor de cena pode mover a câmera
 a partir delas.
@@ -92,7 +92,7 @@ são os mesmos já conferidos lá (06/12/2026) e no Chaos Racing (09/12/2026).
 - **Sala e cozinha:** sofá, TV, tapete, roteador, geladeira, fogão, mesa de jantar;
 - **Quartos:** 3 camas, escrivaninha;
 - **Escola:** mesa do professor, 9 carteiras, armários, cesta de basquete;
-- **Quintal e rua:** casinha do Pudim, balanço, varal, 2 casas vizinhas;
+- **Quintal e rua:** casinha do Snuffles, balanço, varal, 2 casas vizinhas;
 - **Imaginação:** 2 cristais, árvore mágica, castelo.
 
 Antes de desistir, o construtor procura pelo nome nas peças do pacote da cidade (por exemplo, uma peça com "Sofa" no nome).

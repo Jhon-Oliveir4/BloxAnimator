@@ -179,11 +179,11 @@ compilar de novo dá o mesmo resultado.
     { "t": 0.00, "tipo": "camera", "marca": "Camera_Sala_Aberto", "fov": 70 },
     { "t": 0.00, "tipo": "clima", "nome": "dia_quente" },
     { "t": 0.00, "tipo": "som", "som": "ambiente/casa_dia", "camada": "ambiente" },
-    { "t": 0.20, "tipo": "anim", "quem": "Pudim", "anim": "morder", "som": "impacto/crunch", "ancora": "contato" },
+    { "t": 0.20, "tipo": "anim", "quem": "Snuffles", "anim": "morder", "som": "impacto/crunch", "ancora": "contato" },
     { "t": 1.10, "tipo": "som", "som": "musica/parar" },
     { "t": 1.50, "tipo": "camera", "marca": "Camera_Sala_Sofa_Close", "fov": 50 },
-    { "t": 2.60, "tipo": "fala", "quem": "Pipo", "texto": "NOOO!", "perfil": "grito", "duracao": 0.72 },
-    { "t": 2.60, "tipo": "rosto", "quem": "Pipo", "rosto": "P-grito" },
+    { "t": 2.60, "tipo": "fala", "quem": "Zuko", "texto": "NOOO!", "perfil": "grito", "duracao": 0.72 },
+    { "t": 2.60, "tipo": "rosto", "quem": "Zuko", "rosto": "P-grito" },
     { "t": 2.62, "tipo": "tela", "efeito": "zoom_soco" },
     { "t": 2.62, "tipo": "tremor", "nome": "pancada" }
   ]
@@ -212,7 +212,7 @@ menor tempo possível"). Nenhuma usa pacote de fora: só Python, FFmpeg e o Stud
 | 5 | `montagem/produzir.py` + `montagem/obs_controle.py` | Um comando por etapa. O controle do OBS usa o protocolo WebSocket 5, escrito só com a biblioteca padrão, e a senha fica na variável `OBS_WS_SENHA` |
 | 6 | `episodios/EP000.json` | Teste de sincronia: 19 clarões no Studio com 19 bipes. A montagem mede a distância clarão × bipe no vídeo final |
 | 7 | `episodios/DEMO.json` | Exemplo que usa todos os recursos (não é para postar) |
-| — | `montagem/testes/` | 25 testes que rodam sem FFmpeg e sem Studio: `python -m unittest discover -s montagem/testes` |
+| — | `montagem/testes/` | 36 testes que rodam sem FFmpeg e sem Studio: `python -m unittest discover -s montagem/testes` |
 
 ### 8.1 Como escrever o roteiro (`episodios/EPxxx.json`)
 
@@ -223,12 +223,12 @@ absoluto.
 {
   "episodio": "EP001", "semente": 1,
   "titulo": {"texto": "When Dad loses the remote", "destaque": "remote"},
-  "elenco": {"Beto": "Sala_Sofa", "Bea": "Porta_Frente"},
+  "elenco": {"Bubba": "Sala_Sofa", "Ruby": "Porta_Frente"},
   "corteCurto": [[0.0, 12.0], [30.0, 41.0]],
   "planos": [
     {"camera": "Sala_Aberto", "dur": 2.0, "clima": "dia_quente", "mover": "empurrar", "quanto": 2.5, "eventos": [
-      {"t": 0,   "tipo": "anim", "quem": "Beto", "anim": "sentar"},
-      {"t": 0.9, "tipo": "fala", "quem": "Beto", "texto": "Movie time!"}
+      {"t": 0,   "tipo": "anim", "quem": "Bubba", "anim": "sentar"},
+      {"t": 0.9, "tipo": "fala", "quem": "Bubba", "texto": "Movie time!"}
     ]}
   ]
 }
@@ -284,7 +284,7 @@ O resultado sai em `saida/EP001/`: `EP001_final.mp4`, `EP001_curto.mp4`, `folha.
   - nenhum dos dois caminhos foi testado ainda.
 - **A RTX 3060:** falta ver se ela grava sem tranco em 2160×3840 com a iluminação Future. O EP000 mostra isso.
 - **O som das referências:** ninguém ouviu. As regras de som do 04 são o ponto de partida até a medição.
-- **As peças da seção 8 só rodaram em teste** (25 testes, sem FFmpeg e sem Studio). Neste computador não há FFmpeg nem Roblox.
+- **As peças da seção 8 só rodaram em teste** (36 testes, sem FFmpeg e sem Studio). Neste computador não há FFmpeg nem Roblox.
   Ainda falta ver no computador de gravação:
   - se o diretor, rodando no servidor em Run (F8), comanda a câmera do Studio. Se não comandar, ele passa a rodar num
     LocalScript em Play;

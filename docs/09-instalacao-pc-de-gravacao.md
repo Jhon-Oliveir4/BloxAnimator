@@ -95,7 +95,7 @@ lidas antes:
 py -3.12 -m unittest discover -s montagem/testes
 ```
 
-Os 25 testes têm de passar.
+Os 36 testes têm de passar.
 
 ---
 
