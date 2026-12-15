@@ -1,0 +1,556 @@
+{
+  "_leia": "Releitura de um short de referência (pai comendo banana, alguém gemendo a cada mordida, ele joga a banana no chão), dublada com o áudio original do vídeo, sem nenhum som nosso. O Snuffles faz o papel de quem filma e geme. Os tempos batem com o áudio: gemidos em 0,5 / 7,3 / 12,4 / 13,0 / 13,7 / 14,5 / 14,8 / 15,9 / 17,5 s, a banana no chão em 18,7 s; os cortes ficam onde o celular vira no original (2,85 / 5,95 / 9,3 / 10,6 / 18,95 s). Tempos 't' contam do começo de cada plano. O Bubba levanta com raiva e empurra a cadeira (adereço 'cadeira', evento 'empurrar'). Sem legenda nem texto na tela além do título.",
+  "episodio": "BANANA",
+  "ritmo_da_referencia": true,
+  "semente": 11,
+  "titulo": {
+    "texto": "Let me eat my banana in peace",
+    "destaque": "banana",
+    "y": 95,
+    "tamanho": 62,
+    "max_chars_linha": 21
+  },
+  "elenco": {
+    "Bubba": "Banana_Cadeira",
+    "Snuffles": "Banana_Snuffles"
+  },
+  "aderecos": [
+    {
+      "tipo": "banana",
+      "quem": "Bubba",
+      "mao": "Right Arm"
+    },
+    {
+      "tipo": "cadeira",
+      "quem": "Cadeira"
+    }
+  ],
+  "planos": [
+    {
+      "camera": "Banana_Aberto",
+      "dur": 2.85,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_inicio"
+        },
+        {
+          "t": 0,
+          "tipo": "som",
+          "som": "referencia/banana_original",
+          "sem_ajuste": true, "do_inicio": true,
+          "ate": 20.0
+        },
+        {
+          "t": 0,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "NEUTRO"
+        },
+        {
+          "t": 0,
+          "tipo": "anim",
+          "quem": "Snuffles",
+          "anim": "cao_inocente"
+        },
+        {
+          "t": 0,
+          "tipo": "rosto",
+          "quem": "Snuffles",
+          "rosto": "PLANO"
+        },
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "mao"
+        },
+        {
+          "t": 0.1,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_leva"
+        },
+        {
+          "t": 0.2,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "FELIZ"
+        },
+        {
+          "t": 0.52,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_trava"
+        },
+        {
+          "t": 0.52,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "CHOQUE"
+        },
+        {
+          "t": 1.45,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_olha"
+        },
+        {
+          "t": 1.6,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "SUSPEITA"
+        }
+      ]
+    },
+    {
+      "camera": "Banana_Snuffles",
+      "dur": 3.1,
+      "mover": "chicote",
+      "quanto": 35,
+      "inclinar": 14,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "anim",
+          "quem": "Snuffles",
+          "anim": "cao_inocente"
+        },
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "mao"
+        },
+        {
+          "t": 1.6,
+          "tipo": "anim",
+          "quem": "Snuffles",
+          "anim": "cao_espia"
+        }
+      ]
+    },
+    {
+      "camera": "Banana_Aberto",
+      "dur": 3.35,
+      "mover": "chicote",
+      "quanto": -30,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "mao"
+        },
+        {
+          "t": 0.1,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_volta"
+        },
+        {
+          "t": 0.95,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_leva"
+        },
+        {
+          "t": 1.38,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_susto"
+        },
+        {
+          "t": 1.38,
+          "tipo": "tela",
+          "efeito": "zoom_soco"
+        },
+        {
+          "t": 1.38,
+          "tipo": "tremor",
+          "nome": "pancada"
+        },
+        {
+          "t": 2.2,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_olha_bravo"
+        },
+        {
+          "t": 0.1,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "SUSPEITA"
+        },
+        {
+          "t": 0.6,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "NEUTRO"
+        },
+        {
+          "t": 1.05,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "FELIZ"
+        },
+        {
+          "t": 1.38,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "CHOQUE"
+        },
+        {
+          "t": 2.2,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rostos": [
+            "BRAVO",
+            "EPICO",
+            "BRAVO"
+          ],
+          "cada": 0.35
+        }
+      ]
+    },
+    {
+      "camera": "Banana_Snuffles",
+      "dur": 1.3,
+      "mover": "chicote",
+      "quanto": 35,
+      "inclinar": 14,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "anim",
+          "quem": "Snuffles",
+          "anim": "cao_desvia"
+        },
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "mao"
+        },
+        {
+          "t": 0.8,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_volta"
+        }
+      ]
+    },
+    {
+      "camera": "Banana_Baixo",
+      "dur": 7.15,
+      "mover": "chicote",
+      "quanto": -30,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "mao"
+        },
+        {
+          "t": 0.15,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_olha"
+        },
+        {
+          "t": 0.15,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "SUSPEITA"
+        },
+        {
+          "t": 0.75,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_volta"
+        },
+        {
+          "t": 1.2,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_leva_lento"
+        },
+        {
+          "t": 1.2,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "NEUTRO"
+        },
+        {
+          "t": 1.82,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_trava"
+        },
+        {
+          "t": 1.82,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "CHOQUE"
+        },
+        {
+          "t": 2.15,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_leva"
+        },
+        {
+          "t": 2.42,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_tique"
+        },
+        {
+          "t": 2.42,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rostos": [
+            "BRAVO",
+            "EPICO",
+            "CHOQUE",
+            "BRAVO",
+            "EPICO"
+          ],
+          "cada": 0.35
+        },
+        {
+          "t": 3.12,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_tique"
+        },
+        {
+          "t": 3.92,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_tique"
+        },
+        {
+          "t": 4.2,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_treme"
+        },
+        {
+          "t": 4.2,
+          "tipo": "tela",
+          "efeito": "zoom_soco"
+        },
+        {
+          "t": 4.2,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rostos": [
+            "BRAVO",
+            "EPICO",
+            "BRAVO"
+          ],
+          "cada": 0.33
+        },
+        {
+          "t": 5.3,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_olha_bravo"
+        },
+        {
+          "t": 5.3,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "EPICO"
+        },
+        {
+          "t": 5.9,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_volta"
+        },
+        {
+          "t": 5.9,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "SUSPEITA"
+        },
+        {
+          "t": 6.35,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_leva_lento"
+        },
+        {
+          "t": 6.35,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "NEUTRO"
+        },
+        {
+          "t": 6.9,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_trava"
+        },
+        {
+          "t": 6.9,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "CHOQUE"
+        }
+      ]
+    },
+    {
+      "camera": "Banana_Aberto",
+      "dur": 1.2,
+      "fov": 88,
+      "mover": "chicote",
+      "quanto": -25,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "mao"
+        },
+        {
+          "t": 0.1,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_furia"
+        },
+        {
+          "t": 0.1,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rostos": [
+            "BRAVO",
+            "EPICO"
+          ],
+          "cada": 0.3
+        },
+        {
+          "t": 0.45,
+          "tipo": "tela",
+          "efeito": "zoom_soco"
+        },
+        {
+          "t": 0.7,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_bate"
+        },
+        {
+          "t": 0.7,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "BRAVO"
+        },
+        {
+          "t": 0.71,
+          "tipo": "objeto",
+          "quem": "Bubba",
+          "objeto": "Banana",
+          "para": "Banana_Splat",
+          "dur": 0.26,
+          "altura": 0.5,
+          "giros": 2
+        },
+        {
+          "t": 0.71,
+          "tipo": "tela",
+          "efeito": "linhas"
+        },
+        {
+          "t": 0.97,
+          "tipo": "tela",
+          "efeito": "impacto"
+        },
+        {
+          "t": 0.97,
+          "tipo": "tremor",
+          "nome": "explosao"
+        },
+        {
+          "t": 0.97,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "EPICO"
+        },
+        {
+          "t": 1.03,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_levanta"
+        },
+        {
+          "t": 1.05,
+          "tipo": "empurrar",
+          "quem": "Cadeira",
+          "para": "Banana_CadeiraEmpurrada",
+          "dur": 0.45,
+          "giro": 30,
+          "tombar": 14,
+          "altura": 0.15
+        },
+        {
+          "t": 1.05,
+          "tipo": "tremor",
+          "nome": "pancada"
+        },
+        {
+          "t": 1.07,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "BRAVO"
+        }
+      ]
+    },
+    {
+      "camera": "Banana_Chao",
+      "dur": 1.05,
+      "mover": "chicote",
+      "quanto": 40,
+      "inclinar": -12,
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "posicionar",
+          "quem": "Bubba",
+          "marca": "Banana_EmPe"
+        },
+        {
+          "t": 0,
+          "tipo": "anim",
+          "quem": "Bubba",
+          "anim": "ban_levanta"
+        },
+        {
+          "t": 0,
+          "tipo": "tremor",
+          "nome": "pancada"
+        },
+        {
+          "t": 0,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "EPICO"
+        },
+        {
+          "t": 0.12,
+          "tipo": "andar",
+          "quem": "Bubba",
+          "para": "Banana_Saida",
+          "dur": 1.7,
+          "modo": "marcha_brava",
+          "sem_sons": true
+        },
+        {
+          "t": 0.5,
+          "tipo": "rosto",
+          "quem": "Bubba",
+          "rosto": "BRAVO"
+        }
+      ]
+    }
+  ]
+}

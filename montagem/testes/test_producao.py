@@ -47,7 +47,11 @@ def biblioteca_falsa(pasta: str, nomes: list[str]) -> str:
 
 
 SONS_DEMO = ["ambiente/casa_dia", "musica/leve", "objetos/almofada", "impacto/revelacao", "passo/madeira", "impacto/tombo",
-             "passo/batida_pe", "impacto/brilho_heroi", "movimento/whoosh_forte", "passo/aterrissa"]
+             "passo/batida_pe", "impacto/brilho_heroi", "movimento/whoosh_forte", "passo/aterrissa",
+             # sons baixados, fora do git (sons/LEIA.md): memes e músicas do Kevin MacLeod usados no DEMO
+             "memes/anime_wow", "memes/bode", "memes/cano_metal", "memes/correndo", "memes/credito_social",
+             "memes/escorregao", "memes/fahhh", "memes/hehe_boi", "memes/huh", "memes/pop", "memes/rizz",
+             "memes/vine_boom", "musica/km_dedo_duro", "musica/km_macacos"]
 
 
 class TesteBiblioteca(unittest.TestCase):
@@ -200,7 +204,12 @@ class TesteMontagem(unittest.TestCase):
                              "textos": [{"t": 3.0, "texto": "BONK!", "dur": 0.6}]}}
         ass = ms.gerar_ass(comp, ESTILO)
         self.assertIn("{\\c&H002A2AFF}remote", ass.replace("&H00", "&H00"))
-        self.assertIn("Dialogue: 1,0:00:01.00,0:00:02.00,Fala", ass)
+        self.assertNotIn(",Fala,", ass)  # legenda das falas desligada no estilo (pedido do dono, 14/12/2026)
+        self.assertIn("Marca,,0,0,0,,{\\an7", ass)  # marca d'água do canal no vídeo todo
+        self.assertIn("@GLARPE", ass)
+        com_legenda = json.loads(json.dumps(ESTILO))
+        com_legenda["fala"]["legenda"] = True
+        self.assertIn("Dialogue: 1,0:00:01.00,0:00:02.00,Fala", ms.gerar_ass(comp, com_legenda))
         self.assertIn("BONK!", ass)
         self.assertIn("PlayResY: 1920", ass)
 
@@ -219,7 +228,7 @@ class TesteMontagem(unittest.TestCase):
         conferido = {"quadro_zero": 100, "ffmpeg_recorte": "crop=1080:1920:10:20,scale=1080:1920:flags=lanczos"}
         g = ms.filtro_video(comp, conferido, ESTILO, {"linhas": 2})
         self.assertIn("trim=start_frame=160:end_frame=460", g)
-        self.assertIn("[2:v]format=rgba", g)
+        self.assertIn("[2:v]fps=60,format=rgba", g)  # linhas: sequência de desenhos levada a 60 qps
         self.assertIn("ass=legendas.ass", g)
         self.assertTrue(g.endswith("[v]"))
 
@@ -272,6 +281,7 @@ class TesteBibliotecaDeSons(unittest.TestCase):
             with open(arq, encoding="utf8") as f:
                 usados |= set(_re.findall(r'"((?:impacto|movimento|passo|objetos|ambiente|musica|interface)/[a-z_]+)"', f.read()))
         usados.add("passo/madeira")  # chão padrão do andar
+        usados = {u for u in usados if not u.startswith("musica/km_")}  # músicas baixadas, fora do git (sons/LEIA.md)
         self.assertEqual(sorted(usados - set(gs.CATALOGO)), [])
 
     def test_gera_igual_e_le_sem_ffmpeg(self):

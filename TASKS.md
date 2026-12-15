@@ -4,6 +4,117 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Episódio BANANA: releitura de um short, dublada com o áudio original
+
+**Pedido:** reproduzir o short "deixa eu comer minha banana em paz" com os mesmos ângulos, "dinâmico e divertido",
+banana 3D de verdade na mão do Bubba. O Snuffles fica no lugar de quem geme. Animação fluida, expressões e movimentos
+exagerados, banana espatifando no chão. "Apenas o áudio do vídeo original, como se a animação estivesse sendo dublada",
+sem som inventado e sem música. Depois: banana menor, título fora do rosto, nada atravessando os móveis, cadeira
+empurrada com raiva quando ele levanta, expressões de raiva variando (sem choro e sem olho em espiral) e sem legenda das
+falas. Depois: a jogada da banana não dava para entender, as linhas de efeito ficavam paradas e o render inteiro era
+refeito a cada ajuste.
+
+**Feito:**
+- **`studio/Banana.luau` (novo):**
+  - a banana meio descascada (feita de peças, escala 1,15) vai soldada na mão direita;
+  - os 13 pedaços do espatifo ficam escondidos debaixo do mapa até a hora do splat;
+  - a cadeira empurrada é a cadeira do place com o atributo `BloxAdereco = "Cadeira_Banana"`, que entra no elenco só
+    no Play.
+- **`studio/Diretor.luau`:**
+  - adereços por episódio (`aderecos`: banana, cadeira);
+  - evento `objeto`: a banana sai da mão, voa e espatifa, com os pedaços voando para o chão;
+  - evento `empurrar`: a cadeira desliza girando e balança para trás;
+  - movimento de câmera `chicote`, imitando o celular virando no original;
+  - o rosto `EPICO` do compilador agora acha o Decal `ÉPICO` do Studio (antes falhava calado).
+- **`studio/RenderizarCena.luau`:** monta a banana, os pedaços e a cadeira na cópia do render. A cadeira original sai do
+  mapa durante o render e volta no fim.
+- **`montagem/compilar_episodio.py`:**
+  - eventos `objeto` e `empurrar`;
+  - `ritmo_da_referencia: true`, que transforma a regra de 1,5 a 3 s por plano em aviso, porque os cortes seguem o
+    original;
+  - `sem_sons` também no `andar`.
+- **`montagem/montar_short.py` e `estilo.json`:**
+  - o título aceita `y`, `tamanho` e `max_chars_linha` por episódio (no BANANA ele fica pequeno, no topo);
+  - legenda das falas desligada (`fala.legenda: false`);
+  - linhas de efeito em movimento: 6 desenhos diferentes trocando 15 vezes por segundo (`linhas_desenhos`,
+    `linhas_troca_fps`), e os raios giram. Antes era uma imagem parada.
+- **Render parcial:**
+  - `montagem/emendar_render.py` (novo) compara o ensaio novo com a cena do último render e diz de qual quadro
+    recomeçar: o corte de câmera antes da primeira mudança;
+  - `RenderizarCena.Comecar(60, quadro)` fotografa só dali em diante, e o `renderizar_cena.py` emenda os quadros novos
+    no vídeo anterior;
+  - um ajuste só na jogada refaz 139 dos 1265 quadros em vez de todos.
+- **Jogada da banana:** ganhou um plano aberto próprio (FOV 88). O braço sobe pelo lado, com o corpo virado para a
+  câmera, para a banana aparecer longe da cabeça antes de cair. A posição na tela foi conferida pelo `cena.json`.
+- **Correções:**
+  - o `RenderizarCena` faz `require` de uma cópia do módulo Banana, porque no modo edição o `require` guardava a
+    versão velha;
+  - antes de renderizar, uma dica (tooltip) presa do Studio sobre a área do jogo é escondida.
+- **Sincronia do áudio:** a montagem adiantava o áudio original em 83 ms, para o primeiro barulho forte cair no t. O
+  campo novo `do_inicio: true` do evento `som` faz o arquivo começar exatamente no t (documentado no guia 08).
+- **Marca d'água do canal:** `@GLARPE` em Luckiest Guy, branca com opacidade de 32 %, levemente inclinada, no canto
+  superior esquerdo, abaixo do título. Fica longe dos rostos e dos botões das plataformas. Vale para todos os
+  episódios (`marca` no `estilo.json`) e é posta só na montagem.
+- **Postagem:** títulos e hashtags EN e PT, no padrão dos canais de referência, em `saida/BANANA/POSTAGEM.txt`.
+- **`animacoes/biblioteca.json`:**
+  - 18 poses e 17 ações do Bubba sentado comendo: levar à boca, travar, susto, olhar, tique, tremer, fúria, bater,
+    levantar e marcha brava;
+  - poses do Snuffles inocente e espiando.
+- **Episódios e mapa:**
+  - `episodios/BANANA.json` (EN) e `BANANA_PT.json`: 6 planos com os cortes nos tempos do original;
+  - `studio/ConstruirMapa.luau`: 7 marcas e 4 câmeras novas.
+- **No place, feito à mão:**
+  - a cadeira sul da mesa da cozinha foi girada 30°, com a posição antiga guardada no atributo `_cfOriginal`;
+  - a mesma cadeira tem o atributo `BloxAdereco`;
+  - `HttpEnabled` continua ligado.
+
+**Verificado:**
+- `produzir.py montar`: claquete do fim a 0 quadro, desvio de som de 17 ms;
+- folha de quadros: cenário completo em todos os planos, sem céu azul;
+- as poses de susto e fúria foram conferidas pelas câmeras do vídeo, com as pernas por baixo do tampo da mesa;
+- na passagem pela porta do hall, o braço encosta no máximo 0,1 stud no batente (o vão tem 3,9 e o Bubba, 4,0).
+- versão final: 1080x1920, 60 qps, 20 s, -12,8 LUFS; o áudio fica a 16 ms do original, medido por correlação;
+- jogada: a banana aparece acima da cabeça e cai até o chão (folha de quadros 17,6 a 20 s), e as linhas mudam a
+  cada quadro.
+
+**Pendente:**
+- o dono assistir e aprovar as versões EN e PT;
+- o risco de direitos do áudio original fica com o dono (ver `sons/LEIA.md`);
+- nada commitado: falta o "pode" do dono.
+
+---
+
+## 14/12/2026 — Render quadro a quadro (sem OBS), memes e versões EN/PT
+
+**Pedido:** "Mas será que é necessário gravar a tela? [...] encontre uma maneira eficaz de fazer isso para destravar a
+operação". Depois: cachorro cinza, salto de tela, sons iguais às referências (memes do myinstants), música sem direitos,
+volume igual às referências e "vídeo com texto em inglês e português".
+
+**Feito:**
+- **Render quadro a quadro, sem gravar a tela:** `studio/GravadorCena.luau` anota a cena no Play (posição de cada peça,
+  câmera, rostos, claquete); `studio/RenderizarCena.luau` refaz cada quadro no modo edição e `montagem/renderizar_cena.py`
+  fotografa a área do jogo (Studio maximizado na tela virtual 2160x3840). Nenhum quadro repetido ou perdido; espera a
+  roupa remontar depois de cada corte; trava contra a janela sair do lugar. `RodarEpisodio` liga o gravador com o
+  atributo `BloxGravarCena`. O place ficou com `HttpService.HttpEnabled = true` (o Play manda a cena ao computador).
+- **Personagem cinza:** a pintura do R6 falha se uma imagem não carrega. Bubba: endereço antigo da camisa. Snuffles: o
+  rosto NEUTRO do kit (4863858961) quebra o corpo todo; trocado pelo FELIZ (4863858079) no modelo e no kit.
+- **Som:** 66 memes do myinstants e 10 músicas do Kevin MacLeod (origem e licença em `sons/LEIA.md`); análise das
+  referências com yt-dlp (12 shorts) e comparação de forma de onda; DEMO refeito com meme a cada 2 ou 3 s; volume -12
+  LUFS.
+- **Versões:** `episodios/DEMO_PT.json` (título e falas em português) usa o mesmo render do DEMO.
+
+**Verificado:** `produzir.py montar` aprovou os dois (sem tranco, claquete do fim a 1 quadro, desvio de som 14 ms);
+volume medido -11,8 LUFS; folha de quadros sem personagem cinza, sem nomes, sem linhas; 9 memes achados no áudio final.
+
+**Pendente:**
+- o dono assistir e aprovar os dois vídeos; crédito do Kevin MacLeod na descrição ao postar;
+- testar os outros 29 rostos do kit na tela (só o NEUTRO do Snuffles foi achado quebrado);
+- render leva ~7 min com o Studio fora de foco; dá para acelerar;
+- atualizar os guias 05 e 08 (o OBS deixou de ser o caminho principal);
+- nada commitado: falta o "pode" do dono.
+
+---
+
 ## 14/12/2026 — DEMO animado: o corpo sai do lugar e nada atravessa
 
 **Pedido:** "os personagens continuam no mesmo lugar e os membros estão atravessando, verifique como as animações são

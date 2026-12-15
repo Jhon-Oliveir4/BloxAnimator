@@ -45,7 +45,25 @@
     "correr_D":      {"tronco": [18, -10, 0], "cabeca": [-10, 0, 0], "bracoE": [70, 0, 8], "bracoD": [-60, 0, 8], "pernaE": [-50, 0, 0], "pernaD": [55, 0, 0], "raiz": [0, -0.25, 0]},
     "correr_voo_D":  {"tronco": [18, 0, 0], "cabeca": [-10, 0, 0], "bracoE": [0, 0, 8], "bracoD": [0, 0, 8], "pernaE": [10, 0, 0], "pernaD": [10, 0, 0], "raiz": [0, 0.45, 0]},
     "desenho_E":     {"tronco": [28, 0, 0], "cabeca": [-20, 0, 0], "bracoE": [-80, 0, 20], "bracoD": [-80, 0, 20], "pernaE": [80, 0, 0], "pernaD": [-70, 0, 0], "raiz": [0, 0.2, 0]},
-    "desenho_D":     {"tronco": [28, 0, 0], "cabeca": [-20, 0, 0], "bracoE": [-80, 0, 20], "bracoD": [-80, 0, 20], "pernaE": [-70, 0, 0], "pernaD": [80, 0, 0], "raiz": [0, 0.2, 0]}
+    "desenho_D":     {"tronco": [28, 0, 0], "cabeca": [-20, 0, 0], "bracoE": [-80, 0, 20], "bracoD": [-80, 0, 20], "pernaE": [-70, 0, 0], "pernaD": [80, 0, 0], "raiz": [0, 0.2, 0]},
+    "ban_segura": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.45, 0.35], "bracoE": [20, 0, -6], "bracoD": [62, -35, -45], "cabeca": [14, 0, 0], "tronco": [6, 0, 0]},
+    "ban_boca": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.45, 0.35], "bracoE": [20, 0, -6], "bracoD": [112, -60, -58], "cabeca": [-8, 0, 0], "tronco": [-2, 0, 0]},
+    "ban_trava": {"pernaE": [72, 0, 12], "pernaD": [72, 0, 12], "raiz": [0, 0.62, 0.25], "tronco": [-12, 0, 0], "cabeca": [-16, -6, 0], "bracoD": [100, -50, -40], "bracoE": [55, 0, 40]},
+    "ban_susto_alto": {"pernaE": [45, 0, 20], "pernaD": [48, 0, 20], "raiz": [0, 1.0, 0.15], "tronco": [-18, 0, 0], "cabeca": [-24, 0, 0], "bracoD": [150, -20, -10], "bracoE": [125, 0, 55]},
+    "ban_olha": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.45, 0.35], "tronco": [0, 14, 0], "cabeca": [4, 40, 0], "bracoD": [85, -45, -50], "bracoE": [20, 0, -6]},
+    "ban_olha_bravo": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.45, 0.35], "tronco": [8, 18, 0], "cabeca": [10, 44, 8], "bracoD": [80, -40, -45], "bracoE": [65, 0, 45]},
+    "ban_tique": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.62, 0.3], "tronco": [-6, 10, 0], "cabeca": [-10, 30, -6], "bracoD": [100, -55, -50], "bracoE": [35, 0, 20]},
+    "ban_treme_a": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.45, 0.35], "tronco": [10, 6, 4], "cabeca": [12, 14, 8], "bracoD": [70, -40, -40], "bracoE": [30, 0, 22]},
+    "ban_treme_b": {"pernaE": [85, 0, 6], "pernaD": [85, 0, 6], "raiz": [0, 0.45, 0.35], "tronco": [10, 2, -4], "cabeca": [12, 4, -8], "bracoD": [74, -40, -44], "bracoE": [30, 0, 30]},
+    "ban_furia_cima": {"pernaE": [55, 0, 14], "pernaD": [55, 0, 14], "raiz": [0, 0.8, 0.25], "tronco": [-14, 30, 0], "cabeca": [-14, 15, 0], "bracoD": [10, 0, 150], "bracoE": [45, 0, 40]},
+    "ban_bate": {"pernaE": [80, 0, 10], "pernaD": [80, 0, 10], "raiz": [0, 0.55, 0.45], "tronco": [28, 12, 0], "cabeca": [20, 10, 0], "bracoD": [30, 0, -5], "bracoE": [20, 0, 30]},
+    "ban_empe_bravo": {"tronco": [16, 0, 0], "cabeca": [12, 0, 4], "bracoD": [-10, 0, 14], "bracoE": [-10, 0, 14], "pernaE": [0, 0, 4], "pernaD": [0, 0, 4], "raiz": [0, 0, 0]},
+    "marcha_E": {"tronco": [14, 0, 0], "cabeca": [10, 0, 0], "bracoE": [-35, 0, -6], "bracoD": [35, 0, -6], "pernaE": [34, 0, 0], "pernaD": [-34, 0, 0], "raiz": [0, -0.14, 0]},
+    "marcha_meio": {"tronco": [14, 0, 0], "cabeca": [10, 0, 0], "bracoE": [0, 0, -6], "bracoD": [0, 0, -6], "raiz": [0, 0.16, 0]},
+    "marcha_D": {"tronco": [14, 0, 0], "cabeca": [10, 0, 0], "bracoE": [35, 0, -6], "bracoD": [-35, 0, -6], "pernaE": [-34, 0, 0], "pernaD": [34, 0, 0], "raiz": [0, -0.14, 0]},
+    "cao_inocente": {"cabeca": [-28, 22, 10]},
+    "cao_inocente_b": {"cabeca": [-22, 8, -8]},
+    "cao_espia": {"cabeca": [0, -6, 4]}
   },
   "acoes": {
     "parado":   {"chaves": [{"q": 0, "pose": "parado"}]},
@@ -129,6 +147,23 @@
       "ciclo": true, "ritmo": 3.0,
       "chaves": [{"q": 0, "pose": "desenho_E"}, {"q": 0.5, "pose": "desenho_D", "curva": "suave"}, {"q": 1, "pose": "desenho_E", "curva": "suave"}],
       "marcas": {"Pe_E": 0, "Pe_D": 0.5}
-    }
+    },
+    "ban_inicio": {"chaves": [{"q": 0, "pose": "ban_segura"}]},
+    "ban_leva": {"chaves": [{"q": 0, "pose": "ban_segura"}, {"q": 16, "pose": "ban_boca", "curva": "sai"}]},
+    "ban_leva_lento": {"chaves": [{"q": 0, "pose": "ban_segura"}, {"q": 30, "pose": "ban_boca", "curva": "suave"}]},
+    "ban_trava": {"chaves": [{"q": 0, "pose": "ban_boca"}, {"q": 4, "pose": "ban_trava", "curva": "volta"}]},
+    "ban_susto": {"chaves": [{"q": 0, "pose": "ban_boca"}, {"q": 5, "pose": "ban_susto_alto", "curva": "volta"}, {"q": 16, "pose": "ban_susto_alto"}, {"q": 24, "pose": "ban_trava", "curva": "entra"}, {"q": 30, "pose": "ban_trava", "curva": "volta"}]},
+    "ban_olha": {"chaves": [{"q": 0, "pose": "ban_trava"}, {"q": 22, "pose": "ban_olha", "curva": "suave"}]},
+    "ban_olha_bravo": {"chaves": [{"q": 0, "pose": "ban_trava"}, {"q": 10, "pose": "ban_olha_bravo", "curva": "volta"}]},
+    "ban_volta": {"chaves": [{"q": 0, "pose": "ban_olha"}, {"q": 20, "pose": "ban_segura", "curva": "suave"}]},
+    "ban_tique": {"chaves": [{"q": 0, "pose": "ban_boca"}, {"q": 3, "pose": "ban_tique", "curva": "sai"}, {"q": 12, "pose": "ban_tique"}, {"q": 22, "pose": "ban_boca", "curva": "suave"}]},
+    "ban_treme": {"chaves": [{"q": 0, "pose": "ban_treme_a"}, {"q": 3, "pose": "ban_treme_b", "curva": "linear"}, {"q": 6, "pose": "ban_treme_a", "curva": "linear"}, {"q": 9, "pose": "ban_treme_b", "curva": "linear"}, {"q": 12, "pose": "ban_treme_a", "curva": "linear"}, {"q": 15, "pose": "ban_treme_b", "curva": "linear"}, {"q": 18, "pose": "ban_treme_a", "curva": "linear"}, {"q": 21, "pose": "ban_treme_b", "curva": "linear"}, {"q": 24, "pose": "ban_treme_a", "curva": "linear"}, {"q": 27, "pose": "ban_treme_b", "curva": "linear"}, {"q": 30, "pose": "ban_treme_a", "curva": "linear"}, {"q": 33, "pose": "ban_treme_b", "curva": "linear"}, {"q": 36, "pose": "ban_treme_a", "curva": "linear"}]},
+    "ban_furia": {"chaves": [{"q": 0, "pose": "ban_trava"}, {"q": 9, "pose": "ban_furia_cima", "curva": "volta"}]},
+    "ban_bate": {"chaves": [{"q": 0, "pose": "ban_furia_cima"}, {"q": 6, "pose": "ban_bate", "curva": "entra"}]},
+    "ban_levanta": {"chaves": [{"q": 0, "pose": "ban_bate"}, {"q": 10, "pose": "ban_empe_bravo", "curva": "volta"}]},
+    "marcha_brava": {"ciclo": true, "chaves": [{"q": 0, "pose": "marcha_E"}, {"q": 0.25, "pose": "marcha_meio", "curva": "suave"}, {"q": 0.5, "pose": "marcha_D", "curva": "suave"}, {"q": 0.75, "pose": "marcha_meio", "curva": "suave"}, {"q": 1, "pose": "marcha_E", "curva": "suave"}], "marcas": {"Pe_E": 0, "Pe_D": 0.5}},
+    "cao_inocente": {"chaves": [{"q": 0, "pose": "cao_inocente"}, {"q": 40, "pose": "cao_inocente_b", "curva": "suave"}, {"q": 80, "pose": "cao_inocente", "curva": "suave"}, {"q": 120, "pose": "cao_inocente_b", "curva": "suave"}, {"q": 160, "pose": "cao_inocente", "curva": "suave"}, {"q": 200, "pose": "cao_inocente_b", "curva": "suave"}, {"q": 240, "pose": "cao_inocente", "curva": "suave"}, {"q": 280, "pose": "cao_inocente_b", "curva": "suave"}, {"q": 320, "pose": "cao_inocente", "curva": "suave"}]},
+    "cao_espia": {"chaves": [{"q": 0, "pose": "cao_inocente"}, {"q": 7, "pose": "cao_espia", "curva": "sai"}, {"q": 28, "pose": "cao_espia"}, {"q": 36, "pose": "cao_inocente", "curva": "volta"}]},
+    "cao_desvia": {"chaves": [{"q": 0, "pose": "cao_espia"}, {"q": 8, "pose": "cao_inocente", "curva": "volta"}, {"q": 48, "pose": "cao_inocente_b", "curva": "suave"}]}
   }
 }

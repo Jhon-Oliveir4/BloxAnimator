@@ -1082,6 +1082,26 @@ local function construirCasa(pai, O, marcas, lugares)
 	camera(marcas, "Cozinha_Aberto", O, Vector3.new(4, 9, -1.5), Vector3.new(16, 3, -13), 70)
 	camera(marcas, "Escada_DeBaixo", O, Vector3.new(4, 2, 13), Vector3.new(20, 12, 13), 60)
 	camera(marcas, "Quarto_Zuko_Aberto", O, Vector3.new(0.6, A2 + 9, 14.7), Vector3.new(-16, A2 + 2, -8), 70)
+
+	-- Episódio BANANA (releitura de um short de referência, mesmos ângulos). O Bubba senta na cadeira sul da mesa da
+	-- cozinha, que no place está girada 30° para a esquerda (a frente dela olha para o noroeste); o Snuffles fica no
+	-- lugar de quem filma, ao lado da câmera do plano aberto.
+	ator(marcas, "Banana_Cadeira", O, Vector3.new(11.17, 0.1, -3.5), Vector3.new(8.67, 0.1, -7.83))
+	ator(marcas, "Banana_Snuffles", O, Vector3.new(3.8, 0.1, -4.6), Vector3.new(11.2, 0.1, -3.6))
+	ator(marcas, "Banana_Splat", O, Vector3.new(9.3, 0.1, -4.0), Vector3.new(9.3, 0.1, -8))
+	ator(marcas, "Banana_EmPe", O, Vector3.new(9.98, 0.1, -2.4), Vector3.new(9.98, 0.1, 5))
+	ator(marcas, "Banana_Saida", O, Vector3.new(9.98, 0.1, 3.5), Vector3.new(9.98, 0.1, 8))
+	-- para onde a cadeira vai quando ele levanta com raiva (para trás e para a direita dela; ela precisa do atributo
+	-- BloxAdereco = "Cadeira_Banana", ver studio/Banana.luau)
+	ator(marcas, "Banana_CadeiraEmpurrada", O, Vector3.new(13.5, 0.1, -2.6), Vector3.new(13.5, 0.1, -8))
+	-- celular na altura do peito, lente aberta (a cozinha é estreita); de baixo para o 2º aberto; selfie do Snuffles;
+	-- câmera caída no chão no fim. Entre a mesa e a parede sobram 3,5 studs e o R6 de braços abertos tem 4: ninguém
+	-- anda ali. No plano do chão o Bubba já aparece em pé e sai pelo vão da porta do hall (x 8,03 a 11,93, a
+	-- largura exata dele de braços abertos: anda bem no meio, em x 9,98).
+	camera(marcas, "Banana_Aberto", O, Vector3.new(2.7, 3.9, -3.0), Vector3.new(11.2, 2.4, -4.6), 72)
+	camera(marcas, "Banana_Baixo", O, Vector3.new(3.2, 2.8, -2.4), Vector3.new(11.0, 2.2, -4.2), 70)
+	camera(marcas, "Banana_Snuffles", O, Vector3.new(4.94, 2.35, -4.14), Vector3.new(3.65, 3.10, -4.67), 70)
+	camera(marcas, "Banana_Chao", O, Vector3.new(5.5, 0.5, -6.1), Vector3.new(10, 1.9, -1.9), 75)
 	return casa
 end
 
