@@ -189,6 +189,28 @@ end
 -- Animações do Blender (KeyframeSequence)
 ---------------------------------------------------------------------------------------------------------------
 local idsRegistrados = {}
+local faixasProntas = {} -- [animador][ks] = faixa já carregada no Preparar (a 1ª vez de cada ação não trava)
+
+local function idDe(ks)
+	local id = idsRegistrados[ks]
+	if not id then
+		id = KeyframeSequenceProvider:RegisterKeyframeSequence(ks)
+		idsRegistrados[ks] = id
+	end
+	return id
+end
+
+local function carregarFaixa(animador, ks)
+	local prontas = faixasProntas[animador]
+	local faixa = prontas and prontas[ks]
+	if faixa then
+		prontas[ks] = nil
+		return faixa
+	end
+	local anim = Instance.new("Animation")
+	anim.AnimationId = idDe(ks)
+	return animador:LoadAnimation(anim)
+end
 
 local function duracaoDe(ks)
 	local fim = 0
@@ -210,14 +232,7 @@ end
 -- acompanha os passos do personagem.
 local function tocarSequencia(ator, ks, inicio, laco, ciclo)
 	local anterior = ator.faixa
-	local id = idsRegistrados[ks]
-	if not id then
-		id = KeyframeSequenceProvider:RegisterKeyframeSequence(ks)
-		idsRegistrados[ks] = id
-	end
-	local anim = Instance.new("Animation")
-	anim.AnimationId = id
-	local faixa = ator.animador:LoadAnimation(anim)
+	local faixa = carregarFaixa(ator.animador, ks)
 	faixa.Looped = laco
 	faixa.Priority = Enum.AnimationPriority.Action
 	local dur = duracaoDe(ks)
@@ -265,7 +280,8 @@ end
 local function acharRosto(quem, codigo)
 	local pasta = ServerStorage:FindFirstChild("BloxAnimator_Rostos")
 	local dele = pasta and pasta:FindFirstChild(quem)
-	return dele and dele:FindFirstChild(codigo)
+	-- animacoes/elenco.json escreve EPICO; no Studio o Decal se chama ÉPICO
+	return dele and (dele:FindFirstChild(codigo) or (codigo == "EPICO" and dele:FindFirstChild("ÉPICO")) or nil)
 end
 
 local acharSequencia
@@ -299,7 +315,8 @@ function Diretor.Conferir(ep)
 	local elenco = workspace:FindFirstChild("BloxAnimator_Elenco")
 	local vistos = {}
 	for _, e in ep.eventos do
-		if e.quem and not vistos[e.quem] then
+		-- o adereço empurrado (a cadeira) só entra no elenco no Play
+		if e.quem and not vistos[e.quem] and e.tipo ~= "empurrar" then
 			vistos[e.quem] = true
 			if not (elenco and elenco:FindFirstChild(e.quem)) then
 				table.insert(faltas, "personagem " .. e.quem .. " (workspace.BloxAnimator_Elenco)")
@@ -308,7 +325,7 @@ function Diretor.Conferir(ep)
 		if (e.tipo == "camera" or e.tipo == "posicionar") and not acharMarca(e.marca) then
 			table.insert(faltas, "marca " .. e.marca)
 		end
-		if e.tipo == "andar" and not acharMarca(e.para) then
+		if (e.tipo == "andar" or e.tipo == "objeto" or e.tipo == "empurrar") and not acharMarca(e.para) then
 			table.insert(faltas, "marca " .. e.para)
 		end
 		if e.tipo == "rosto" and not acharRosto(e.quem, e.rosto) then
@@ -339,6 +356,26 @@ function Diretor.Preparar(ep)
 	end
 	camera.CameraType = Enum.CameraType.Scriptable
 	local elenco = workspace:FindFirstChild("BloxAnimator_Elenco")
+	-- nenhum nome flutuando sobre os personagens (as referências não mostram)
+	if elenco then
+		for _, d in elenco:GetDescendants() do
+			if d:IsA("Humanoid") then
+				d.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+				d.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+			end
+		end
+	end
+	-- Adereços do episódio (a banana na mão): montados a cada Play, o place salvo fica sem eles.
+	for _, a in ep.aderecos or {} do
+		local mod = script.Parent:FindFirstChild((a.tipo == "banana" or a.tipo == "cadeira") and "Banana" or "")
+		if mod and elenco and a.tipo == "cadeira" then
+			require(mod).TrazerCadeira(elenco)
+		elseif mod and elenco and elenco:FindFirstChild(a.quem) then
+			require(mod).Montar(a.quem, a.mao or "Right Arm")
+		else
+			warn("BloxAnimator: adereço não montado: " .. tostring(a.tipo) .. " de " .. tostring(a.quem))
+		end
+	end
 	for _, e in ep.eventos do
 		if e.t > 0 then
 			break
@@ -368,6 +405,30 @@ function Diretor.Preparar(ep)
 			end
 		end
 	end
+	-- Carrega já as animações do Blender que o episódio usa: registrar e carregar na hora da ação dava trancos
+	-- no 1º segundo da tomada (o conferir_gravacao achou 4 em 0,1 a 0,3 s na 1ª gravação em Run).
+	for _, e in ep.eventos do
+		local ks
+		if e.tipo == "anim" and e.anim then
+			ks = string.sub(e.anim, 1, 3) == "ks:" and acharSequencia(string.sub(e.anim, 4)) or sequenciaDaAcao(e.quem, e.anim)
+		elseif e.tipo == "andar" and e.modo then
+			ks = sequenciaDaAcao(e.quem, e.modo)
+		end
+		local modelo = ks and elenco and elenco:FindFirstChild(e.quem)
+		local hum = modelo and modelo:FindFirstChildOfClass("Humanoid")
+		local animador = hum and (hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum))
+		if animador then
+			faixasProntas[animador] = faixasProntas[animador] or {}
+			if not faixasProntas[animador][ks] then
+				local anim = Instance.new("Animation")
+				anim.AnimationId = idDe(ks)
+				local faixa = animador:LoadAnimation(anim)
+				faixa:Play(0, 0.0001)
+				faixa:Stop(0)
+				faixasProntas[animador][ks] = faixa
+			end
+		end
+	end
 end
 
 function Diretor.Rodar(ep)
@@ -392,6 +453,8 @@ function Diretor.Rodar(ep)
 
 	local camEstado = nil
 	local tremores = {}
+	local voos = {}
+	local empurroes = {}
 	local marcas = {}
 	local function marca(nome)
 		if marcas[nome] == nil then
@@ -475,6 +538,45 @@ function Diretor.Rodar(ep)
 			table.insert(tremores, { def = TREMORES[e.nome] or TREMORES.pancada, inicio = e.t, dur = e.dur, semente = math.random() * 100 })
 		elseif t == "flash" then
 			task.spawn(Claquete.Bater, camera, 3)
+		elseif t == "objeto" then
+			local a, m = ator(e.quem), marca(e.para)
+			local obj = a and a.modelo:FindFirstChild(e.objeto)
+			local base = obj and obj.PrimaryPart
+			if base and m then
+				for _, d in obj:GetDescendants() do
+					if d:IsA("Weld") and d.Name == "Pegada" then
+						d:Destroy() -- solta da mão; as outras peças seguem a base pelas WeldConstraints
+					end
+				end
+				base.Anchored = true
+				local chao = m.Position.Y - m.Size.Y / 2
+				table.insert(voos, {
+					obj = obj, base = base, de = base.CFrame, inicio = e.t, dur = math.max(e.dur or 0.15, 1 / FPS),
+					para = Vector3.new(m.Position.X, chao + 0.2, m.Position.Z), chao = chao, altura = e.altura or 0.3,
+					giros = e.giros or 1, espatifar = e.objeto == "Banana",
+				})
+			end
+		elseif t == "empurrar" then
+			-- um Model do elenco (a cadeira) desliza até a marca girando, com um balanço para trás que volta ao chão
+			local obj = elencoPasta and elencoPasta:FindFirstChild(e.quem)
+			local m = marca(e.para)
+			local base = obj and obj.PrimaryPart
+			if base and m then
+				local pecas = {}
+				for _, d in obj:GetDescendants() do
+					if d:IsA("BasePart") then
+						d.Anchored = true
+						table.insert(pecas, { d, base.CFrame:ToObjectSpace(d.CFrame) })
+					end
+				end
+				local de = base.CFrame
+				local alvo = CFrame.new(m.Position.X, de.Y, m.Position.Z) * CFrame.Angles(0, math.rad(e.giro or 0), 0) * de.Rotation
+				-- beirada de baixo, atrás (lado +Z da peça): o eixo do tombo
+				local eixo = alvo * CFrame.new(0, -base.Size.Y / 2, (e.lado or 1) * base.Size.Z / 2)
+				table.insert(empurroes, { pecas = pecas, base = base, de = de, alvo = alvo, eixo = eixo,
+					inicio = e.t, dur = math.max(e.dur or 0.35, 1 / FPS), tombar = math.rad(e.tombar or 15) * (e.lado or 1),
+					pulo = e.altura or 0.25 })
+			end
 		end
 		registrar(e, agora)
 	end
@@ -526,6 +628,69 @@ function Diretor.Rodar(ep)
 		end
 	end
 
+	-- Voo do adereço até a marca e o espatifo: tudo calculado pelo tempo, como o resto (trava 1).
+	local VOO_PEDACO = 0.3
+	local function atualizarObjetos(agora)
+		for _, v in empurroes do
+			local p = math.clamp((agora - v.inicio) / v.dur, 0, 1)
+			if p > 0 and not v.parou then
+				-- desliza com um pulinho e balança para trás (gira sobre a beirada de trás), voltando a pousar no chão
+				local a = curva("sai", math.clamp(p / 0.6, 0, 1))
+				local b = math.clamp(p / 0.85, 0, 1)
+				local deslizando = v.de:Lerp(v.alvo, a) + Vector3.new(0, v.pulo * math.sin(math.pi * a), 0)
+				local eixo = deslizando * v.alvo:ToObjectSpace(v.eixo)
+				local cf = eixo * CFrame.Angles(v.tombar * math.sin(math.pi * b) * (1 - 0.5 * b), 0, 0) * eixo:ToObjectSpace(deslizando)
+				for _, x in v.pecas do
+					x[1].CFrame = cf * x[2]
+				end
+				if p >= 1 then v.parou = true end
+			end
+		end
+		for _, v in voos do
+			local p = math.clamp((agora - v.inicio) / v.dur, 0, 1)
+			if not v.chegou then
+				local pos = v.de.Position:Lerp(v.para, curva("entra", p)) + Vector3.new(0, v.altura * 4 * p * (1 - p), 0)
+				local giro = CFrame.Angles(v.giros * 2 * math.pi * p, 0, v.giros * math.pi * p)
+				v.base.CFrame = CFrame.new(pos) * v.de.Rotation * giro
+			end
+			if p >= 1 and not v.chegou then
+				v.chegou = agora
+				if v.espatifar then
+					local Banana = require(script.Parent:WaitForChild("Banana"))
+					v.obj:PivotTo(CFrame.new(Banana.ESCONDIDO))
+					local pasta = elencoPasta and elencoPasta:FindFirstChild("Banana_Pedacos")
+					v.pedacos = {}
+					for i, d in Banana.PEDACOS do
+						local peca = pasta and pasta:FindFirstChild(d[1])
+						if peca then
+							local yaw = (i * 47) % 360
+							local deitado = d[2] == Enum.PartType.Cylinder and CFrame.Angles(0, 0, math.rad(90)) or CFrame.identity
+							local espessura = d[2] == Enum.PartType.Cylinder and d[3].X or d[3].Y
+							table.insert(v.pedacos, {
+								peca = peca, altura = d[6], giros = d[7],
+								fim = Vector3.new(v.para.X + d[5][1], v.chao + espessura / 2 + 0.01 * i, v.para.Z + d[5][2]),
+								giroFim = CFrame.Angles(0, math.rad(yaw), 0) * deitado,
+							})
+						end
+					end
+				end
+			end
+			if v.pedacos then
+				local q = math.clamp((agora - v.chegou) / VOO_PEDACO, 0, 1)
+				local saida = Vector3.new(v.para.X, v.chao + 0.15, v.para.Z)
+				for _, pd in v.pedacos do
+					if pd.altura <= 0 then
+						pd.peca.CFrame = CFrame.new(pd.fim) * pd.giroFim -- a mancha aparece de uma vez
+					else
+						local pos = saida:Lerp(pd.fim, curva("sai", q)) + Vector3.new(0, pd.altura * 4 * q * (1 - q), 0)
+						local giro = CFrame.Angles(pd.giros * 2 * math.pi * (1 - q), pd.giros * math.pi * (1 - q), 0)
+						pd.peca.CFrame = CFrame.new(pos) * giro * pd.giroFim
+					end
+				end
+			end
+		end
+	end
+
 	local function atualizarCamera(agora)
 		if not camEstado then return end
 		local c = camEstado
@@ -536,7 +701,15 @@ function Diretor.Rodar(ep)
 		elseif c.mover == "subir" then desloc = Vector3.new(0, c.quanto * p, 0)
 		elseif c.mover == "lateral" then desloc = Vector3.new(c.quanto * p, 0, 0)
 		end
-		local cf = c.base * CFrame.new(desloc) * CFrame.Angles(0, 0, math.rad(c.inclinar))
+		local chicote = CFrame.identity
+		if c.mover == "chicote" then
+			-- como o celular virando de um lado para o outro no vídeo de referência: chega girando "quanto" graus
+			-- e assenta em 0,25 s, com um balanço pequeno da mão depois
+			local d = agora - c.inicio
+			local resto = 1 - curva("sai", d / 0.25)
+			chicote = CFrame.Angles(math.rad(-0.25 * c.quanto * resto), math.rad(c.quanto * resto), math.rad(0.3 * c.quanto * resto))
+		end
+		local cf = c.base * CFrame.new(desloc) * chicote * CFrame.Angles(0, 0, math.rad(c.inclinar))
 		local i = 1
 		while i <= #tremores do
 			local tr = tremores[i]
@@ -600,6 +773,7 @@ function Diretor.Rodar(ep)
 		end
 		atualizarCamera(math.max(agora, 0))
 		atualizarAtores(math.max(agora, 0))
+		atualizarObjetos(math.max(agora, 0))
 	end)
 	while not terminou do
 		task.wait()

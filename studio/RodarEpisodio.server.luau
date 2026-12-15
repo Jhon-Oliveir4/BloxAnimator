@@ -10,6 +10,15 @@ if typeof(nome) ~= "string" or nome == "" then
 	return
 end
 
+-- em Play, o jogador entra sem personagem: só a câmera do episódio (StarterPlayerScripts.CameraDoEpisodio)
+local Players = game:GetService("Players")
+Players.CharacterAutoLoads = false
+for _, p in Players:GetPlayers() do
+	if p.Character then
+		p.Character:Destroy()
+	end
+end
+
 local pasta = ServerStorage:WaitForChild("BloxAnimator", 10)
 local episodios = ServerStorage:WaitForChild("BloxAnimator_Episodios", 10)
 assert(pasta and pasta:FindFirstChild("Diretor"), "RodarEpisodio: falta ServerStorage.BloxAnimator.Diretor")
@@ -30,4 +39,13 @@ Diretor.Preparar(ep)
 -- para o Claude ligar a gravação de ensaio pelo MCP
 local espera = workspace:GetAttribute("BloxEsperarAntes")
 task.wait(typeof(espera) == "number" and espera or 1.5)
+
+-- BloxGravarCena = true: anota a cena para a renderização quadro a quadro (studio/GravadorCena.luau), sem gravar a tela
+local parar = nil
+if workspace:GetAttribute("BloxGravarCena") and pasta:FindFirstChild("GravadorCena") then
+	parar = require(pasta.GravadorCena).Iniciar(nome)
+end
 Diretor.Rodar(ep)
+if parar then
+	parar()
+end

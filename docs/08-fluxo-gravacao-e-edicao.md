@@ -250,7 +250,7 @@ absoluto.
 | `posicionar` | `quem`, `marca` | Põe o personagem na marca |
 | `rosto` | `quem` + `rosto`, ou `rostos` + `cada` | Troca de rosto, ou a sequência de rostos |
 | `fala` | `quem`, `texto`, `perfil` (`normal`, `pergunta`, `grito`, `brava`, `sussurro`) | Bipes + legenda ciano entre aspas + aceno de cabeça em cada bipe |
-| `som` | `som`, `vol`, `pan`, `ate` (para ambiente e música), `sem_ajuste` | O ataque do som cai no `t` |
+| `som` | `som`, `vol`, `pan`, `ate` (para ambiente e música), `sem_ajuste`, `do_inicio` | O ataque do som cai no `t`; com `do_inicio: true` é o começo do arquivo que cai no `t` (áudio de referência dublado) |
 | `tremor` | `nome` (`pancada`, `explosao`, `terremoto`, `mao`) | Tremor da câmera no Studio |
 | `tela` | `efeito` (`zoom_soco`, `clarao`, `impacto`, `linhas`, `raios`), `dur` | Efeito na montagem, com a duração fixa do `estilo.json` |
 | `texto` | `texto`, `dur` | Onomatopeia grande que entra com "pop" ("BONK!") |

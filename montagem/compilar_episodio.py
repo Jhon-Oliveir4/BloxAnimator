@@ -27,7 +27,7 @@ import bipes  # noqa: E402
 
 FPS = 60
 PRE_ROLO = 1.0
-TIPOS_ESTUDIO = {"camera", "clima", "posicionar", "anim", "andar", "rosto", "fala", "tremor", "flash", "fim"}
+TIPOS_ESTUDIO = {"camera", "clima", "posicionar", "anim", "andar", "rosto", "fala", "tremor", "flash", "objeto", "empurrar", "fim"}
 
 
 def ler_json(caminho: str) -> dict:
@@ -84,8 +84,9 @@ class Compilador:
 
     # ---------- ajuda ----------
     def regra(self, msg: str) -> None:
-        """Regra de ritmo/estilo: erro num episódio, aviso num teste."""
-        (self.avisos if self.teste else self.erros).append(msg)
+        """Regra de ritmo/estilo: erro num episódio, aviso num teste ou num episódio que copia o ritmo de um vídeo de
+        referência ("ritmo_da_referencia": true, dublado com o áudio dele)."""
+        (self.avisos if self.teste or self.f.get("ritmo_da_referencia") else self.erros).append(msg)
 
     def escolher_som(self, nome: str, onde: str) -> dict | None:
         if nome.startswith("gerado/"):
@@ -125,6 +126,8 @@ class Compilador:
             item["ate"] = ev["ate"]
         if info:
             item.update({"arquivo": info["arquivo"], "ataque": info.get("ataque", 0.0), "pico_db": info.get("pico_db", 0.0)})
+        if ev.get("do_inicio"):
+            item["ataque"] = 0.0  # o arquivo começa no t (dublagem com o áudio de referência: nada pode adiantar)
         self.sons_montagem.append(item)
 
     def add_estudio(self, t: float, tipo: str, **dados) -> dict:
@@ -185,6 +188,16 @@ class Compilador:
             self.silencios.append({"t": round(t, 4), "dur": ev["dur"]})
         elif tipo == "flash":
             self.add_estudio(t, "flash")
+        elif tipo == "objeto":
+            # adereço que sai da mão e voa até uma marca (a banana jogada no chão espatifa ao chegar)
+            self.add_estudio(t, "objeto", quem=ev["quem"], objeto=ev.get("objeto", "Banana"), acao=ev.get("acao", "jogar"),
+                             para="Ator_" + ev["para"], dur=ev.get("dur", 0.15), altura=ev.get("altura", 0.3),
+                             giros=ev.get("giros", 1))
+        elif tipo == "empurrar":
+            # um adereço do elenco (a cadeira) desliza até uma marca, girando e balançando (studio/Diretor.luau)
+            self.add_estudio(t, "empurrar", quem=ev["quem"], para="Ator_" + ev["para"], dur=ev.get("dur", 0.35),
+                             giro=ev.get("giro", 0), tombar=ev.get("tombar", 15), lado=ev.get("lado", 1),
+                             altura=ev.get("altura", 0.25))
         else:
             self.erros.append(f"{onde}: tipo de evento desconhecido '{tipo}'")
 
@@ -226,6 +239,8 @@ class Compilador:
         e = self.add_estudio(t, "andar", quem=ev["quem"], para="Ator_" + ev["para"], dur=dur, modo=modo,
                              ciclo=round(ciclo, 5))
         chao = ev.get("chao", "madeira")
+        if ev.get("sem_sons"):  # episódio dublado com o áudio de outro vídeo: sem som de passo
+            return
         for marca, fracao in sorted(a.get("marcas", {}).items(), key=lambda x: x[1]):
             k = 0
             while True:
@@ -384,7 +399,7 @@ class Compilador:
         self.sons_montagem.sort(key=lambda s: s["t"])
         return {
             "episodio": self.f["episodio"], "fps": FPS, "preRolo": PRE_ROLO, "duracao": duracao,
-            "teste": self.teste, "titulo": self.f.get("titulo"), "corteCurto": self.f.get("corteCurto") or [],
+            "teste": self.teste, "titulo": self.f.get("titulo"), "aderecos": self.f.get("aderecos") or [], "corteCurto": self.f.get("corteCurto") or [],
             "estudio": self.estudio,
             "montagem": {"sons": self.sons_montagem, "legendas": self.legendas, "tela": sorted(self.tela, key=lambda e: e["t"]),
                          "textos": self.textos, "silencios": self.silencios},
@@ -434,7 +449,7 @@ def escrever_luau(caminho: str, comp: dict, biblioteca: dict, elenco: dict, esti
     passos = {k: v["passos_s"] for k, v in elenco["personagens"].items()}
     modulo = {
         "episodio": comp["episodio"], "fps": comp["fps"], "preRolo": comp["preRolo"], "duracao": comp["duracao"],
-        "eventos": comp["estudio"], "poses": biblioteca["poses"], "acoes": biblioteca["acoes"], "passos": passos,
+        "eventos": comp["estudio"], "aderecos": comp.get("aderecos") or [], "poses": biblioteca["poses"], "acoes": biblioteca["acoes"], "passos": passos,
     }
     with open(caminho, "w", encoding="utf8", newline="\n") as f:
         f.write(f"-- Gerado por montagem/compilar_episodio.py a partir de episodios/{comp['episodio']}.json. Não edite à mão.\n")
