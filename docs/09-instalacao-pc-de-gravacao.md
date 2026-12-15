@@ -95,7 +95,7 @@ lidas antes:
 py -3.12 -m unittest discover -s montagem/testes
 ```
 
-Os 25 testes têm de passar.
+Os 36 testes têm de passar.
 
 ---
 
@@ -158,15 +158,18 @@ Preencha ao instalar. Atualizar qualquer item pede um novo teste de sincronia (o
 
 | Item | Versão | Data | Observação |
 |---|---|---|---|
-| Driver NVIDIA | | | |
-| Virtual Display Driver | | | |
-| Python | | | |
-| FFmpeg | | | |
-| OBS Studio | | | |
-| Roblox Studio | | | |
-| MCP do Studio (ferramentas que apareceram) | | | |
-| Blender | | | |
-| Plugin do Cautioned (Studio e Blender) | | | |
+| Driver NVIDIA | 621.01 (Windows: 32.0.16.2101) | 14/12/2026 | já estava instalado; não conferido se é o ramo "Studio" |
+| Virtual Display Driver | 26.12.3 (MttVDD) | 14/12/2026 | zip só do driver, sha256 conferido, instalado com "pode" do dono; tela virtual 2160x3840 à direita da principal: é onde o Studio fica na renderização quadro a quadro |
+| Git | 2.56.1.windows.2 | 14/12/2026 | winget `Git.Git` |
+| Python | 3.12.10 | 14/12/2026 | já estava instalado |
+| FFmpeg | 9.1 (full_build) | 14/12/2026 | já estava instalado |
+| OBS Studio | 33.0.3 | 14/12/2026 | já estava instalado; perfil "Shorts Vertical" instalado pelo script |
+| Roblox Studio | 0.750.0.7502041 | 14/12/2026 | já estava instalado; place em `Documentos\BloxAnimator\BloxAnimator - Mapa.rbxl`; Editor Quality Level 21; sem "Technology": LightingStyle Realistic + PrioritizeLightingQuality |
+| MCP do Studio (ferramentas que apareceram) | o que vem no Studio 0.750 | 14/12/2026 | roda Luau, lê a Saída, Play/Stop, foto da tela, salvar, colocar e buscar modelo da loja; não mexe em `Lighting.Technology` |
+| Blender | 5.3.1 | 14/12/2026 | winget `BlenderFoundation.Blender` |
+| Plugin do Cautioned, parte do Blender | 3.1.3 (RBXMonkey) | 14/12/2026 | zip `rbx_anims_v3.1.3.zip` da página de versões do GitHub, sha256 `83b4d296…7a9f2f` conferido; instalado com `blender --command extension install-file -r user_default -e`; liga sem erro e mostra o painel "RBXMonkey" |
+| Plugin do Cautioned, parte do Studio | item 16708835782 (atualizado na loja em 09/10/2026) | 14/12/2026 | o dono pôs no inventário pela loja (conta "CAUTlONED", a mesma do README oficial); instalado pela Caixa de ferramentas → Inventário → Meus plugins; ligação pela porta 31337 conferida em 14/12/2026 (o dono aceitou o pedido de rede do Studio) |
+| yt-dlp | 2026.12.12 | 14/12/2026 | winget `yt-dlp.yt-dlp` com "pode" do dono; só para baixar o áudio das referências para estudo (pasta `Vídeos\Shorts\referencias`, fora do git) |
 | Apex Animator (se usar) | | | |
 
 ---

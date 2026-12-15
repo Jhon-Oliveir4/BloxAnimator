@@ -126,14 +126,23 @@ def gerar_ass(comp: dict, estilo: dict) -> str:
         f"{fa['contorno']},{fa['sombra']},2,60,60,0,1",
         f"Style: Texto,{fonte},{tx['tamanho']},{cor_ass(tx['cor'])},&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,"
         f"{tx['contorno']},{tx['sombra']},5,60,60,0,1",
-        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    mc = estilo.get("marca")
+    if mc and mc.get("texto"):
+        linhas.append(f"Style: Marca,{mc['fonte']},{mc['tamanho']},{cor_ass(mc['cor'])},&H000000FF,&H00000000,&H00000000,"
+                      f"0,0,0,0,100,100,2,0,1,{mc['contorno']},0,7,0,0,0,1")
+    linhas += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    if mc and mc.get("texto"):
+        # marca d'água do canal: o vídeo todo, quase transparente, num canto sem rosto nem botões da plataforma
+        alfa = f"&H{round((1 - mc['opacidade']) * 255):02X}&"
+        linhas.append(f"Dialogue: 0,{tempo_ass(0)},{tempo_ass(dur)},Marca,,0,0,0,,"
+                      f"{{\\an7\\pos({mc['x']},{mc['y']})\\frz{mc['giro']}\\alpha{alfa}}}{limpar_ass(mc['texto'])}")
     meio = fmt["largura"] // 2
     titulo = comp.get("titulo") or {}
     if titulo.get("texto"):
         pop_ms = int(ti["pop_quadros"] / fmt["fps"] * 1000)
         partes = []
-        for linha in quebrar(titulo["texto"], ti["max_chars_linha"]):
+        for linha in quebrar(titulo["texto"], titulo.get("max_chars_linha", ti["max_chars_linha"])):
             palavras = []
             for p in linha.split():
                 limpa = limpar_ass(p)
@@ -142,9 +151,10 @@ def gerar_ass(comp: dict, estilo: dict) -> str:
                 else:
                     palavras.append(limpa)
             partes.append(" ".join(palavras))
-        efeito = f"{{\\an8\\pos({meio},{ti['y']})\\fscx60\\fscy60\\t(0,{pop_ms},\\fscx100\\fscy100)}}"
+        efeito = f"{{\\an8\\pos({meio},{titulo.get('y', ti['y'])})\\fs{titulo.get('tamanho', ti['tamanho'])}\\fscx60\\fscy60\\t(0,{pop_ms},\\fscx100\\fscy100)}}"
         linhas.append(f"Dialogue: 2,{tempo_ass(0)},{tempo_ass(dur)},Titulo,,0,0,0,,{efeito}" + "\\N".join(partes))
-    for lg in comp["montagem"]["legendas"]:
+    # o dono pediu sem legenda das falas (14/12/2026); "legenda": true no estilo.json liga de novo
+    for lg in (comp["montagem"]["legendas"] if fa.get("legenda", True) else []):
         texto = "\\N".join(limpar_ass(x) for x in lg["linhas"])
         efeito = f"{{\\an2\\pos({meio},{fa['y_base']})\\fscx85\\fscy85\\t(0,67,\\fscx100\\fscy100)}}"
         linhas.append(f"Dialogue: 1,{tempo_ass(lg['t'])},{tempo_ass(min(lg['fim'], dur))},Fala,,0,0,0,,{efeito}{texto}")
@@ -205,7 +215,7 @@ def filtro_video(comp: dict, conferido: dict, estilo: dict, overlays: dict[str, 
         opac = ef["linhas_opacidade"] if e["efeito"] == "linhas" else ef["raios_opacidade"]
         entrada = ef["linhas_entrada"] / fps
         k += 1
-        grafo.append(f"[{idx}:v]format=rgba,colorchannelmixer=aa={opac},"
+        grafo.append(f"[{idx}:v]fps={fps},format=rgba,colorchannelmixer=aa={opac},"
                      f"fade=in:st={e['t']:.4f}:d={entrada:.4f}:alpha=1,trim=duration={comp['duracao']:.4f}[o{k}]")
         grafo.append(f"[{atual}][o{k}]overlay=0:0:enable='between(t,{e['t']:.4f},{e['t'] + e['dur']:.4f})'[b{k}]")
         atual = f"b{k}"
@@ -214,26 +224,40 @@ def filtro_video(comp: dict, conferido: dict, estilo: dict, overlays: dict[str, 
 
 
 def gerar_overlays(pasta: str, estilo: dict) -> dict[str, str]:
-    """Linhas de velocidade e raios: imagens transparentes 1080x1920 geradas uma vez (cache)."""
+    """Linhas de velocidade e raios: sequências de imagens transparentes 1080x1920 (cache), uma por desenho.
+
+    Linhas paradas parecem um adesivo na tela: como no anime, cada desenho tem linhas em outros ângulos e começando
+    a outra distância do centro, e a montagem troca de desenho várias vezes por segundo (efeitos.linhas_troca_fps).
+    Os raios giram devagar: cada desenho é o anterior girado, e o último emenda no primeiro.
+    Devolve efeito -> padrão de arquivo com %d (desenhos 0..n-1)."""
+    import random
     w, h = estilo["formato"]["largura"], estilo["formato"]["altura"]
+    n = estilo["efeitos"].get("linhas_desenhos", 6)
     ang = "atan2(Y-H/2,X-W/2)"
     raio = "hypot(X-W/2,Y-H/2)"
-    defs = {
-        "linhas": ("255", "255", "255",
-                   f"255*gt(sin({ang}*90+3*sin({ang}*37)),0.93)*gt({raio},470)*min(1,({raio}-470)/260)"),
-        "raios": ("255", "236", "150",
-                  f"255*gt(sin({ang}*22),0.25)*min(1,{raio}/700)"),
-    }
+    sorte = random.Random(7)
+    defs = {"linhas": [], "raios": []}
+    for i in range(n):
+        p1, p2, p3, p4 = (round(sorte.uniform(0, 6.283), 3) for _ in range(4))
+        borda = f"(430+120*sin({ang}*11+{p3})+70*sin({ang}*29+{p4}))"
+        defs["linhas"].append(("255", "255", "255",
+                               f"255*gt(sin({ang}*90+{p1}+3*sin({ang}*37+{p2})),0.93)*gt({raio},{borda})"
+                               f"*min(1,({raio}-{borda})/240)"))
+        giro = round(6.2832 * i / n, 4)
+        defs["raios"].append(("255", "236", "150", f"255*gt(sin({ang}*22+{giro}),0.25)*min(1,{raio}/700)"))
     saida = {}
     os.makedirs(pasta, exist_ok=True)
-    for nome, (r, g, b, a) in defs.items():
-        caminho = os.path.join(pasta, f"{nome}.png")
-        if not os.path.exists(caminho):
+    for nome, desenhos in defs.items():
+        padrao = os.path.join(pasta, f"{nome}_mov{n}_%d.png")
+        for i, (r, g, b, a) in enumerate(desenhos):
+            caminho = padrao % i
+            if os.path.exists(caminho):
+                continue
             res = cg.rodar([cg.FFMPEG, "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black@0:s={w}x{h}:d=1",
                             "-vf", f"format=rgba,geq=r={r}:g={g}:b={b}:a='{a}'", "-frames:v", "1", caminho])
             if res.returncode != 0:
                 raise SystemExit("Não consegui gerar " + caminho + ": " + res.stderr.decode(errors="replace"))
-        saida[nome] = caminho
+        saida[nome] = padrao
     return saida
 
 
@@ -560,7 +584,8 @@ def montar(comp_path: str, tomada: str, conferido_path: str | None, registro_pat
     indice = {}
     for nome in usados:
         indice[nome] = 2 + len(indice)
-        entradas += ["-loop", "1", "-framerate", str(fmt["fps"]), "-i", overlays[nome]]
+        troca = estilo["efeitos"].get("linhas_troca_fps", 15)
+        entradas += ["-loop", "1", "-framerate", str(troca), "-start_number", "0", "-i", overlays[nome]]
     grafo = filtro_video(comp, conferido, estilo, indice) + f";[1:a]{filtro_loudnorm(medida, estilo)}[a]"
     final = os.path.join(pasta, f"{ep}_final.mp4")
     print("Montando a imagem...")

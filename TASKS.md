@@ -4,6 +4,509 @@ O mais recente fica no topo. Cada entrada traz o pedido, o que foi feito, como f
 
 ---
 
+## 14/12/2026 — Episódio BANANA: releitura de um short, dublada com o áudio original
+
+**Pedido:** reproduzir o short "deixa eu comer minha banana em paz" com os mesmos ângulos, "dinâmico e divertido",
+banana 3D de verdade na mão do Bubba. O Snuffles fica no lugar de quem geme. Animação fluida, expressões e movimentos
+exagerados, banana espatifando no chão. "Apenas o áudio do vídeo original, como se a animação estivesse sendo dublada",
+sem som inventado e sem música. Depois: banana menor, título fora do rosto, nada atravessando os móveis, cadeira
+empurrada com raiva quando ele levanta, expressões de raiva variando (sem choro e sem olho em espiral) e sem legenda das
+falas. Depois: a jogada da banana não dava para entender, as linhas de efeito ficavam paradas e o render inteiro era
+refeito a cada ajuste.
+
+**Feito:**
+- **`studio/Banana.luau` (novo):**
+  - a banana meio descascada (feita de peças, escala 1,15) vai soldada na mão direita;
+  - os 13 pedaços do espatifo ficam escondidos debaixo do mapa até a hora do splat;
+  - a cadeira empurrada é a cadeira do place com o atributo `BloxAdereco = "Cadeira_Banana"`, que entra no elenco só
+    no Play.
+- **`studio/Diretor.luau`:**
+  - adereços por episódio (`aderecos`: banana, cadeira);
+  - evento `objeto`: a banana sai da mão, voa e espatifa, com os pedaços voando para o chão;
+  - evento `empurrar`: a cadeira desliza girando e balança para trás;
+  - movimento de câmera `chicote`, imitando o celular virando no original;
+  - o rosto `EPICO` do compilador agora acha o Decal `ÉPICO` do Studio (antes falhava calado).
+- **`studio/RenderizarCena.luau`:** monta a banana, os pedaços e a cadeira na cópia do render. A cadeira original sai do
+  mapa durante o render e volta no fim.
+- **`montagem/compilar_episodio.py`:**
+  - eventos `objeto` e `empurrar`;
+  - `ritmo_da_referencia: true`, que transforma a regra de 1,5 a 3 s por plano em aviso, porque os cortes seguem o
+    original;
+  - `sem_sons` também no `andar`.
+- **`montagem/montar_short.py` e `estilo.json`:**
+  - o título aceita `y`, `tamanho` e `max_chars_linha` por episódio (no BANANA ele fica pequeno, no topo);
+  - legenda das falas desligada (`fala.legenda: false`);
+  - linhas de efeito em movimento: 6 desenhos diferentes trocando 15 vezes por segundo (`linhas_desenhos`,
+    `linhas_troca_fps`), e os raios giram. Antes era uma imagem parada.
+- **Render parcial:**
+  - `montagem/emendar_render.py` (novo) compara o ensaio novo com a cena do último render e diz de qual quadro
+    recomeçar: o corte de câmera antes da primeira mudança;
+  - `RenderizarCena.Comecar(60, quadro)` fotografa só dali em diante, e o `renderizar_cena.py` emenda os quadros novos
+    no vídeo anterior;
+  - um ajuste só na jogada refaz 139 dos 1265 quadros em vez de todos.
+- **Jogada da banana:** ganhou um plano aberto próprio (FOV 88). O braço sobe pelo lado, com o corpo virado para a
+  câmera, para a banana aparecer longe da cabeça antes de cair. A posição na tela foi conferida pelo `cena.json`.
+- **Correções:**
+  - o `RenderizarCena` faz `require` de uma cópia do módulo Banana, porque no modo edição o `require` guardava a
+    versão velha;
+  - antes de renderizar, uma dica (tooltip) presa do Studio sobre a área do jogo é escondida.
+- **Sincronia do áudio:** a montagem adiantava o áudio original em 83 ms, para o primeiro barulho forte cair no t. O
+  campo novo `do_inicio: true` do evento `som` faz o arquivo começar exatamente no t (documentado no guia 08).
+- **Marca d'água do canal:** `@GLARPE` em Luckiest Guy, branca com opacidade de 32 %, levemente inclinada, no canto
+  superior esquerdo, abaixo do título. Fica longe dos rostos e dos botões das plataformas. Vale para todos os
+  episódios (`marca` no `estilo.json`) e é posta só na montagem.
+- **Postagem:** títulos e hashtags EN e PT, no padrão dos canais de referência, em `saida/BANANA/POSTAGEM.txt`.
+- **`animacoes/biblioteca.json`:**
+  - 18 poses e 17 ações do Bubba sentado comendo: levar à boca, travar, susto, olhar, tique, tremer, fúria, bater,
+    levantar e marcha brava;
+  - poses do Snuffles inocente e espiando.
+- **Episódios e mapa:**
+  - `episodios/BANANA.json` (EN) e `BANANA_PT.json`: 6 planos com os cortes nos tempos do original;
+  - `studio/ConstruirMapa.luau`: 7 marcas e 4 câmeras novas.
+- **No place, feito à mão:**
+  - a cadeira sul da mesa da cozinha foi girada 30°, com a posição antiga guardada no atributo `_cfOriginal`;
+  - a mesma cadeira tem o atributo `BloxAdereco`;
+  - `HttpEnabled` continua ligado.
+
+**Verificado:**
+- `produzir.py montar`: claquete do fim a 0 quadro, desvio de som de 17 ms;
+- folha de quadros: cenário completo em todos os planos, sem céu azul;
+- as poses de susto e fúria foram conferidas pelas câmeras do vídeo, com as pernas por baixo do tampo da mesa;
+- na passagem pela porta do hall, o braço encosta no máximo 0,1 stud no batente (o vão tem 3,9 e o Bubba, 4,0).
+- versão final: 1080x1920, 60 qps, 20 s, -12,8 LUFS; o áudio fica a 16 ms do original, medido por correlação;
+- jogada: a banana aparece acima da cabeça e cai até o chão (folha de quadros 17,6 a 20 s), e as linhas mudam a
+  cada quadro.
+
+**Pendente:**
+- o dono assistir e aprovar as versões EN e PT;
+- o risco de direitos do áudio original fica com o dono (ver `sons/LEIA.md`);
+- nada commitado: falta o "pode" do dono.
+
+---
+
+## 14/12/2026 — Render quadro a quadro (sem OBS), memes e versões EN/PT
+
+**Pedido:** "Mas será que é necessário gravar a tela? [...] encontre uma maneira eficaz de fazer isso para destravar a
+operação". Depois: cachorro cinza, salto de tela, sons iguais às referências (memes do myinstants), música sem direitos,
+volume igual às referências e "vídeo com texto em inglês e português".
+
+**Feito:**
+- **Render quadro a quadro, sem gravar a tela:** `studio/GravadorCena.luau` anota a cena no Play (posição de cada peça,
+  câmera, rostos, claquete); `studio/RenderizarCena.luau` refaz cada quadro no modo edição e `montagem/renderizar_cena.py`
+  fotografa a área do jogo (Studio maximizado na tela virtual 2160x3840). Nenhum quadro repetido ou perdido; espera a
+  roupa remontar depois de cada corte; trava contra a janela sair do lugar. `RodarEpisodio` liga o gravador com o
+  atributo `BloxGravarCena`. O place ficou com `HttpService.HttpEnabled = true` (o Play manda a cena ao computador).
+- **Personagem cinza:** a pintura do R6 falha se uma imagem não carrega. Bubba: endereço antigo da camisa. Snuffles: o
+  rosto NEUTRO do kit (4863858961) quebra o corpo todo; trocado pelo FELIZ (4863858079) no modelo e no kit.
+- **Som:** 66 memes do myinstants e 10 músicas do Kevin MacLeod (origem e licença em `sons/LEIA.md`); análise das
+  referências com yt-dlp (12 shorts) e comparação de forma de onda; DEMO refeito com meme a cada 2 ou 3 s; volume -12
+  LUFS.
+- **Versões:** `episodios/DEMO_PT.json` (título e falas em português) usa o mesmo render do DEMO.
+
+**Verificado:** `produzir.py montar` aprovou os dois (sem tranco, claquete do fim a 1 quadro, desvio de som 14 ms);
+volume medido -11,8 LUFS; folha de quadros sem personagem cinza, sem nomes, sem linhas; 9 memes achados no áudio final.
+
+**Pendente:**
+- o dono assistir e aprovar os dois vídeos; crédito do Kevin MacLeod na descrição ao postar;
+- testar os outros 29 rostos do kit na tela (só o NEUTRO do Snuffles foi achado quebrado);
+- render leva ~7 min com o Studio fora de foco; dá para acelerar;
+- atualizar os guias 05 e 08 (o OBS deixou de ser o caminho principal);
+- nada commitado: falta o "pode" do dono.
+
+---
+
+## 14/12/2026 — DEMO animado: o corpo sai do lugar e nada atravessa
+
+**Pedido:** "os personagens continuam no mesmo lugar e os membros estão atravessando, verifique como as animações são
+feitas pelas referências [...] e em seguida comece a demo". Depois: "Estou identificando frames com apenas um fundo
+verde, isso não é para ficar na animação".
+
+**Feito:**
+- **Estudo:** 2ª rodada quadro a quadro (deslocamento, braços longe do corpo, rostos). O resultado está no guia 04,
+  seção 6 ("O corpo sai do lugar e nada atravessa").
+- **Ferramentas novas em `animacoes/blender/`:**
+  - `r6.py`: poses com nomes do corpo; raiz que anda; `apoiar` (pé no chão); `corrigir_chao`; `conferir`.
+  - `conferir.py`: acha membro atravessando e pé dentro do chão.
+  - `acoes_demo.py`: as 8 ações do DEMO.
+  - `exportar_para_studio.py`: o conversor do próprio plugin, gravando em JSON.
+  - `render_quadros.py`: agora renderiza também de lado.
+- **`studio/ImportarAnimacao.luau` (novo):** monta a KeyframeSequence a partir do JSON, sem clicar no plugin.
+- **`studio/Diretor.luau`:**
+  - uma KeyframeSequence `<Personagem>_<ação>` substitui a ação da biblioteca (o roteiro não muda);
+  - o ciclo de passos toca em laço no `andar`;
+  - a última pose fica segurada (quem caiu fica no chão);
+  - `Preparar()` põe câmera, clima e atores no 1º plano antes de qualquer espera;
+  - em Play, publica a câmera nos atributos `BloxCameraCF`/`BloxCameraFOV`.
+- **`studio/RodarEpisodio.server.luau`:** chama `Preparar()` antes da espera; o atributo `BloxEsperarAntes` aumenta a
+  espera, para o Claude ligar a gravação de ensaio.
+- **Marcas novas** (`ConstruirMapa.luau` e place):
+  - `Ator_Sala_Tapete`: onde o Bubba cai, fora do caminho da mesa e do Snuffles.
+  - `Ator_Sala_TV_Heroi`: o Snuffles virado para a câmera.
+  - `Camera_Sala_Corrida`: do canto da TV; a corrida vem na direção da lente.
+  - `Camera_Sala_TV_DeBaixo`: o Snuffles visto de baixo.
+  - `Camera_Porta_Close`: a Ruby na porta.
+- **`episodios/DEMO.json`:**
+  - a corrida vai ao `Sala_Tapete`;
+  - câmeras novas nos planos 3 a 7;
+  - close do sofá com FOV 60, empurrando a câmera;
+  - o Snuffles vira para a câmera no plano 5.
+  - Os tempos e as marcas de som não mudaram.
+- **No place:** as 8 animações em `ServerStorage.BloxAnimator_Animacoes` (Bubba: sentar, levantar,
+  correr_de_desenho, tropecar_e_cair, rir; Ruby: ficar_bravo, lancar_chinelo; Snuffles: pose_de_heroi).
+
+**Verificado:**
+- `conferir.py` nas 8 ações: nada atravessa e nada entra no chão. A exceção é o T do grito da Ruby, em que o braço
+  encosta 0,06 stud no ombro.
+- 5 ensaios do DEMO em Play no Studio, gravados pelo MCP: 35 eventos, nenhuma falta, nenhum tranco.
+- No último ensaio:
+  - nenhum quadro com fundo verde: a sala aparece desde o 1º quadro, com o clima certo (conferido por cor, quadro a
+    quadro);
+  - o corte de 15,4 s entre as duas claquetes não tem quadro verde nem claquete.
+- Testes: 36 OK.
+
+**De onde vinham os quadros verdes:** o Play já mostrava o mundo enquanto o episódio esperava para começar, e a câmera só
+ia para a sala na largada. Na montagem, o vídeo começa depois da claquete. Mesmo assim, agora a câmera já está no 1º
+plano desde o primeiro quadro.
+
+**Pendente:**
+- Gravar de verdade em Run (F8) com o OBS, em 9:16. Os ensaios foram em Play, numa janela larga, e cortados ao meio.
+- Os efeitos de tela, os sons e o chinelo voando são da montagem e ainda não existem no ensaio.
+- A piscada nas poses seguradas ainda não foi feita.
+
+---
+
+## 14/12/2026 — Plugin do Cautioned instalado no Blender e no Studio
+
+**Pedido:** "Pode instalar" (o plugin do Blender para fazer as animações do DEMO).
+
+**Feito:**
+- Baixei o `rbx_anims_v3.1.3.zip` da página de versões do GitHub. A versão é a que os guias 04 e 09 fixam.
+- O sha256 bate com o publicado. Li o manifesto e procurei acessos de rede no código: só endereços do Roblox
+  (login OAuth do Roblox e download de malhas) e o localhost. Nada de telemetria.
+- Instalei pela linha de comando do Blender 5.3.1, no repositório de extensões do usuário.
+- Conferi o item 16708835782 da loja: é o mesmo que o README oficial indica. O dono aparece como "CAUTlONED"
+  (com "l" minúsculo), que é a conta do autor.
+- Versões anotadas no guia 09, seção 7.
+
+**Verificado:** o Blender rodado em segundo plano mostra a extensão ligada e carregada, o painel "RBXMonkey" e a
+biblioteca de compressão (`backports.zstd`) funcionando.
+
+**Studio:** o dono pôs o item no inventário pela loja. O Claude instalou no Studio pela Caixa de ferramentas
+(Inventário → Meus plugins → Instalar). A pasta `InstalledPlugins\16708835782` apareceu.
+
+**Rig do Bubba no Blender (mesma rodada):**
+- A exportação nova do plugin (.rbxm) exige login do Roblox dentro do Blender, porque baixa as malhas da loja. Ela não
+  foi usada: o login é do dono.
+- Usada a exportação antiga, em .obj: os dados do esqueleto vão dentro do arquivo e não precisa de login.
+- O plugin lê a peça principal do modelo. O `CreateHumanoidModelFromDescription` deixa a cabeça como peça principal, e
+  assim o esqueleto saía só com a cabeça. Agora `MontarElenco` põe a `HumanoidRootPart`, e no place os três já estão
+  assim.
+- O "Center Rig" do plugin leva o boneco para a origem. Depois de exportar: Clean Meta Parts e o Bubba de volta à marca.
+- No Blender saíram 9 ossos: raiz, tronco, cabeça, braços, pernas, bigode e cabelo.
+
+**Estudo das referências (pedido do dono: "veja como as referências animam e o estilo de câmera, ângulos, tipos de
+animações e VFX"):**
+- O vídeo mais visto de cada um dos 4 canais, quadro a quadro.
+- O resultado está no guia 04, seção 6 ("O que as referências fazem no movimento"), e no guia 05, seção 2 (câmera e
+  efeitos).
+- Em resumo: pose a pose, com estalo em 2 a 4 quadros e pausa de 0,3 a 1,2 s com tremor; poses extremas de R6;
+  câmera baixa com objeto enorme na frente; transição por clarão; aura de energia.
+
+**Animação de teste "Bubba_Bravo"** (2,4 s, feita por script no Blender, no estilo do estudo):
+- Antecipação, estalo para os braços em V com a cabeça para trás, pausa tremendo e pisada com o corpo inclinado.
+- Achado: no R6 a junta do ombro fica na borda do tronco. Por isso, braço "reto para cima" é por volta de 145°; com 180°
+  o braço tapa a cabeça.
+- As poses foram conferidas por render. O servidor do Blender entrega a animação (10 KB, 73 quadros a 30 fps).
+
+**Ida e volta funcionando:**
+- O dono permitiu a rede do plugin, só para `localhost:31337`.
+- Pelo Blender Sync, o plugin achou o esqueleto do Bubba e importou a animação: 56 quadros-chave e 2,4 s.
+- Salva como KeyframeSequence, movida para `ServerStorage.BloxAnimator_Animacoes.Bubba_Bravo`, com `Loop = false`.
+- Tocada no Play com `KeyframeSequenceProvider:RegisterKeyframeSequence`, como o Diretor faz, **sem publicar nada**.
+- Fotos pelo MCP aos 0,5 s (braços em V) e aos 1,55 s (perna levantada, corpo inclinado): as poses saíram iguais às
+  do Blender.
+- O `MontarElenco` do place foi atualizado com a mesma troca de peça principal. Place salvo.
+- Os scripts do fluxo estão em `animacoes/blender/`, com um `LEIAME.md` do passo a passo.
+
+**Pendente:**
+- Animar as ações do DEMO com esse fluxo e rodar o DEMO no Run (F8).
+- O Blender aberto pelo Claude fica ligado com o servidor até o fim da sessão.
+- Montar o rig R6 dos personagens no Blender e fazer as animações do DEMO.
+
+---
+
+## 14/12/2026 — Elenco do DEMO montado: Bubba, Ruby e Snuffles com rostos de desenho
+
+**Pedido:** puxar da loja do Roblox rostos de expressão exagerada iguais aos dos vídeos de referência, sem os
+rostos clássicos ("genéricos, sem expressões exageradas").
+
+**Referência:** capas dos vídeos mais vistos dos 4 canais (`metricas/referencias.json`). Os canais usam rostos
+desenhados à mão: sobrancelha marcada, olhos grandes, boca exagerada e fundo transparente sobre a cabeça R6.
+
+**Feito:**
+- Rostos: 30 decals gratuitos da Creator Store nesse traço, 10 por personagem (kit da docs/02, seção 3), em
+  `ServerStorage.BloxAnimator_Rostos`. O Snuffles usa um kit inteiro de um mesmo autor (focinho com 10 expressões).
+- Atores R6 em `workspace.BloxAnimator_Elenco`, montados com `HumanoidDescription` (catálogo Roblox, sem scripts):
+  - Bubba: camisa xadrez com camiseta mostarda, jeans, cabelo clássico da Roblox, bigode largo.
+  - Ruby: blusa vermelha com avental, saia longa marrom, coque alto com lápis espetado.
+  - Snuffles: caramelo, orelhas caídas, bandana vermelha, R6 em 60%.
+- Novo `studio/MontarElenco.luau`: refaz o elenco e os rostos do zero, com todos os IDs e os ajustes medidos no Studio:
+  - bigode menor e mais alto, para não tapar a boca;
+  - coque mais alto, para a franja não cobrir os olhos;
+  - lápis atravessando o coque.
+- `studio/Diretor.luau`: a altura do ator na marca considera a escala do modelo. Sem isso, o Snuffles flutuaria
+  1,2 stud.
+- `episodios/DEMO.json`: o grito "BETO!" virou "BUBBA!".
+
+**Correções pedidas pelo dono no caminho:**
+- Pés atravessando o chão: o pivô desses modelos fica 1,5 stud abaixo da raiz. Agora o posicionamento é pela raiz.
+- Cabelo flutuando atrás da cabeça: cabelos novos de UGC não encaixam no R6. O Bubba passou a usar um cabelo da
+  própria Roblox.
+- Calças do Bubba e da Ruby trocadas.
+- Nada de renda nem short curto: animação infantil. A Ruby ficou com saia longa.
+
+**Verificado:**
+- `MontarElenco.Montar()` rodado no Studio: o resultado é igual ao montado à mão. Pés em y = 0; ajustes aplicados.
+- Fotos de frente e de lado, e grade das 10 expressões de cada um.
+- Diretor atualizado no Studio e carregando (`require` ok). Testes: 36 OK. Place salvo.
+
+**Não verificado:** o DEMO ainda não rodou com esse elenco (Run/F8). As animações continuam as feitas em código;
+o Blender ainda não foi instalado.
+
+**Pendente:** plugin do Blender (precisa do "pode" para instalar), animações do DEMO no Blender, rodar o DEMO e
+gravar vídeo. Os outros 8 personagens da família ainda não foram montados.
+
+---
+
+## 14/12/2026 — Luz e fundo da casa refeitos
+
+**Pedido:** "Iluminação e background ficaram ruins."
+
+**Causa (vista nas fotos):**
+- Teto cinza-escuro: a luminária ficava entre a lâmpada e o teto e fazia sombra nele.
+- Luz chapada e amarelada: ambiente escuro e acinzentado, filtro quente e o sol quase sem entrar pelas janelas.
+- Fundo: prédios cinza ao longe, grama lisa até o horizonte, rua que acabava em x = ±160 e o vazio azul depois.
+- Sofá e poltrona cinza-escuros, paredes de fora com outro tom por dentro.
+
+**Feito (`studio/ConstruirMapa.luau`):**
+- Luminárias sem sombra. `dia_quente`: sol de fim de tarde entrando pela frente e pelo lado (latitude 55, 15h12),
+  ambiente mais claro e neutro, mais cor e contraste, luz do céu rebatendo dentro (`EnvironmentDiffuseScale` 1).
+- Atributo `Tecido` no lugar: pinta o estofado do modelo da loja (sofá azul-petróleo, poltrona mostarda).
+- Paredes da sala e de fora no mesmo branco quente.
+- `construirHorizonte`, feito de peças e com semente fixa:
+  - chão até o horizonte;
+  - 36 morros em dois anéis;
+  - fileiras de árvores de desenho e um anel solto mais longe.
+- Rua, calçadas e faixa tracejada até x = ±400. Os prédios saíram; entraram 3 casas do outro lado da rua e 2 atrás
+  do quintal.
+
+**Verificado:** fotos pelo MCP da sala (dos dois lados), da cozinha, do quarto da Vexa, da fachada e da vista para a
+rua. Place salvo.
+
+**Não verificado:**
+- Os climas `madrugada_azul`, `noite_roxa` e `imaginacao` não mudaram e não foram revistos com o fundo novo.
+- As casas vizinhas são todas o mesmo modelo da loja.
+
+---
+
+## 14/12/2026 — Casa redecorada e primeiro DEMO rodado no Studio
+
+**Pedido:** "Os móveis estão de qualquer jeito: tem um sofá na porta, a televisão está de costas, não tem detalhes pequenos
+como cortinas, tapetes, quadros na parede, lâmpadas, portas de verdade. Deixe um ambiente organizado e bonito e em seguida
+rode o demo." Depois: "verifique a TASKS.md e veja o que precisa ser feito para começar a demo".
+
+**Causa:** o construtor girava o modelo da loja 90° sozinho quando o lado comprido não batia com a caixa. Por isso a TV
+ficou de costas e o sofá atravessado na porta de entrada.
+
+**Feito (`studio/ConstruirMapa.luau`):**
+- `lugar(...)` aceita a frente do móvel (`"-z"`, `"+z"`, `"-x"`, `"+x"`); com frente marcada o modelo nunca vira sozinho.
+  O atributo `Giro` do modelo guardado corrige a frente de cada modelo da loja (Sofa 180, Poltrona -90, conferidos por foto).
+- Atributo `Colcha` no lugar da cama: cada quarto pinta a sua colcha (azul, amarela, rosa).
+- Novo tipo `Poltrona` (loja: 5474392942).
+- Layout novo:
+  - sala: TV num rack na parede do fundo, sofá de frente para ela, poltrona de lado, mesa de centro, porta de entrada livre;
+  - cozinha: pia e fogão no fundo, coifa, armário alto, bancada com micro-ondas, geladeira de peças, mesa no meio;
+  - quartos: camas com cabeceira na parede, criados-mudos com abajur, guarda-roupas, estantes, escrivaninhas com cadeira.
+- `decorarCasa`, feita de peças, sem loja:
+  - 6 portas de verdade, abertas para dentro;
+  - 11 cortinas com varão (até o chão na sala);
+  - quadros com desenhos originais e relógios;
+  - tapetes, luminária de chão, abajures (luz do grupo Casa);
+  - estantes com livros, mancebo, banco com casacos, baú de brinquedos e pufes.
+- Marcas novas para o layout: `Sala_Sofa`, `Sala_TV`, `Porta_Frente` (agora dentro da sala), `Cozinha_*`, `Quarto_*`,
+  `Sala_Aberto`, `Sala_Sofa_Close`, `Quarto_Zuko_Aberto`.
+- **Branch dos Blitz juntado** (`feature/elenco-blitz-e-metricas`, que não tinha entrado no `main`): a casa nova ficou,
+  com os nomes novos nos quartos, camas, portas e marcas (Pipo → Zuko, Zuzu → Pip, Kika → Vexa, Pudim → Snuffles).
+
+**Verificado:**
+- Fotos pelo MCP da sala, da cozinha, do hall e dos dois quartos.
+- Place salvo.
+- **DEMO rodado no Run (F8)** com bonecos R6 provisórios, sem rosto, ainda com os nomes antigos (antes de juntar o branch dos Blitz) e
+  `BloxGravarMesmoComFaltas`:
+  - 34 eventos, de 0 a 15,0 s;
+  - claquete no começo e no fim;
+  - cada evento a menos de 15 ms da hora marcada;
+  - a câmera do Studio seguiu as marcas (visto pela tela).
+- Depois do teste, os bonecos e os dois atributos foram apagados (o place não finge ter elenco).
+
+**Aprendido no Studio (guia 08, seção 9):**
+- No Run (F8) o diretor comanda a câmera do Studio; no Play ele não comanda (a tela mostra o jogador).
+- No Run, o `screen_capture` do MCP não funciona: a foto é da tela do computador.
+- No modo de edição a claquete trava (o `Heartbeat` não roda): o teste é sempre no Run.
+
+**Para começar o DEMO de verdade, ainda falta (com o dono):**
+1. Elenco: Bubba, Ruby e Snuffles (os do DEMO) montados em `workspace.BloxAnimator_Elenco` e os rostos do kit em
+   `ServerStorage.BloxAnimator_Rostos`, com os rostos exagerados da loja do Roblox.
+2. Animações das cenas de destaque no Blender (plugin do Cautioned), não só as poses por dados.
+3. Luz e fundo melhores: o teto fica escuro, a luz é chapada e pela janela só aparecem prédios cinza.
+4. Senha do WebSocket do OBS na variável `OBS_WS_SENHA`.
+5. Tela virtual em pé (pede administrador).
+6. Gravar: `python montagem/produzir.py gravar DEMO iniciar`, atributo `BloxEpisodio` = `DEMO`, Run (F8).
+
+**Não verificado:**
+- O modelo `Geladeira` da loja continua em `BloxAnimator_Modelos`, mas não é mais usado (a geladeira agora é de peças).
+- As marcas fora da casa não mudaram e não foram revistas agora.
+
+---
+
+## 14/12/2026 — Place salvo, iluminação, qualidade e móveis da casa
+
+**Pedido:** "Pode configurar tudo, inclusive a mobília da casa está bagunçada e a iluminação precisa de configurações.
+Salvar place, mudar iluminação, pôr a qualidade da imagem no máximo."
+
+**Feito:**
+- Place salvo em `Documentos\BloxAnimator\BloxAnimator - Mapa.rbxl` (Arquivo → Salvar em arquivo, pela tela).
+- Qualidade do editor no nível 21 (`settings().Rendering.EditQualityLevel`, aparece "Q21" no Studio).
+- Iluminação:
+  - o Studio atual não tem mais `Lighting.Technology`; o equivalente ao "Future" é `LightingStyle = Realistic` com
+    `PrioritizeLightingQuality` ligado;
+  - apagados os efeitos que o place novo traz (`Atmosphere`, `Bloom`, `SunRays`, `DepthOfField`), que somavam com os `BA_*`
+    (duas atmosferas e dois blooms);
+  - luz dos cômodos de dia de 0,45 para 0,8 (`dia_quente`, `imaginacao`, `estudio`): a sala de aula estava escura.
+- Móveis: o "sofá" era uma poltrona e a "escrivaninha" um balcão com caixa registradora (achados pelo nome nos pacotes).
+  Foram escolhidos na loja (grátis) e guardados em `ServerStorage.BloxAnimator_Modelos`:
+  - casa: Sofa 92982306408227, TV 81315210701182, Tapete 72891642407303, Roteador 956230491, Geladeira 129084433849097,
+    Fogao 77363616100374, MesaJantar 85705043787523, Cama 15495153644, Escrivaninha 1460480546 (`ManterTamanho`);
+  - quintal e rua: CasinhaCachorro 110522270152316, Balanco 137754462837017, Varal 4626280898, CasaVizinha 91447454268215;
+  - escola: Armarios 15153384763, Carteira 100136976689828, MesaProfessor 132083867810714, CestaBasquete 829830744;
+  - imaginação: Cristal 106240494914182, ArvoreMagica 10708975544, Castelo 13501370656 (torre; os castelos inteiros
+    passavam de 300 peças).
+- `ConstruirMapa.luau`: caixas do sofá, da mesa da cozinha e das camas no tamanho de um R6; iluminação nova; efeitos
+  padrão apagados.
+
+**Verificado (fotos pelo MCP):** sala, cozinha, quarto, quintal, sala de aula e ilha da imaginação. Os 112 lugares
+preenchidos, nenhuma caixa azul. O place salvo.
+
+**Não verificado:**
+- As marcas de câmera no enquadramento em pé (2160×3840) e o Play.
+- Os modelos da loja não são da conta Roblox: foram escolhidos pelo nome e tamanho, sem olhar cada um de perto. A TV traz
+  a marca "LG" no nome do modelo; falta ver se aparece na tela.
+- A cama ficou baixa (modelo de colchão baixo) e a escrivaninha está sem cadeira.
+
+---
+
+## 14/12/2026 — MCP conferido e place de gravação montado
+
+**Pedido:** "Abri o place no Studio, verifique o MCP e faça as configurações."
+
+**Feito (pelo MCP, no place aberto, ainda sem nome):**
+- `Baseplate` apagado (guia 07, seção 1).
+- Em `ServerStorage`: `ConstruirMapa`, `BloxAnimator.Diretor`, `BloxAnimator.Claquete`, a pasta `BloxAnimator_Modelos` e
+  `BloxAnimator_Episodios` com `EP000` e `DEMO` (compilados agora).
+- `ServerScriptService.RodarEpisodio`. O atributo `BloxEpisodio` ficou vazio, então o Play não roda nada.
+- `ConstruirMapa.Construir()` rodou: 657 peças, 37 marcas, 112 lugares; 82 objetos da conta Roblox entraram e 30 lugares
+  ficaram vazios (caixa azul).
+
+**Verificado:**
+- `print(workspace.Name)` pelo MCP devolveu `Workspace`.
+- O MCP roda Luau, lê a Saída, tira foto da tela do Studio e coloca modelos da loja.
+- O MCP **não** lê nem muda `Lighting.Technology` (falta a permissão "RobloxScript").
+- Foto da sala da casa conferida.
+
+**Pendente (com o dono):**
+- Salvar o place pela primeira vez: File → Save to File, com o nome `BloxAnimator - Mapa`.
+- Lighting → Technology → Future, à mão.
+- File → Studio Settings → Rendering → Editor Quality Level 21.
+- Preencher os 30 lugares vazios e rodar o EP000.
+
+---
+
+## 14/12/2026 — Instalação do computador de gravação (guia 09)
+
+**Pedido:** "Verifique o meu repositório e instale as especificações e programas necessários."
+
+**Feito:**
+- Repositório clonado em `Downloads\BEL DEV\BloxAnimator`.
+- Instalados pelo winget, com a aprovação de administrador feita pelo dono: Git 2.56.1 e Blender 5.3.1.
+- Já estavam instalados: driver NVIDIA 621.01, Python 3.12.10, FFmpeg 9.1, OBS 33.0.3 e Roblox Studio 0.750.
+- Perfil e cenas "Shorts Vertical" instalados no OBS, com o atalho na Área de Trabalho.
+- Biblioteca de sons gerada (`produzir.py sons`): 92 arquivos e `sons/sons.json`.
+- Tabela de versões do guia 09 (seção 7) preenchida.
+
+**Verificado:**
+- 25 testes passaram.
+- `git --version` e `blender --version` respondem.
+- O MCP do Studio está conectado, mas não havia place aberto.
+
+**Pendente (com o dono):**
+- Tela virtual em pé (pede administrador).
+- Senha do WebSocket do OBS na variável `OBS_WS_SENHA`.
+- Plugins do Cautioned no Studio e no Blender.
+- Abrir o OBS pelo atalho e conferir HEVC NVENC, CQP 16, P7.
+- Abrir o place `BloxAnimator - Mapa` e rodar a conferência do MCP (guia 09, seção 2).
+
+---
+
+## 14/12/2026 — Elenco "Os Blitz", público geral e módulo de métricas, referências e agenda de envios
+
+**Pedido:**
+- Nomes novos para o elenco, mais legais. O dono escolheu a base "Os Blitz" e os nomes Zuko, Tiny, Bubba, Snuffles,
+  Rocket, Wafflez, Pip e Jet.
+- Um módulo para analisar leads, CTR e melhorias que também:
+  - organize os envios por demanda (ex.: 2 vídeos por dia);
+  - escolha os melhores horários, títulos e hashtags;
+  - faça testes;
+  - entregue um relatório de melhorias e tendências;
+  - analise as referências.
+- A publicação é feita pelo Claude no navegador do computador de gravação.
+- **Decisão do dono:** o canal passa a ser de público geral (adolescentes e adultos, o público atual do Roblox), sem
+  mirar em criança pequena, e os vídeos vão como "não é feito para crianças".
+
+**Feito:**
+- **Elenco renomeado em todo o projeto** (guias, `elenco.json`, DEMO, mapa, testes). Família Blitz:
+  - Zuko, Pip e Vexa (os filhos);
+  - Mama Ruby e Papa Bubba;
+  - Vô Jet e Vó Tiny;
+  - Snuffles, o cachorro;
+  - Rocket, o amigo, e Prof. Crank.
+- **Personagem novo:** Wafflez, o gato que rouba a comida, com voz de miado.
+- **Público geral** no README, no CLAUDE.md e no guia 01 (seção 6), com o dado de idade do Roblox (fev. 2026).
+- **`metricas/`:**
+  - leitura de CSV e XLSX em português e inglês;
+  - análise de leads, CTR, gancho, retenção, fórmula do título, hashtags, horário, dia, duração, molde, elenco, testes
+    A/B entre episódios e tendências semanais;
+  - análise das referências;
+  - relatório de melhorias com a prova ao lado de cada uma;
+  - pacote `para_o_claude.md`;
+  - agenda por demanda com pastas de envio prontas e o registro do que foi publicado.
+- **Comandos novos:** `produzir.py metricas | agenda | publicado`.
+- **Dados públicos de 160 vídeos** dos 4 canais de referência em `metricas/referencias.json`, sem descrições nem contatos.
+- Guia 10 e regras no CLAUDE.md.
+
+**Verificado:**
+- 36 testes.
+  - 9 deles são do módulo novo, com dados inventados: leitura de CSV e XLSX, fórmulas, análise completa, vencedor do teste,
+    agenda com 2 por dia, pastas, registro de publicação, marcação "feito para crianças" e vídeo com menos de 48 h.
+- Relatório gerado com as referências reais.
+
+**Não verificado:**
+- Os nomes das colunas de cada plataforma vieram de guias de terceiros. A primeira exportação real pode pedir apelidos
+  novos em `colunas.json`.
+- A publicação pelo navegador ainda não foi feita.
+- As vozes de Wafflez e do resto do elenco ninguém ouviu.
+
+---
+
 ## 14/12/2026 — Biblioteca de sons gerada por script e limpeza deste computador
 
 **Pedido:** "Monte a biblioteca de sons e em seguida limpe os arquivos que estão no local deste computador, deixe tudo no

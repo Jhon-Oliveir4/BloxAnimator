@@ -47,7 +47,11 @@ def biblioteca_falsa(pasta: str, nomes: list[str]) -> str:
 
 
 SONS_DEMO = ["ambiente/casa_dia", "musica/leve", "objetos/almofada", "impacto/revelacao", "passo/madeira", "impacto/tombo",
-             "passo/batida_pe", "impacto/brilho_heroi", "movimento/whoosh_forte", "passo/aterrissa"]
+             "passo/batida_pe", "impacto/brilho_heroi", "movimento/whoosh_forte", "passo/aterrissa",
+             # sons baixados, fora do git (sons/LEIA.md): memes e músicas do Kevin MacLeod usados no DEMO
+             "memes/anime_wow", "memes/bode", "memes/cano_metal", "memes/correndo", "memes/credito_social",
+             "memes/escorregao", "memes/fahhh", "memes/hehe_boi", "memes/huh", "memes/pop", "memes/rizz",
+             "memes/vine_boom", "musica/km_dedo_duro", "musica/km_macacos"]
 
 
 class TesteBiblioteca(unittest.TestCase):
@@ -62,24 +66,30 @@ class TesteBiblioteca(unittest.TestCase):
 
 class TesteBipes(unittest.TestCase):
     def test_mesma_semente_mesmo_som(self):
-        v = ELENCO["personagens"]["Pipo"]
+        v = ELENCO["personagens"]["Zuko"]
         a = bipes.sintetizar("Oi tudo bem?", v, 330, "pergunta", 5)
         b = bipes.sintetizar("Oi tudo bem?", v, 330, "pergunta", 5)
         self.assertEqual(a, b)
 
     def test_bipes_cabem_no_audio(self):
-        v = ELENCO["personagens"]["Kika"]
+        v = ELENCO["personagens"]["Vexa"]
         tempos = bipes.tempos_dos_bipes("whatever bro", v)
         som = bipes.sintetizar("whatever bro", v, 330)
         self.assertGreaterEqual(len(som) / 48000, tempos[-1] + v["length"] - 1e-3)
 
     def test_grito_mais_agudo_e_mais_bipes(self):
-        v = ELENCO["personagens"]["Bea"]
+        v = ELENCO["personagens"]["Ruby"]
         self.assertGreater(len(bipes.tempos_dos_bipes("BETO VEM", v, "grito")), len(bipes.tempos_dos_bipes("BETO VEM", v)))
 
     def test_latido(self):
-        v = ELENCO["personagens"]["Pudim"]
+        v = ELENCO["personagens"]["Snuffles"]
         self.assertEqual(len(bipes.tempos_dos_bipes("uof", v)), 1)
+
+    def test_miado(self):
+        v = ELENCO["personagens"]["Wafflez"]
+        self.assertEqual(len(bipes.tempos_dos_bipes("Miau miau miau!", v)), 2)
+        som = bipes.sintetizar("Miau!", v, 330, perfil="normal", semente=3)
+        self.assertGreater(len(som), 1000)
 
 
 class TesteCompilador(unittest.TestCase):
@@ -117,7 +127,7 @@ class TesteCompilador(unittest.TestCase):
         wh = next(s for s in sons if s["som"] == "movimento/whoosh_forte")
         chinelo = next(e for e in comp["estudio"] if e.get("anim") == "lancar_chinelo")
         self.assertAlmostEqual(wh["t"], chinelo["t"] + 13 / 60 - 5 / 60, places=3)
-        # passos da corrida de desenho: 2.2 passos/s do Beto? não: Beto 1.5 passos/s x ritmo 3.0 -> ciclo de 2/4.5 s
+        # passos da corrida de desenho: 2.2 passos/s do Bubba? não: Bubba 1.5 passos/s x ritmo 3.0 -> ciclo de 2/4.5 s
         passos = [s for s in sons if s["som"] == "passo/madeira"]
         ciclo = 2 / (1.5 * 3.0)
         self.assertEqual(len(passos), len([k for k in range(20) if k * ciclo / 2 < 1.6 - 1e-6]))
@@ -130,7 +140,7 @@ class TesteCompilador(unittest.TestCase):
         fonte = ce.ler_json(os.path.join(RAIZ, "episodios", "DEMO.json"))
         fonte["teste"] = False
         fonte["planos"][0]["dur"] = 5.0
-        fonte["planos"][0]["eventos"].append({"t": 0.1, "tipo": "fala", "quem": "Beto",
+        fonte["planos"][0]["eventos"].append({"t": 0.1, "tipo": "fala", "quem": "Bubba",
                                               "texto": "this is a very very long line that never ends ok and goes on and on forever and ever", "perfil": "normal"})
         caminho = os.path.join(self.tmp.name, "RUIM.json")
         fonte["episodio"] = "RUIM"
@@ -194,7 +204,12 @@ class TesteMontagem(unittest.TestCase):
                              "textos": [{"t": 3.0, "texto": "BONK!", "dur": 0.6}]}}
         ass = ms.gerar_ass(comp, ESTILO)
         self.assertIn("{\\c&H002A2AFF}remote", ass.replace("&H00", "&H00"))
-        self.assertIn("Dialogue: 1,0:00:01.00,0:00:02.00,Fala", ass)
+        self.assertNotIn(",Fala,", ass)  # legenda das falas desligada no estilo (pedido do dono, 14/12/2026)
+        self.assertIn("Marca,,0,0,0,,{\\an7", ass)  # marca d'água do canal no vídeo todo
+        self.assertIn("@GLARPE", ass)
+        com_legenda = json.loads(json.dumps(ESTILO))
+        com_legenda["fala"]["legenda"] = True
+        self.assertIn("Dialogue: 1,0:00:01.00,0:00:02.00,Fala", ms.gerar_ass(comp, com_legenda))
         self.assertIn("BONK!", ass)
         self.assertIn("PlayResY: 1920", ass)
 
@@ -213,7 +228,7 @@ class TesteMontagem(unittest.TestCase):
         conferido = {"quadro_zero": 100, "ffmpeg_recorte": "crop=1080:1920:10:20,scale=1080:1920:flags=lanczos"}
         g = ms.filtro_video(comp, conferido, ESTILO, {"linhas": 2})
         self.assertIn("trim=start_frame=160:end_frame=460", g)
-        self.assertIn("[2:v]format=rgba", g)
+        self.assertIn("[2:v]fps=60,format=rgba", g)  # linhas: sequência de desenhos levada a 60 qps
         self.assertIn("ass=legendas.ass", g)
         self.assertTrue(g.endswith("[v]"))
 
@@ -266,6 +281,7 @@ class TesteBibliotecaDeSons(unittest.TestCase):
             with open(arq, encoding="utf8") as f:
                 usados |= set(_re.findall(r'"((?:impacto|movimento|passo|objetos|ambiente|musica|interface)/[a-z_]+)"', f.read()))
         usados.add("passo/madeira")  # chão padrão do andar
+        usados = {u for u in usados if not u.startswith("musica/km_")}  # músicas baixadas, fora do git (sons/LEIA.md)
         self.assertEqual(sorted(usados - set(gs.CATALOGO)), [])
 
     def test_gera_igual_e_le_sem_ffmpeg(self):

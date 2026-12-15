@@ -91,7 +91,7 @@ As ideias não se criam sozinhas: use estas 4 fontes toda semana e anote tudo na
    Novo, Copa e Olimpíadas. Publicar **7 dias antes** da data.
 3. **Comentários dos nossos vídeos e das referências:** "faz um com a vó!", "meu irmão é assim". Comentário que se repete é
    pauta.
-4. **Cruzar personagem com situação:** escolha uma linha da tabela de situações e um personagem do elenco. "Vô Tito +
+4. **Cruzar personagem com situação:** escolha uma linha da tabela de situações e um personagem do elenco. "Vô Jet +
    primeiro dia de aula" vira "Grandpa's first day of school story".
 
 **Fórmula de uma ideia em 1 linha:**
@@ -161,32 +161,32 @@ Uma linha por cena, nesta tabela (cena com mais de 4 s vira 2 ou 3 planos na hor
 - **Molde:** Reações da família. **Referência:** @YourNoobDude (o culpado no 1º segundo, uma reação por personagem, o pet no
   fim).
 - **Situação universal:** a internet cai no melhor momento.
-- **Impacto:** (1) quem assiste vê o Pudim mordendo o fio antes de todo mundo; (2) a escada de tentativas para achar sinal;
-  (3) a Vó Lili, a mais calma, tem internet escondida; (4) o Pudim morde o fio dela também.
+- **Impacto:** (1) quem assiste vê o Snuffles mordendo o fio antes de todo mundo; (2) a escada de tentativas para achar sinal;
+  (3) a Vó Tiny, a mais calma, tem internet escondida; (4) o Snuffles morde o fio dela também.
 - **Elenco:** todos. **Cenários:** casa inteira. **Duração:** 1:05 (corte curto: 0–17 s + 40–46 s + 52–65 s ≈ 24 s).
 - **Trilha:** 120 BPM, alegre; para de repente quando a internet cai (1,5 s); volta acelerada na perseguição.
 
 | Tempo | Plano | Quem e o quê | Rosto | Texto na tela | Bipes | Som | Impacto |
 |---|---|---|---|---|---|---|---|
-| 0,0–1,5 | close extremo, de baixo | Pudim mastiga o cabo do roteador; a luz do roteador fica vermelha | Pudim `FELIZ` | título no topo | — | "crunch" + nota grave; **a trilha para** | gancho com o culpado |
-| 1,5–4,0 | médio → close | Pipo no videogame a 1 ponto de ganhar; a tela congela em "Reconnecting…" | `ÉPICO→CHOQUE` | "NOOO!" | Pipo: "NOOO!" [grito] | "erro" do jogo | reação 1 |
-| 4,0–7,0 | aberto | Kika de pé na cama, celular erguido até o teto, procurando sinal | `NEUTRO→CHOQUE` | "…" | Kika: "..." (3 bipes retos) | vento | reação 2 (o silêncio dela é a piada) |
-| 7,0–10,0 | médio | Zuzu com o tablet parado; as lágrimas viram cascata e alagam o tapete | `CHORO` | "WAAAH!" | Zuzu: "WAAAH!" [grito] | cachoeira | reação 3, exagero |
-| 10,0–13,5 | médio | Beto no sofá; a TV congela no gol; ele bate em cima da TV, e ela cai para trás | `BRAVO→DERROTA` | "Not the final!" / "Na final não!" | Beto: "Not the final!" | "tum" abafado | reação 4 |
-| 13,5–17,0 | close | Bea na cozinha, receita parada no tablet, bolo no forno; olha para a câmera | `SUSPEITA` | "Who did this?" / "Quem foi?" | Bea: "Who did this?" | tique-taque | reação 5 |
-| 17,0–21,0 | aberto, câmera girando | A família na sala; cada um aponta para o outro, em roda; Zuzu aponta para o Pipo | todos `SUSPEITA`; Zuzu `FELIZ` | — | 5 bipes curtos cruzados | trilha volta, nervosa | escada começa |
-| 21,0–24,0 | close | Pipo tem uma ideia | `PLANO` | "I'll fix it!" / "Eu resolvo!" | Pipo: "I'll fix it!" | "plim" | — |
-| 24,0–29,0 | médio, de lado | **Tentativa 1:** Beto faz uma antena de papel-alumínio na cabeça e dança; aparece 1 barrinha de sinal e some | `FELIZ→DERROTA` | 📶 1 barrinha | Beto: "Yes! YES!… no." | "bip" do sinal | degrau 1 |
-| 29,0–33,0 | aberto | **Tentativa 2:** Kika prende o celular na ponta de um cabo de vassoura e anda pela casa; ao fundo, o Pudim passa com a ponta do cabo na boca (ninguém vê) | Kika `NEUTRO` | — | — | passos do Pudim | degrau 2 + ironia (quem assiste vê) |
-| 33,0–36,0 | médio | **Tentativa 3:** Zuzu faz "mágica" com uma colher; uma lâmpada estoura em confete | `ÉPICO→CHOQUE` | "Abracadabra!" | Zuzu: "Abracadabra!" | estalo + confete | degrau 3, o mais absurdo |
-| 36,0–40,0 | close → "mundo da imaginação" | Vô Tito: "In my time…"; tela em sépia: o jovem Tito leva cartas montado num pombo gigante | Tito `ÉPICO`; crianças `DERROTA` | "In my time…" / "No meu tempo…" | Tito: "In my time... no internet!" | coral épico curto | **troca de cor** |
-| 40,0–43,0 | câmera lenta | Bea lança o **chinelo voador**: ele passa rente a todos, faz a curva no corredor… | Bea `BRAVO` | — | Bea: "ENOUGH!" [brava] | "vuuush" em câmera lenta | virada |
-| 43,0–46,0 | close | …e para na frente do Pudim, que está com o cabo na boca | todos `CHOQUE`; Pudim `FELIZ` | — | Pudim: "uóf" | trilha para; 1 nota | revelação |
-| 46,0–52,0 | aberto, câmera alta | Perseguição em volta do sofá, como desenho clássico (3 voltas, cada uma mais rápida) | todos `BRAVO`; Pudim `FELIZ` | — | bipes misturados | trilha acelerada | pico de ação |
-| 52,0–56,0 | travelling até a poltrona | A família para: a Vó Lili tricota e joga online no notebook; na tela, "VICTORY"; o roteador dela está escondido na cesta de tricô | Lili `NEUTRO`; família `CHOQUE` | "VICTORY" | Lili: "Gg." | fanfarra do jogo | **reversão:** a mais calma tem internet |
-| 56,0–60,0 | close | Lili vira a tela: "Password: ******". A família implora de joelhos, ao mesmo tempo | família `CHORO` | "Password?" / "Senha?" | Lili: "Password?" | coral de "pleeease" em bipes | — |
-| 60,0–63,0 | close extremo | O Pudim chega e morde o cabo da Lili. A tela dela apaga | Pudim `FELIZ` | — | — | "crunch" (o mesmo do começo) | o problema volta pior |
-| 63,0–65,0 | close | Lili, pela primeira vez na vida, fica brava. **Corte seco** | `NEUTRO→SUSPEITA→BRAVO` | — | — | silêncio | troca de rosto + emenda com o gancho (o mesmo "crunch") |
+| 0,0–1,5 | close extremo, de baixo | Snuffles mastiga o cabo do roteador; a luz do roteador fica vermelha | Snuffles `FELIZ` | título no topo | — | "crunch" + nota grave; **a trilha para** | gancho com o culpado |
+| 1,5–4,0 | médio → close | Zuko no videogame a 1 ponto de ganhar; a tela congela em "Reconnecting…" | `ÉPICO→CHOQUE` | "NOOO!" | Zuko: "NOOO!" [grito] | "erro" do jogo | reação 1 |
+| 4,0–7,0 | aberto | Vexa de pé na cama, celular erguido até o teto, procurando sinal | `NEUTRO→CHOQUE` | "…" | Vexa: "..." (3 bipes retos) | vento | reação 2 (o silêncio dela é a piada) |
+| 7,0–10,0 | médio | Pip com o tablet parado; as lágrimas viram cascata e alagam o tapete | `CHORO` | "WAAAH!" | Pip: "WAAAH!" [grito] | cachoeira | reação 3, exagero |
+| 10,0–13,5 | médio | Bubba no sofá; a TV congela no gol; ele bate em cima da TV, e ela cai para trás | `BRAVO→DERROTA` | "Not the final!" / "Na final não!" | Bubba: "Not the final!" | "tum" abafado | reação 4 |
+| 13,5–17,0 | close | Ruby na cozinha, receita parada no tablet, bolo no forno; olha para a câmera | `SUSPEITA` | "Who did this?" / "Quem foi?" | Ruby: "Who did this?" | tique-taque | reação 5 |
+| 17,0–21,0 | aberto, câmera girando | A família na sala; cada um aponta para o outro, em roda; Pip aponta para o Zuko | todos `SUSPEITA`; Pip `FELIZ` | — | 5 bipes curtos cruzados | trilha volta, nervosa | escada começa |
+| 21,0–24,0 | close | Zuko tem uma ideia | `PLANO` | "I'll fix it!" / "Eu resolvo!" | Zuko: "I'll fix it!" | "plim" | — |
+| 24,0–29,0 | médio, de lado | **Tentativa 1:** Bubba faz uma antena de papel-alumínio na cabeça e dança; aparece 1 barrinha de sinal e some | `FELIZ→DERROTA` | 📶 1 barrinha | Bubba: "Yes! YES!… no." | "bip" do sinal | degrau 1 |
+| 29,0–33,0 | aberto | **Tentativa 2:** Vexa prende o celular na ponta de um cabo de vassoura e anda pela casa; ao fundo, o Snuffles passa com a ponta do cabo na boca (ninguém vê) | Vexa `NEUTRO` | — | — | passos do Snuffles | degrau 2 + ironia (quem assiste vê) |
+| 33,0–36,0 | médio | **Tentativa 3:** Pip faz "mágica" com uma colher; uma lâmpada estoura em confete | `ÉPICO→CHOQUE` | "Abracadabra!" | Pip: "Abracadabra!" | estalo + confete | degrau 3, o mais absurdo |
+| 36,0–40,0 | close → "mundo da imaginação" | Vô Jet: "In my time…"; tela em sépia: o jovem Jet leva cartas montado num pombo gigante | Jet `ÉPICO`; crianças `DERROTA` | "In my time…" / "No meu tempo…" | Jet: "In my time... no internet!" | coral épico curto | **troca de cor** |
+| 40,0–43,0 | câmera lenta | Ruby lança o **chinelo voador**: ele passa rente a todos, faz a curva no corredor… | Ruby `BRAVO` | — | Ruby: "ENOUGH!" [brava] | "vuuush" em câmera lenta | virada |
+| 43,0–46,0 | close | …e para na frente do Snuffles, que está com o cabo na boca | todos `CHOQUE`; Snuffles `FELIZ` | — | Snuffles: "uóf" | trilha para; 1 nota | revelação |
+| 46,0–52,0 | aberto, câmera alta | Perseguição em volta do sofá, como desenho clássico (3 voltas, cada uma mais rápida) | todos `BRAVO`; Snuffles `FELIZ` | — | bipes misturados | trilha acelerada | pico de ação |
+| 52,0–56,0 | travelling até a poltrona | A família para: a Vó Tiny tricota e joga online no notebook; na tela, "VICTORY"; o roteador dela está escondido na cesta de tricô | Tiny `NEUTRO`; família `CHOQUE` | "VICTORY" | Tiny: "Gg." | fanfarra do jogo | **reversão:** a mais calma tem internet |
+| 56,0–60,0 | close | Tiny vira a tela: "Password: ******". A família implora de joelhos, ao mesmo tempo | família `CHORO` | "Password?" / "Senha?" | Tiny: "Password?" | coral de "pleeease" em bipes | — |
+| 60,0–63,0 | close extremo | O Snuffles chega e morde o cabo da Tiny. A tela dela apaga | Snuffles `FELIZ` | — | — | "crunch" (o mesmo do começo) | o problema volta pior |
+| 63,0–65,0 | close | Tiny, pela primeira vez na vida, fica brava. **Corte seco** | `NEUTRO→SUSPEITA→BRAVO` | — | — | silêncio | troca de rosto + emenda com o gancho (o mesmo "crunch") |
 
 ### EP002 — "The last slice of pizza be like:" / "A última fatia de pizza:"
 
@@ -194,30 +194,30 @@ Uma linha por cena, nesta tabela (cena com mais de 4 s vira 2 ou 3 planos na hor
   @Mashles27 (briga de irmãos, troca de rosto no fim).
 - **Situação universal:** dois irmãos e uma fatia de pizza.
 - **Impacto:** (1) a fatia sob um "raio de luz" divino; (2) a luta de anime **imaginária**, que sobe 3 degraus; (3) a mãe
-  acaba com tudo e manda dividir; (4) a Zuzu e o Pudim comem as duas metades; (5) a caixa tem mais uma fatia.
-- **Elenco:** Pipo, Kika, Duda, Beto, Bea, Zuzu, Pudim, Vô Tito (ponta). **Cenários:** cozinha + mundo da imaginação.
+  acaba com tudo e manda dividir; (4) a Pip e o Snuffles comem as duas metades; (5) a caixa tem mais uma fatia.
+- **Elenco:** Zuko, Vexa, Rocket, Bubba, Ruby, Pip, Snuffles, Vô Jet (ponta). **Cenários:** cozinha + mundo da imaginação.
 - **Duração:** 1:08 (corte curto: 0–6 s + 14–20 s + 44–48 s + 54–68 s ≈ 24 s).
 - **Trilha:** começa com um coral sintetizado "aaah"; vira batida de luta (140 BPM) no mundo da imaginação; para no chinelo.
 
 | Tempo | Plano | Quem e o quê | Rosto | Texto na tela | Bipes | Som | Impacto |
 |---|---|---|---|---|---|---|---|
 | 0,0–1,5 | close extremo | A última fatia no prato, o queijo esticando, um raio de luz vindo de cima | — | título no topo | — | coral "aaah" | gancho |
-| 1,5–4,0 | médio, dividido em dois | As mãos do Pipo e da Kika se tocam em cima da fatia; o quadro congela | os dois `ÉPICO` | — | — | "tchin!" | conflito em 1 s |
+| 1,5–4,0 | médio, dividido em dois | As mãos do Zuko e da Vexa se tocam em cima da fatia; o quadro congela | os dois `ÉPICO` | — | — | "tchin!" | conflito em 1 s |
 | 4,0–6,0 | close nos olhos, um de cada lado | Duelo de faroeste: o vento leva os guardanapos, uma almôndega rola como planta seca | `SUSPEITA` | — | — | assobio de faroeste (nosso) | — |
-| 6,0–10,0 | aberto, **mundo da imaginação** | Pipo carrega o poder: aura verde, o pompom brilha, o chão racha em ladrilhos | `ÉPICO` | "MY slice!" / "MINHA fatia!" | Pipo: "MY slice!" [grito] | carga de energia | **troca de cor** + aposta 1 |
-| 10,0–14,0 | médio | Kika põe o fone: aura azul, o celular vira um escudo | `NEUTRO` | "No." / "Não." | Kika: "No." | grave de baixo | a resposta seca é a piada |
+| 6,0–10,0 | aberto, **mundo da imaginação** | Zuko carrega o poder: aura verde, o pompom brilha, o chão racha em ladrilhos | `ÉPICO` | "MY slice!" / "MINHA fatia!" | Zuko: "MY slice!" [grito] | carga de energia | **troca de cor** + aposta 1 |
+| 10,0–14,0 | médio | Vexa põe o fone: aura azul, o celular vira um escudo | `NEUTRO` | "No." / "Não." | Vexa: "No." | grave de baixo | a resposta seca é a piada |
 | 14,0–20,0 | câmera lenta | Os raios verde e azul se encontram no meio; a fatia flutua entre eles, e o queijo estica como uma corda | os dois `BRAVO` | — | — | "vuuum" crescendo | pico 1 |
-| 20,0–24,0 | contra-plongée | Pipo invoca um robô gigante feito de caixas de pizza | `PLANO→ÉPICO` | "PIZZA-BOT!" | Pipo: "PIZZA-BOT!" | passos de robô | aposta 2 |
-| 24,0–28,0 | médio | Kika tira uma selfie com flash; o robô fica cego e cai como dominó | `NEUTRO` | 📸 | — | flash + caixas caindo | a resposta mínima vence a máxima |
-| 28,0–33,0 | aberto, pela porta | Duda entra correndo pela porta com a mochila de foguete de papelão: "BORA!"; o foguete solta fumaça de confete e ele cai sentado no pufe | Duda `ÉPICO→DERROTA` | "BORA!" / "LET'S GO!" | Duda: "BORA!" [grito] | foguete falhando | alívio cômico |
-| 33,0–38,0 | câmera lenta | Beto acorda, vê a fatia e salta como goleiro; os dois irmãos fazem juntos um muro de almofadas; Beto dorme no ar | Beto `ÉPICO→DORMINDO` | "Zzz" | Beto: "Mine!… zzz" | "pof" de almofada | os rivais se unem por 1 s |
-| 38,0–44,0 | aberto, céu roxo | Os dois carregam o golpe final; a casa treme; a xícara do Vô Tito vibra (ele nem olha); contagem na tela | `ÉPICO` | "3… 2… 1…" | — | trilha no máximo | aposta 3 |
-| 44,0–48,0 | câmera lenta → corte | O **chinelo voador** da Bea atravessa os raios; tudo volta à cozinha de verdade (cor normal); os dois parados de braços para cima | Bea `BRAVO`; os dois `CHOQUE` | "SHARE IT!" / "DIVIDE!" | Bea: "SHARE IT!" [brava] | **trilha para** | virada |
-| 48,0–54,0 | close de cima | Kika mede a fatia com a régua do celular; Pipo corta; duas metades perfeitas; aperto de mão | `FELIZ` | "50% / 50%" | Pipo: "Deal." · Kika: "Deal." | "plim" | falsa paz |
+| 20,0–24,0 | contra-plongée | Zuko invoca um robô gigante feito de caixas de pizza | `PLANO→ÉPICO` | "PIZZA-BOT!" | Zuko: "PIZZA-BOT!" | passos de robô | aposta 2 |
+| 24,0–28,0 | médio | Vexa tira uma selfie com flash; o robô fica cego e cai como dominó | `NEUTRO` | 📸 | — | flash + caixas caindo | a resposta mínima vence a máxima |
+| 28,0–33,0 | aberto, pela porta | Rocket entra correndo pela porta com a mochila de foguete de papelão: "BORA!"; o foguete solta fumaça de confete e ele cai sentado no pufe | Rocket `ÉPICO→DERROTA` | "BORA!" / "LET'S GO!" | Rocket: "BORA!" [grito] | foguete falhando | alívio cômico |
+| 33,0–38,0 | câmera lenta | Bubba acorda, vê a fatia e salta como goleiro; os dois irmãos fazem juntos um muro de almofadas; Bubba dorme no ar | Bubba `ÉPICO→DORMINDO` | "Zzz" | Bubba: "Mine!… zzz" | "pof" de almofada | os rivais se unem por 1 s |
+| 38,0–44,0 | aberto, céu roxo | Os dois carregam o golpe final; a casa treme; a xícara do Vô Jet vibra (ele nem olha); contagem na tela | `ÉPICO` | "3… 2… 1…" | — | trilha no máximo | aposta 3 |
+| 44,0–48,0 | câmera lenta → corte | O **chinelo voador** da Ruby atravessa os raios; tudo volta à cozinha de verdade (cor normal); os dois parados de braços para cima | Ruby `BRAVO`; os dois `CHOQUE` | "SHARE IT!" / "DIVIDE!" | Ruby: "SHARE IT!" [brava] | **trilha para** | virada |
+| 48,0–54,0 | close de cima | Vexa mede a fatia com a régua do celular; Zuko corta; duas metades perfeitas; aperto de mão | `FELIZ` | "50% / 50%" | Zuko: "Deal." · Vexa: "Deal." | "plim" | falsa paz |
 | 54,0–58,0 | médio | Os dois viram de costas para pegar guardanapo; uma manga de capa roxa leva uma metade; um focinho leva a outra | — | — | — | dois "nhac" | quem assiste vê antes |
-| 58,0–63,0 | aberto | No sofá, Zuzu e o Pudim dividem a pizza; Zuzu sorri e aponta para o Pudim | Zuzu `FELIZ`; Pudim `FELIZ` | — | Zuzu: "He did it!" / "Foi ele!" | — | **reversão:** os menores ganham |
-| 63,0–66,0 | close dos dois | Pipo e Kika, juntos, trocam de rosto 3 vezes | `CHOQUE→CHORO→BRAVO` | — | — | 3 "tum" no ritmo | troca de rosto |
-| 66,0–68,0 | close extremo | Zuzu abre a caixa: tem **mais uma fatia**. As duas mãos avançam. **Corte seco** | — | — | — | coral "aaah" (o mesmo do começo) | emenda com o gancho |
+| 58,0–63,0 | aberto | No sofá, Pip e o Snuffles dividem a pizza; Pip sorri e aponta para o Snuffles | Pip `FELIZ`; Snuffles `FELIZ` | — | Pip: "He did it!" / "Foi ele!" | — | **reversão:** os menores ganham |
+| 63,0–66,0 | close dos dois | Zuko e Vexa, juntos, trocam de rosto 3 vezes | `CHOQUE→CHORO→BRAVO` | — | — | 3 "tum" no ritmo | troca de rosto |
+| 66,0–68,0 | close extremo | Pip abre a caixa: tem **mais uma fatia**. As duas mãos avançam. **Corte seco** | — | — | — | coral "aaah" (o mesmo do começo) | emenda com o gancho |
 
 ### EP003 — "Grandpa's stories be like:" / "As histórias do vô:"
 
@@ -225,31 +225,31 @@ Uma linha por cena, nesta tabela (cena com mais de 4 s vira 2 ou 3 planos na hor
   @StreenMann (o exagero que cresce) e @Mashles27 (troca de cor para virar).
 - **Situação universal:** o avô que conta vantagem.
 - **Impacto:** (1) começa "dentro" da história, num dragão, e corta para o sofá; (2) três histórias, cada uma mais
-  absurda; (3) a Vó Lili conta a versão real: o "dragão" era um ganso; (4) aparece um ganso de verdade.
-- **Elenco:** Vô Tito, Vó Lili, Pipo, Zuzu, Kika, Pudim, um ganso (figurante). **Cenários:** sala + mundo da imaginação
-  (sépia nas histórias do Tito, cores reais na da Lili).
+  absurda; (3) a Vó Tiny conta a versão real: o "dragão" era um ganso; (4) aparece um ganso de verdade.
+- **Elenco:** Vô Jet, Vó Tiny, Zuko, Pip, Vexa, Snuffles, um ganso (figurante). **Cenários:** sala + mundo da imaginação
+  (sépia nas histórias do Jet, cores reais na da Tiny).
 - **Duração:** 1:12 (corte curto: 0–6 s + 36–50 s + 56–62 s ≈ 26 s).
-- **Trilha:** orquestra épica sintetizada nas histórias do Tito; música calma de caixinha na versão da Lili; para no grasnido.
+- **Trilha:** orquestra épica sintetizada nas histórias do Jet; música calma de caixinha na versão da Tiny; para no grasnido.
 
 | Tempo | Plano | Quem e o quê | Rosto | Texto na tela | Bipes | Som | Impacto |
 |---|---|---|---|---|---|---|---|
-| 0,0–2,0 | aberto, céu, sépia | O jovem Tito em cima de um dragão, entre raios | `ÉPICO` | título no topo · "…and I defeated the dragon!" / "…e eu venci o dragão!" | Tito: "And I defeated the dragon!" | trovão + orquestra | gancho dentro da história |
-| 2,0–4,0 | médio, sala real | Corte: Tito no sofá, segurando uma almofada como espada | `ÉPICO` | — | — | a orquestra corta para um tique-taque | contraste |
-| 4,0–6,0 | 3 closes seguidos | Pipo `SUSPEITA` ("Really?"); Zuzu de olhos brilhando ("More!"); Kika filmando | — | "Really?" / "Sério?" · "More!" / "Mais!" | Pipo, Zuzu | "bip" da câmera | as 3 reações em 2 s |
-| 6,0–14,0 | aberto, sépia | **História 1:** o jovem Tito vai para a escola na neve; a estrada sobe para os dois lados ao mesmo tempo | `ÉPICO` | "30 km. Uphill. Both ways." / "30 km. Subida. Ida e volta." | Tito: "Thirty kilometers! Uphill!" | vento + passos | aposta 1 (piada de imagem) |
-| 14,0–15,0 | close, sala real | Lili tricota e levanta uma sobrancelha | `SUSPEITA` | — | — | 1 nota de caixinha | o padrão de "voltar à realidade" |
-| 15,0–22,0 | câmera lenta, sépia | **História 2:** Tito enfrenta um robô gigante com uma vassoura; o robô é um aspirador de pó | `ÉPICO` | "The Iron Monster!" / "O Monstro de Ferro!" | Tito: "The Iron Monster!" [grito] | aspirador gigante | aposta 2 |
-| 22,0–23,0 | close, sala real | Lili, de novo, a outra sobrancelha | `SUSPEITA` | — | — | a mesma nota, mais aguda | repetição que vira piada |
-| 23,0–30,0 | aberto, céu, sépia | **História 3:** um meteoro vem na direção da cidade; Tito rebate com um taco; o meteoro vira a Lua | `ÉPICO` | "…and that's why we have a Moon." / "…e por isso existe a Lua." | Tito: "And that's why we have a Moon!" | "tóim" + coral | aposta 3, a mais absurda |
-| 30,0–34,0 | médio, sala | As crianças de boca aberta; Pipo: "And grandma?"; Tito, nobre: "Grandma… waited for me." | crianças `CHOQUE`; Tito `FELIZ` | "And grandma?" / "E a vó?" | Pipo; Tito | — | preparação da virada |
-| 34,0–36,0 | close | Lili larga o tricô | `NEUTRO` | "My turn." / "Minha vez." | Lili: "My turn." | a trilha para | virada |
-| 36,0–42,0 | aberto, **cores reais** | **A versão da Lili:** a mesma cena do começo, mas o "dragão" é um ganso correndo atrás do jovem Tito, que grita | Tito jovem `CHORO` | "The real story" / "A história real" | Tito jovem: "AAAH!" [grito] | grasnido + caixinha de música | **troca de cor** + reversão |
-| 42,0–48,0 | médio | A jovem Lili aparece com um guarda-chuva, abre de uma vez; o ganso para, faz uma reverência e vai embora | jovem Lili `NEUTRO` | — | — | "flump" do guarda-chuva | a mais calma é a mais forte |
-| 48,0–50,0 | close, sala real | Tito vermelho | `DERROTA→CHOQUE` | — | — | — | — |
-| 50,0–56,0 | aproximação lenta | As crianças viram para o Tito; ele sua: "That… was a dragon goose." | `CHOQUE` | "It was a dragon goose." / "Era um ganso-dragão." | Tito: "It was a dragon goose!" | gotas de suor | a desculpa |
-| 56,0–62,0 | aberto | Um grasnido: um ganso de verdade na janela. Tito pula no colo da Lili, que o segura com um braço e continua tricotando com o outro | Tito `CHORO`; Lili `NEUTRO` | "HONK" | Tito: "IT'S HIM!" [grito] | grasnido alto | pico |
-| 62,0–68,0 | médio | O Pudim e o ganso se encaram… e dividem um biscoito. O Pudim leva o ganso para dentro de casa | Pudim `FELIZ` | — | Pudim: "uóf" | caixinha de música | reversão final: o pet resolve |
-| 68,0–72,0 | close baixo | Tito, escondido atrás do sofá, só com os óculos de aviador aparecendo, sussurra: "And that's how I defeated… the second dragon."; o celular da Kika mostra "Posted ✔". **Corte seco** | `ÉPICO` | "…the second dragon." / "…o segundo dragão." | Tito: "...the second dragon." [sussurro] | 1 trovão (o mesmo do começo) | emenda com o gancho |
+| 0,0–2,0 | aberto, céu, sépia | O jovem Jet em cima de um dragão, entre raios | `ÉPICO` | título no topo · "…and I defeated the dragon!" / "…e eu venci o dragão!" | Jet: "And I defeated the dragon!" | trovão + orquestra | gancho dentro da história |
+| 2,0–4,0 | médio, sala real | Corte: Jet no sofá, segurando uma almofada como espada | `ÉPICO` | — | — | a orquestra corta para um tique-taque | contraste |
+| 4,0–6,0 | 3 closes seguidos | Zuko `SUSPEITA` ("Really?"); Pip de olhos brilhando ("More!"); Vexa filmando | — | "Really?" / "Sério?" · "More!" / "Mais!" | Zuko, Pip | "bip" da câmera | as 3 reações em 2 s |
+| 6,0–14,0 | aberto, sépia | **História 1:** o jovem Jet vai para a escola na neve; a estrada sobe para os dois lados ao mesmo tempo | `ÉPICO` | "30 km. Uphill. Both ways." / "30 km. Subida. Ida e volta." | Jet: "Thirty kilometers! Uphill!" | vento + passos | aposta 1 (piada de imagem) |
+| 14,0–15,0 | close, sala real | Tiny tricota e levanta uma sobrancelha | `SUSPEITA` | — | — | 1 nota de caixinha | o padrão de "voltar à realidade" |
+| 15,0–22,0 | câmera lenta, sépia | **História 2:** Jet enfrenta um robô gigante com uma vassoura; o robô é um aspirador de pó | `ÉPICO` | "The Iron Monster!" / "O Monstro de Ferro!" | Jet: "The Iron Monster!" [grito] | aspirador gigante | aposta 2 |
+| 22,0–23,0 | close, sala real | Tiny, de novo, a outra sobrancelha | `SUSPEITA` | — | — | a mesma nota, mais aguda | repetição que vira piada |
+| 23,0–30,0 | aberto, céu, sépia | **História 3:** um meteoro vem na direção da cidade; Jet rebate com um taco; o meteoro vira a Lua | `ÉPICO` | "…and that's why we have a Moon." / "…e por isso existe a Lua." | Jet: "And that's why we have a Moon!" | "tóim" + coral | aposta 3, a mais absurda |
+| 30,0–34,0 | médio, sala | As crianças de boca aberta; Zuko: "And grandma?"; Jet, nobre: "Grandma… waited for me." | crianças `CHOQUE`; Jet `FELIZ` | "And grandma?" / "E a vó?" | Zuko; Jet | — | preparação da virada |
+| 34,0–36,0 | close | Tiny larga o tricô | `NEUTRO` | "My turn." / "Minha vez." | Tiny: "My turn." | a trilha para | virada |
+| 36,0–42,0 | aberto, **cores reais** | **A versão da Tiny:** a mesma cena do começo, mas o "dragão" é um ganso correndo atrás do jovem Jet, que grita | Jet jovem `CHORO` | "The real story" / "A história real" | Jet jovem: "AAAH!" [grito] | grasnido + caixinha de música | **troca de cor** + reversão |
+| 42,0–48,0 | médio | A jovem Tiny aparece com um guarda-chuva, abre de uma vez; o ganso para, faz uma reverência e vai embora | jovem Tiny `NEUTRO` | — | — | "flump" do guarda-chuva | a mais calma é a mais forte |
+| 48,0–50,0 | close, sala real | Jet vermelho | `DERROTA→CHOQUE` | — | — | — | — |
+| 50,0–56,0 | aproximação lenta | As crianças viram para o Jet; ele sua: "That… was a dragon goose." | `CHOQUE` | "It was a dragon goose." / "Era um ganso-dragão." | Jet: "It was a dragon goose!" | gotas de suor | a desculpa |
+| 56,0–62,0 | aberto | Um grasnido: um ganso de verdade na janela. Jet pula no colo da Tiny, que o segura com um braço e continua tricotando com o outro | Jet `CHORO`; Tiny `NEUTRO` | "HONK" | Jet: "IT'S HIM!" [grito] | grasnido alto | pico |
+| 62,0–68,0 | médio | O Snuffles e o ganso se encaram… e dividem um biscoito. O Snuffles leva o ganso para dentro de casa | Snuffles `FELIZ` | — | Snuffles: "uóf" | caixinha de música | reversão final: o pet resolve |
+| 68,0–72,0 | close baixo | Jet, escondido atrás do sofá, só com os óculos de aviador aparecendo, sussurra: "And that's how I defeated… the second dragon."; o celular da Vexa mostra "Posted ✔". **Corte seco** | `ÉPICO` | "…the second dragon." / "…o segundo dragão." | Jet: "...the second dragon." [sussurro] | 1 trovão (o mesmo do começo) | emenda com o gancho |
 
 ---
 

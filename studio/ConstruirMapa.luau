@@ -20,7 +20,7 @@
 --          atributo "Loja" (o que buscar na Toolbox) e "Tipo" (o nome da pasta em BloxAnimator_Modelos).
 --     Cada modelo é limpo antes de entrar: sem scripts, sons, luzes ou peças que mexem; tudo ancorado; sem neon.
 --     O modelo é aumentado ou encolhido, sem deformar, até caber na caixa do seu lugar.
---   * Bairro: casa dos Tuti com 2 andares, quintal, rua com postes, árvores e carros, prédios ao longe.
+--   * Bairro: casa dos Blitz com 2 andares, quintal, rua com postes, árvores e carros, prédios ao longe.
 --   * Escola: sala de aula com lousa, corredor, refeitório e pátio.
 --   * Mundo da imaginação: ilha flutuante com árvores, pedras, flores, tochas e poço.
 --   * Estúdio de fundo infinito (fundo curvo, sem canto), para closes e reações.
@@ -67,12 +67,14 @@ local function rgb(r, g, b)
 end
 
 local COR = {
-	fachada = rgb(236, 214, 180),
-	sala = rgb(240, 226, 200),
+	-- A fachada também é o lado de dentro das paredes de fora: a sala usa a mesma cor para não ficar com duas paredes
+	-- de tons diferentes no mesmo plano.
+	fachada = rgb(242, 232, 214),
+	sala = rgb(242, 232, 214),
 	cozinha = rgb(205, 232, 215),
 	hall = rgb(228, 220, 238),
-	quartoPipo = rgb(215, 235, 190),
-	quartoKika = rgb(190, 215, 225),
+	quartoZuko = rgb(215, 235, 190),
+	quartoVexa = rgb(190, 215, 225),
 	piso_madeira = rgb(160, 118, 84),
 	piso_cozinha = rgb(228, 228, 222),
 	carpete = rgb(176, 196, 214),
@@ -166,6 +168,7 @@ local OBJETOS = {
 
 	-- Sem modelo da conta Roblox conferido: escolha na Toolbox e guarde em ServerStorage.BloxAnimator_Modelos.<Tipo>.
 	Sofa = { loja = "sofa", procura = { "sofa", "couch" } },
+	Poltrona = { loja = "armchair", procura = { "armchair" } },
 	TV = { loja = "tv stand", procura = { "tv", "television", "tvstand" } },
 	Tapete = { loja = "rug", procura = { "rug" } },
 	Roteador = { loja = "router", procura = { "router" } },
@@ -316,6 +319,8 @@ end
 local function luz(pai, nome, O, pos, cor, brilho, alcance)
 	local disco = cilindro(pai, nome .. "_Luminaria", O, pos + Vector3.new(0, 0.15, 0), 0.3, 2.2, rgb(250, 248, 242), MAT.SmoothPlastic)
 	semToque(disco)
+	-- Sem sombra: a luminária fica entre a luz e o teto, e a sombra dela deixava o teto cinza-escuro.
+	disco.CastShadow = false
 	return lampada(pai, nome, O, pos - Vector3.new(0, 0.6, 0), cor or rgb(255, 226, 190), brilho or 1.2, alcance or 22, "Casa")
 end
 
@@ -336,20 +341,583 @@ end
 
 -- Lugar de um objeto: caixa azul do tamanho que o objeto vai ocupar, apoiada no chão (o centro fica metade da altura
 -- acima do piso). A frente do objeto olha para o -Z da caixa; "giro" em graus vira a caixa.
+-- Para onde um móvel olha. A frente de um móvel é o seu -Z local (como o LookVector do Roblox).
+local GIRO = { ["-z"] = 0, ["+z"] = 180, ["+x"] = -90, ["-x"] = 90 }
+
+-- giro: graus, ou a frente ("-z", "+z", "-x", "+x"). Com a frente, o tamanho é medido no próprio móvel (x = largura,
+-- z = fundo) e o modelo nunca é virado sozinho: fica olhando para onde foi pedido.
 local function lugar(pai, nome, O, centro, tamanho, tipo, giro)
 	local def = OBJETOS[tipo]
 	assert(def, "Tipo de objeto desconhecido: " .. tostring(tipo))
-	local cf = CFrame.new(O + centro) * CFrame.Angles(0, math.rad(giro or 0), 0)
+	local frente = type(giro) == "string" and giro or nil
+	local graus = frente and assert(GIRO[frente], "Frente desconhecida: " .. frente) or giro or 0
+	local cf = CFrame.new(O + centro) * CFrame.Angles(0, math.rad(graus), 0)
 	local p = semToque(bloco("Lugar_" .. nome, tamanho, cf, COR.lugar, MAT.SmoothPlastic, pai))
 	p.Transparency = 0.7
 	p:SetAttribute("Tipo", tipo)
 	p:SetAttribute("Loja", def.loja)
+	if frente then
+		p:SetAttribute("Frente", frente)
+	end
 	return p
 end
 
 ---------------------------------------------------------------------------
--- Bairro: casa dos Tuti, quintal e rua
+-- Móveis e enfeites feitos de peças (não dependem da loja: ficam sempre do tamanho e do lado certos)
 ---------------------------------------------------------------------------
+
+-- Começa um móvel em "pos" (no chão), olhando para "frente". Devolve o Model e funções para pôr peças em medidas
+-- locais: x de um lado ao outro, y para cima a partir do chão, z para trás (o -z é a frente do móvel).
+-- Móvel de parede: "pos" fica na face de dentro da parede e o móvel ocupa z de -fundo até 0.
+local function movel(pai, nome, O, pos, frente)
+	local m = Instance.new("Model")
+	m.Name = nome
+	m.Parent = pai
+	local base = CFrame.new(O + pos) * CFrame.Angles(0, math.rad(GIRO[frente] or 0), 0)
+	local function p(nomeP, x0, x1, y0, y1, z0, z1, cor, material)
+		local tam = Vector3.new(math.abs(x1 - x0), math.abs(y1 - y0), math.abs(z1 - z0))
+		return bloco(nomeP, tam, base * CFrame.new((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), cor, material, m)
+	end
+	-- Cilindro em pé (eixo y), deitado de frente (eixo z, deitado = true) ou deitado de lado (eixo x, deitado = "x").
+	local function cil(nomeP, x, y, z, comprimento, diametro, cor, material, deitado)
+		local giroCil = deitado == "x" and CFrame.new()
+			or deitado and CFrame.Angles(0, math.rad(90), 0)
+			or CFrame.Angles(0, 0, math.rad(90))
+		local c = bloco(nomeP, Vector3.new(comprimento, diametro, diametro), base * CFrame.new(x, y, z) * giroCil, cor, material, m)
+		c.Shape = Enum.PartType.Cylinder
+		return c
+	end
+	-- Ponto no mundo (relativo a O) para uma posição local: serve para pôr lâmpadas.
+	local function ponto(x, y, z)
+		return (base * CFrame.new(x, y, z)).Position - O
+	end
+	return m, p, cil, ponto
+end
+
+-- Peças pequenas não seguram ninguém nem fazem sombra pesada.
+local function leve(p)
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	return p
+end
+
+-- Bola de diâmetro "d" com o centro em "pos" (relativo a O).
+local function bola(pai, nome, O, pos, d, cor)
+	local b = leve(bloco(nome, Vector3.new(d, d, d), CFrame.new(O + pos), cor, MAT.SmoothPlastic, pai))
+	b.Shape = Enum.PartType.Ball
+	return b
+end
+
+local MADEIRA = rgb(176, 128, 88)
+local MADEIRA_ESCURA = rgb(118, 82, 58)
+local BRANCO_MOVEL = rgb(244, 240, 232)
+local METAL = rgb(150, 152, 158)
+local CORES_LIVRO = {
+	rgb(200, 72, 60),
+	rgb(64, 112, 190),
+	rgb(238, 188, 70),
+	rgb(84, 160, 104),
+	rgb(236, 232, 220),
+	rgb(150, 92, 170),
+	rgb(238, 132, 64),
+	rgb(70, 150, 160),
+}
+
+-- Fileira de livros de pé entre x0 e x1, em cima de y, encostados em z = zFundo (fundo do móvel).
+local function livros(p, rnd, x0, x1, y, zFrente, zFundo, alturaMax)
+	local x = x0
+	while x < x1 - 0.2 do
+		local e = rnd:NextNumber(0.18, 0.32)
+		local h = math.min(alturaMax, rnd:NextNumber(0.85, 1.35))
+		leve(p("Livro", x, x + e, y, y + h, zFrente, zFundo, CORES_LIVRO[rnd:NextInteger(1, #CORES_LIVRO)], MAT.SmoothPlastic))
+		x += e + 0.03
+	end
+end
+
+-- Cortina de duas folhas com varão, por dentro de uma janela. "centro": meio da janela no meio da parede, na altura
+-- do chão do andar. frente: para dentro do cômodo. base/topo: altura do vão. ate: altura da barra (0.4 = até o chão).
+local function cortina(pai, O, centro, frente, largura, base, topo, ate, cor)
+	local _, p, cil = movel(pai, "Cortina", O, centro, frente)
+	local z = -1.4
+	leve(cil("Varao", 0, topo + 0.7, z, largura + 3.4, 0.16, rgb(96, 84, 72), MAT.Metal, "x"))
+	for _, ponta in ipairs({ -1, 1 }) do
+		leve(cil("Ponteira", ponta * (largura / 2 + 1.75), topo + 0.7, z, 0.25, 0.32, rgb(96, 84, 72), MAT.Metal, "x"))
+	end
+	for _, lado in ipairs({ -1, 1 }) do
+		for i = 0, 3 do
+			local xa = lado * (largura / 2 - 0.2 + i * 0.4)
+			local dz = (i % 2 == 0) and 0 or 0.14
+			local tom = (i % 2 == 0) and cor or cor:Lerp(Color3.new(0, 0, 0), 0.08)
+			local a, b = xa, xa + lado * 0.46
+			leve(p("Pano", math.min(a, b), math.max(a, b), ate, topo + 0.6, z - 0.12 + dz, z + 0.1 + dz, tom, MAT.Fabric))
+		end
+	end
+end
+
+-- Quadro de parede com um desenho simples (original, feito de peças). "pos": no meio do quadro, na face da parede.
+local function quadro(pai, O, pos, frente, largura, altura, estilo)
+	local _, p, cil = movel(pai, "Quadro", O, pos, frente)
+	local hw, hh = largura / 2, altura / 2
+	local moldura = estilo == "foto" and rgb(40, 40, 44) or rgb(196, 150, 96)
+	leve(p("Moldura", -hw, hw, -hh, hh, -0.22, 0, moldura, MAT.Wood))
+	local function tela(nome, x0, x1, y0, y1, cor, camada)
+		local c = camada or 0
+		return leve(p(nome, x0, x1, y0, y1, -0.25 - c * 0.02, -0.2, cor, MAT.SmoothPlastic))
+	end
+	local m = 0.3 -- largura da moldura
+	local x0, x1, y0, y1 = -hw + m, hw - m, -hh + m, hh - m
+	if estilo == "paisagem" then
+		tela("Ceu", x0, x1, y0, y1, rgb(150, 204, 236))
+		tela("Morro", x0, (x0 + x1) / 2 + 0.6, y0, y0 + (y1 - y0) * 0.42, rgb(98, 170, 96), 1)
+		tela("Morro", (x0 + x1) / 2 - 0.4, x1, y0, y0 + (y1 - y0) * 0.3, rgb(70, 140, 80), 2)
+		leve(cil("Sol", x1 - 0.8, y1 - 0.75, -0.3, 0.05, 0.9, rgb(255, 212, 80), MAT.SmoothPlastic, true))
+	elseif estilo == "flores" then
+		tela("Fundo", x0, x1, y0, y1, rgb(250, 236, 214))
+		tela("Vaso", -0.35, 0.35, y0 + 0.1, y0 + 0.9, rgb(70, 112, 170), 1)
+		for i, cor in ipairs({ rgb(232, 86, 96), rgb(250, 196, 70), rgb(160, 110, 200) }) do
+			local x = (i - 2) * 0.55
+			tela("Talo", x - 0.04, x + 0.04, y0 + 0.9, y1 - 0.6, rgb(80, 140, 80), 1)
+			leve(cil("Flor", x, y1 - 0.5 - (i % 2) * 0.2, -0.3, 0.05, 0.55, cor, MAT.SmoothPlastic, true))
+		end
+	elseif estilo == "foto" then
+		tela("Fundo", x0, x1, y0, y1, rgb(250, 248, 240))
+		local cores = { rgb(236, 170, 90), rgb(120, 170, 220), rgb(240, 140, 160) }
+		for i, cor in ipairs(cores) do
+			local x = x0 + (x1 - x0) * (i / 4)
+			leve(cil("Rosto", x, (y0 + y1) / 2 + 0.25, -0.3, 0.05, 0.45, rgb(250, 214, 170), MAT.SmoothPlastic, true))
+			tela("Corpo", x - 0.25, x + 0.25, y0 + 0.15, (y0 + y1) / 2, cor, 1)
+		end
+	else -- "abstrato"
+		tela("Fundo", x0, x1, y0, y1, rgb(244, 238, 226))
+		tela("Bloco", x0 + 0.2, (x0 + x1) / 2, (y0 + y1) / 2, y1 - 0.2, rgb(232, 110, 80), 1)
+		tela("Bloco", (x0 + x1) / 2 - 0.3, x1 - 0.2, y0 + 0.2, (y0 + y1) / 2 + 0.3, rgb(70, 130, 180), 2)
+		leve(cil("Circulo", x1 - 0.9, y1 - 0.8, -0.32, 0.05, 0.9, rgb(250, 200, 70), MAT.SmoothPlastic, true))
+	end
+end
+
+-- Relógio de parede redondo. "pos": centro, na face da parede.
+local function relogio(pai, O, pos, frente)
+	local _, p, cil = movel(pai, "Relogio", O, pos, frente)
+	leve(cil("Aro", 0, 0, -0.12, 0.24, 2, rgb(60, 60, 66), MAT.SmoothPlastic, true))
+	leve(cil("Mostrador", 0, 0, -0.26, 0.05, 1.7, rgb(250, 248, 240), MAT.SmoothPlastic, true))
+	leve(p("Ponteiro", -0.04, 0.04, 0, 0.6, -0.31, -0.28, rgb(40, 40, 44)))
+	leve(p("Ponteiro", 0, 0.45, -0.04, 0.04, -0.31, -0.28, rgb(40, 40, 44)))
+end
+
+-- Tapete retangular com barra, ou redondo. "pos": centro, na altura do piso.
+local function tapete(pai, O, pos, largura, fundo, cor, corBarra, redondo)
+	local _, p, cil = movel(pai, "Tapete", O, pos, "-z")
+	if redondo then
+		leve(cil("Tapete", 0, 0.03, 0, 0.06, largura, corBarra, MAT.Fabric))
+		leve(cil("Miolo", 0, 0.035, 0, 0.06, largura - 0.8, cor, MAT.Fabric))
+		return
+	end
+	leve(p("Tapete", -largura / 2, largura / 2, 0, 0.06, -fundo / 2, fundo / 2, corBarra, MAT.Fabric))
+	leve(p("Miolo", -largura / 2 + 0.45, largura / 2 - 0.45, 0.005, 0.07, -fundo / 2 + 0.45, fundo / 2 - 0.45, cor, MAT.Fabric))
+end
+
+-- Lâmpada pequena de móvel (abajur, luminária de chão): acende com as luzes da casa.
+local function lampadaMovel(pai, O, pontoMundo, alcance)
+	local l = lampada(pai, "Luz_Abajur", O, pontoMundo, rgb(255, 214, 160), 0.7, alcance or 10, "Casa")
+	l.PointLight.Shadows = false
+	return l
+end
+
+-- Abajur de mesa, de pé em "y" (tampo do móvel) na posição local x, z do móvel.
+local function abajur(pai, O, cil, ponto, x, y, z, corCupula)
+	leve(cil("Base", x, y + 0.08, z, 0.16, 0.6, rgb(220, 214, 200), MAT.SmoothPlastic))
+	leve(cil("Haste", x, y + 0.6, z, 1, 0.12, rgb(190, 170, 130), MAT.Metal))
+	local c = leve(cil("Cupula", x, y + 1.3, z, 0.75, 0.95, corCupula or rgb(250, 238, 214), MAT.Fabric))
+	c.CastShadow = false
+	lampadaMovel(pai, O, ponto(x, y + 1.25, z), 9)
+end
+
+local function criadoMudo(pai, O, pos, frente, corCupula)
+	local _, p, cil, ponto = movel(pai, "CriadoMudo", O, pos, frente)
+	p("Corpo", -0.9, 0.9, 0.2, 2, -1.6, 0, MADEIRA)
+	for _, x in ipairs({ -0.8, 0.8 }) do
+		p("Pe", x - 0.08, x + 0.08, 0, 0.2, -1.5, -1.34, MADEIRA_ESCURA)
+		p("Pe", x - 0.08, x + 0.08, 0, 0.2, -0.26, -0.1, MADEIRA_ESCURA)
+	end
+	p("Gaveta", -0.8, 0.8, 1.15, 1.9, -1.66, -1.6, MADEIRA:Lerp(Color3.new(1, 1, 1), 0.12))
+	p("Gaveta", -0.8, 0.8, 0.3, 1.05, -1.66, -1.6, MADEIRA:Lerp(Color3.new(1, 1, 1), 0.12))
+	leve(p("Puxador", -0.25, 0.25, 1.48, 1.56, -1.74, -1.66, METAL, MAT.Metal))
+	leve(p("Puxador", -0.25, 0.25, 0.64, 0.72, -1.74, -1.66, METAL, MAT.Metal))
+	abajur(pai, O, cil, ponto, 0.25, 2, -0.8, corCupula)
+end
+
+local function guardaRoupa(pai, O, pos, frente, largura, altura, cor)
+	local _, p = movel(pai, "GuardaRoupa", O, pos, frente)
+	local hw = largura / 2
+	p("Corpo", -hw, hw, 0.25, altura, -2.1, 0, cor)
+	p("Rodape", -hw + 0.1, hw - 0.1, 0, 0.25, -2, -0.1, MADEIRA_ESCURA)
+	p("Cornija", -hw - 0.1, hw + 0.1, altura, altura + 0.2, -2.25, 0, cor:Lerp(Color3.new(1, 1, 1), 0.2))
+	for _, lado in ipairs({ -1, 1 }) do
+		local a, b = lado * 0.04, lado * (hw - 0.08)
+		p("Porta", math.min(a, b), math.max(a, b), 0.35, altura - 0.12, -2.18, -2.1, cor:Lerp(Color3.new(1, 1, 1), 0.08))
+		leve(p("Puxador", lado * 0.25 - 0.05, lado * 0.25 + 0.05, altura * 0.42, altura * 0.42 + 1.2, -2.3, -2.18, METAL, MAT.Metal))
+	end
+end
+
+local function estante(pai, O, pos, frente, largura, altura, semente)
+	local _, p, cil = movel(pai, "Estante", O, pos, frente)
+	local hw, d = largura / 2, 1.5
+	local rnd = Random.new(semente or 1)
+	p("Lado", -hw, -hw + 0.22, 0, altura, -d, 0, MADEIRA)
+	p("Lado", hw - 0.22, hw, 0, altura, -d, 0, MADEIRA)
+	p("Fundo", -hw, hw, 0, altura, -0.1, 0, MADEIRA_ESCURA)
+	p("Topo", -hw, hw, altura - 0.2, altura, -d, 0, MADEIRA)
+	local passo = 1.65
+	local y = 0
+	while y + 0.2 < altura - 0.4 do
+		p("Prateleira", -hw + 0.22, hw - 0.22, y, y + 0.2, -d, -0.1, MADEIRA)
+		local fim = hw - 0.3
+		if rnd:NextNumber() < 0.45 then
+			-- um enfeite no fim da prateleira: um vasinho ou uma caixa
+			fim = hw - 1.3
+			if rnd:NextNumber() < 0.5 then
+				leve(cil("Vasinho", hw - 0.75, y + 0.45, -0.75, 0.5, 0.5, rgb(214, 120, 90), MAT.SmoothPlastic))
+				leve(p("Folhas", hw - 1.0, hw - 0.5, y + 0.7, y + 1.1, -1.0, -0.5, rgb(90, 160, 90), MAT.Grass))
+			else
+				leve(p("Caixa", hw - 1.15, hw - 0.35, y + 0.2, y + 0.75, -1.2, -0.3, rgb(120, 170, 200)))
+			end
+		end
+		livros(p, rnd, -hw + 0.3, fim, y + 0.2, -d + 0.15, -0.2, passo - 0.35)
+		y += passo
+	end
+end
+
+-- Móvel baixo de portas (rack de TV, aparador). Devolve a altura do tampo e as funções do móvel.
+local function aparador(pai, O, pos, frente, largura, altura, nome)
+	local m, p, cil, ponto = movel(pai, nome or "Aparador", O, pos, frente)
+	local hw, d = largura / 2, 1.8
+	p("Corpo", -hw, hw, 0.4, altura - 0.15, -d, 0, MADEIRA)
+	p("Tampo", -hw - 0.05, hw + 0.05, altura - 0.15, altura, -d - 0.05, 0, MADEIRA_ESCURA)
+	for _, x in ipairs({ -hw + 0.3, hw - 0.3 }) do
+		p("Pe", x - 0.1, x + 0.1, 0, 0.4, -d + 0.25, -d + 0.45, MADEIRA_ESCURA)
+		p("Pe", x - 0.1, x + 0.1, 0, 0.4, -0.45, -0.25, MADEIRA_ESCURA)
+	end
+	local n = math.max(2, math.floor(largura / 2.2 + 0.5))
+	local w = largura / n
+	for i = 0, n - 1 do
+		local x0 = -hw + i * w
+		p("Porta", x0 + 0.06, x0 + w - 0.06, 0.5, altura - 0.25, -d - 0.06, -d, BRANCO_MOVEL)
+		leve(p("Puxador", x0 + w / 2 - 0.3, x0 + w / 2 + 0.3, altura - 0.6, altura - 0.52, -d - 0.14, -d - 0.06, METAL, MAT.Metal))
+	end
+	return altura, p, cil, ponto, m
+end
+
+local function mesaDeCentro(pai, O, pos)
+	local m, p, cil, ponto = movel(pai, "MesaDeCentro", O, pos, "-z")
+	p("Tampo", -2.3, 2.3, 1.25, 1.45, -1.2, 1.2, MADEIRA_ESCURA)
+	p("Prateleira", -2.1, 2.1, 0.35, 0.5, -1.0, 1.0, MADEIRA)
+	for _, x in ipairs({ -2.05, 2.05 }) do
+		for _, z in ipairs({ -0.95, 0.95 }) do
+			p("Pe", x - 0.12, x + 0.12, 0, 1.25, z - 0.12, z + 0.12, MADEIRA_ESCURA)
+		end
+	end
+	leve(p("Revista", -1.6, -0.5, 1.45, 1.52, -0.5, 0.3, rgb(230, 90, 80)))
+	leve(p("Revista", -1.5, -0.6, 1.52, 1.58, -0.4, 0.35, rgb(80, 140, 210)))
+	leve(cil("Caneca", 1.1, 1.75, 0.2, 0.6, 0.45, rgb(250, 250, 246), MAT.SmoothPlastic))
+	leve(cil("Fruteira", 0.2, 1.55, -0.2, 0.2, 1.1, rgb(220, 214, 200), MAT.SmoothPlastic))
+	for i, cor in ipairs({ rgb(230, 70, 60), rgb(250, 200, 60), rgb(240, 140, 40) }) do
+		bola(m, "Fruta", O, ponto(0.2 + (i - 2) * 0.3, 1.82, -0.2 + (i % 2) * 0.15), 0.38, cor)
+	end
+end
+
+local function mesinhaRedonda(pai, O, pos)
+	local _, p, cil, ponto = movel(pai, "MesinhaLateral", O, pos, "-z")
+	cil("Tampo", 0, 2.1, 0, 0.15, 1.6, MADEIRA_ESCURA, MAT.Wood)
+	cil("Haste", 0, 1.05, 0, 2, 0.2, MADEIRA_ESCURA, MAT.Wood)
+	cil("Base", 0, 0.05, 0, 0.1, 1, MADEIRA_ESCURA, MAT.Wood)
+	abajur(pai, O, cil, ponto, 0, 2.17, 0)
+end
+
+local function luminariaDeChao(pai, O, pos)
+	local _, _, cil, ponto = movel(pai, "LuminariaDeChao", O, pos, "-z")
+	leve(cil("Base", 0, 0.08, 0, 0.16, 1.1, rgb(50, 50, 54), MAT.Metal))
+	leve(cil("Haste", 0, 2.9, 0, 5.6, 0.14, rgb(50, 50, 54), MAT.Metal))
+	local c = leve(cil("Cupula", 0, 5.9, 0, 1.1, 1.5, rgb(250, 238, 214), MAT.Fabric))
+	c.CastShadow = false
+	lampadaMovel(pai, O, ponto(0, 5.8, 0), 14)
+end
+
+local function cadeira(pai, O, pos, frente, cor)
+	local _, p = movel(pai, "Cadeira", O, pos, frente)
+	p("Assento", -0.9, 0.9, 2.1, 2.35, -0.9, 0.9, cor)
+	p("Encosto", -0.9, 0.9, 2.35, 4.4, 0.7, 0.9, cor)
+	for _, x in ipairs({ -0.75, 0.75 }) do
+		for _, z in ipairs({ -0.75, 0.75 }) do
+			p("Pe", x - 0.08, x + 0.08, 0, 2.1, z - 0.08, z + 0.08, METAL, MAT.Metal)
+		end
+	end
+end
+
+-- Escrivaninha simples de parede, com livros e abajur.
+local function mesaDeEstudo(pai, O, pos, frente, largura, corTampo, semente)
+	local _, p, cil, ponto = movel(pai, "MesaDeEstudo", O, pos, frente)
+	local hw = largura / 2
+	p("Tampo", -hw, hw, 2.8, 3, -2.2, 0, corTampo)
+	p("Gaveteiro", hw - 1.4, hw - 0.1, 0, 2.8, -2.1, -0.1, BRANCO_MOVEL)
+	p("Gaveta", hw - 1.3, hw - 0.2, 1.5, 2.6, -2.16, -2.1, corTampo)
+	p("Gaveta", hw - 1.3, hw - 0.2, 0.2, 1.3, -2.16, -2.1, corTampo)
+	p("Pe", -hw + 0.1, -hw + 0.3, 0, 2.8, -2.1, -0.1, BRANCO_MOVEL)
+	livros(p, Random.new(semente or 3), -hw + 0.4, -hw + 1.6, 3, -0.9, -0.2, 1.2)
+	leve(p("Caderno", -0.4, 0.6, 3, 3.06, -1.6, -0.9, rgb(250, 250, 244)))
+	abajur(pai, O, cil, ponto, hw - 0.6, 3, -0.6, rgb(255, 220, 240))
+end
+
+-- Porta de verdade, aberta para dentro do cômodo (encostada de lado no vão, sem atrapalhar a passagem).
+-- dobradica: canto do vão no meio da parede, no chão. aoLongo: do canto da dobradiça para o outro lado do vão.
+-- abre: para dentro de qual cômodo ela gira.
+local function porta(pai, O, nome, dobradica, aoLongo, abre, largura, cor)
+	local m = Instance.new("Model")
+	m.Name = nome
+	m.Parent = pai
+	local w, h, e = largura - 0.2, 7.8, 0.22
+	local inicio = dobradica + abre * 0.75 + aoLongo * (e / 2 + 0.38)
+	local cf = CFrame.fromMatrix(O + inicio + abre * (w / 2) + Vector3.new(0, h / 2 + 0.05, 0), abre, Vector3.yAxis)
+	bloco("Folha", Vector3.new(w, h, e), cf, cor, MAT.SmoothPlastic, m)
+	local relevo = cor:Lerp(Color3.new(1, 1, 1), 0.12)
+	for _, lado in ipairs({ -1, 1 }) do
+		for _, faixa in ipairs({ { 0.5, 3.4 }, { 4.2, 7.3 } }) do
+			local ph = faixa[2] - faixa[1]
+			leve(bloco("Almofada", Vector3.new(w - 1, ph, 0.06), cf * CFrame.new(0, -h / 2 + faixa[1] + ph / 2, lado * (e / 2 + 0.03)), relevo, MAT.SmoothPlastic, m))
+		end
+		local mac = leve(bloco("Macaneta", Vector3.new(0.34, 0.34, 0.34), cf * CFrame.new(w / 2 - 0.45, -h / 2 + 3.7, lado * (e / 2 + 0.2)), rgb(200, 176, 110), MAT.Metal, m))
+		mac.Shape = Enum.PartType.Ball
+		leve(bloco("Espelho", Vector3.new(0.25, 0.7, 0.04), cf * CFrame.new(w / 2 - 0.45, -h / 2 + 3.6, lado * (e / 2 + 0.02)), rgb(200, 176, 110), MAT.Metal, m))
+	end
+	return m
+end
+
+-- Pufe redondo (bola afundada no chão).
+local function pufe(pai, O, pos, cor)
+	local b = bloco("Pufe", Vector3.new(2.8, 2.8, 2.8), CFrame.new(O + pos + Vector3.new(0, 0.75, 0)), cor, MAT.Fabric, pai)
+	b.Shape = Enum.PartType.Ball
+	return b
+end
+
+-- Bancada de cozinha encostada na parede: armário embaixo, tampo de pedra; pia opcional (com torneira).
+local function bancada(pai, O, pos, frente, largura, comPia)
+	local _, p, cil = movel(pai, comPia and "Pia" or "Bancada", O, pos, frente)
+	local hw, d, h = largura / 2, 2.6, 3.4
+	p("Base", -hw + 0.05, hw - 0.05, 0, 0.3, -d + 0.3, 0, rgb(70, 70, 74))
+	p("Corpo", -hw, hw, 0.3, h - 0.2, -d + 0.1, 0, BRANCO_MOVEL)
+	p("Tampo", -hw, hw, h - 0.2, h, -d - 0.08, 0, rgb(72, 74, 80), MAT.Marble)
+	local n = math.max(1, math.floor(largura / 1.9 + 0.5))
+	local w = largura / n
+	for i = 0, n - 1 do
+		local x0 = -hw + i * w
+		p("Porta", x0 + 0.05, x0 + w - 0.05, 0.4, h - 0.3, -d + 0.02, -d + 0.1, rgb(214, 228, 220))
+		leve(p("Puxador", x0 + w / 2 - 0.35, x0 + w / 2 + 0.35, h - 0.7, h - 0.62, -d - 0.04, -d + 0.02, METAL, MAT.Metal))
+	end
+	if comPia then
+		leve(p("Cuba", -1.2, 1.2, h, h + 0.04, -2.1, -0.6, rgb(170, 174, 180), MAT.Metal))
+		leve(p("Ralo", -0.15, 0.15, h + 0.04, h + 0.05, -1.5, -1.2, rgb(60, 60, 64), MAT.Metal))
+		leve(cil("Torneira", 0, h + 0.6, -0.35, 1.2, 0.16, METAL, MAT.Metal))
+		leve(p("Bico", -0.08, 0.08, h + 1.1, h + 1.25, -0.95, -0.35, METAL, MAT.Metal))
+	end
+	return p, cil, h
+end
+
+-- Armário alto de cozinha (preso na parede, em cima da bancada).
+local function armarioAlto(pai, O, pos, frente, largura)
+	local _, p = movel(pai, "ArmarioAlto", O, pos, frente)
+	local hw = largura / 2
+	p("Corpo", -hw, hw, 6.6, 9.6, -1.4, 0, BRANCO_MOVEL)
+	local n = math.max(1, math.floor(largura / 1.9 + 0.5))
+	local w = largura / n
+	for i = 0, n - 1 do
+		local x0 = -hw + i * w
+		p("Porta", x0 + 0.05, x0 + w - 0.05, 6.7, 9.5, -1.48, -1.4, rgb(214, 228, 220))
+		leve(p("Puxador", x0 + w / 2 - 0.35, x0 + w / 2 + 0.35, 6.85, 6.93, -1.56, -1.48, METAL, MAT.Metal))
+	end
+end
+
+local function geladeira(pai, O, pos, frente)
+	local _, p = movel(pai, "Geladeira", O, pos, frente)
+	local cor = rgb(222, 226, 230)
+	p("Corpo", -1.7, 1.7, 0.1, 7.6, -2.9, 0, cor)
+	p("PortaCima", -1.66, 1.66, 5.15, 7.55, -2.98, -2.9, cor:Lerp(Color3.new(1, 1, 1), 0.3))
+	p("PortaBaixo", -1.66, 1.66, 0.15, 5.05, -2.98, -2.9, cor:Lerp(Color3.new(1, 1, 1), 0.3))
+	leve(p("Puxador", 1.15, 1.3, 5.45, 6.9, -3.2, -2.98, METAL, MAT.Metal))
+	leve(p("Puxador", 1.15, 1.3, 2.8, 4.75, -3.2, -2.98, METAL, MAT.Metal))
+	-- desenho das crianças preso com ímãs
+	leve(p("Desenho", -1.2, 0, 3.1, 4.4, -3.01, -2.98, rgb(255, 252, 236)))
+	leve(p("Rabisco", -1.0, -0.3, 3.5, 3.6, -3.02, -3.01, rgb(230, 80, 80)))
+	leve(p("Rabisco", -0.8, -0.2, 3.85, 3.95, -3.02, -3.01, rgb(70, 130, 220)))
+	leve(p("Ima", -0.7, -0.5, 4.3, 4.5, -3.06, -3.0, rgb(250, 200, 60)))
+	leve(p("Ima", 0.3, 0.55, 6.4, 6.65, -3.06, -2.98, rgb(120, 200, 120)))
+end
+
+-- Coifa em cima do fogão, com a chaminé até o teto.
+local function coifa(pai, O, pos, frente, largura, teto)
+	local _, p = movel(pai, "Coifa", O, pos, frente)
+	p("Coifa", -largura / 2, largura / 2, 7, 7.6, -2.2, 0, rgb(186, 190, 196), MAT.Metal)
+	p("Chamine", -0.6, 0.6, 7.6, teto, -1.2, 0, rgb(186, 190, 196), MAT.Metal)
+end
+
+-- Banco de sapatos com cabideiro de parede (no hall).
+local function bancoECabides(pai, O, pos, frente)
+	local _, p, cil = movel(pai, "BancoECabides", O, pos, frente)
+	p("Banco", -1.8, 1.8, 1.6, 1.85, -1.4, 0, MADEIRA)
+	p("Prateleira", -1.7, 1.7, 0.4, 0.55, -1.3, 0, MADEIRA)
+	for _, x in ipairs({ -1.7, 1.7 }) do
+		p("Lado", x - 0.1, x + 0.1, 0, 1.6, -1.4, 0, MADEIRA_ESCURA)
+	end
+	for i, cor in ipairs({ rgb(230, 80, 70), rgb(70, 120, 200), rgb(250, 200, 70) }) do
+		local x = -1.2 + (i - 1) * 0.9
+		leve(p("Tenis", x - 0.3, x + 0.3, 0.55, 0.85, -1.1, -0.2, cor))
+	end
+	p("Tabua", -1.8, 1.8, 5.6, 6, -0.15, 0, MADEIRA_ESCURA)
+	for i, cor in ipairs({ rgb(200, 90, 70), rgb(90, 140, 190), rgb(240, 196, 80) }) do
+		local x = -1.2 + (i - 1) * 1.2
+		leve(cil("Gancho", x, 5.7, -0.35, 0.4, 0.14, METAL, MAT.Metal, true))
+		leve(p("Casaco", x - 0.45, x + 0.45, 3.4, 5.6, -0.6, -0.2, cor, MAT.Fabric))
+	end
+end
+
+-- Mancebo (cabideiro de pé) perto da porta de entrada.
+local function mancebo(pai, O, pos)
+	local _, p, cil = movel(pai, "Mancebo", O, pos, "-z")
+	leve(cil("Base", 0, 0.08, 0, 0.16, 1.4, MADEIRA_ESCURA, MAT.Wood))
+	cil("Haste", 0, 3.2, 0, 6.2, 0.24, MADEIRA_ESCURA, MAT.Wood)
+	leve(p("Casaco", -0.5, 0.5, 3.6, 5.9, -0.6, -0.15, rgb(196, 120, 80), MAT.Fabric))
+	leve(cil("Chapeu", 0.3, 6.3, 0.2, 0.35, 0.9, rgb(70, 90, 140), MAT.Fabric))
+end
+
+local function bauDeBrinquedos(pai, O, pos, frente)
+	local m, p, _, ponto = movel(pai, "BauDeBrinquedos", O, pos, frente)
+	p("Caixa", -1.5, 1.5, 0, 1.6, -1.6, 0, rgb(250, 196, 80))
+	p("Tampa", -1.55, 1.55, 1.6, 1.8, -1.65, 0.05, rgb(232, 96, 80))
+	leve(p("Estrela", -0.4, 0.4, 0.5, 1.2, -1.66, -1.6, rgb(70, 140, 220)))
+	bola(m, "Bola", O, ponto(2.2, 0.5, -1.2), 1, rgb(80, 180, 120))
+end
+
+local function microondas(p, x, y, z)
+	leve(p("Microondas", x - 1, x + 1, y, y + 1.2, z - 1.4, z, rgb(60, 62, 66), MAT.Metal))
+	leve(p("Visor", x - 0.8, x + 0.3, y + 0.2, y + 1, z - 1.43, z - 1.4, rgb(30, 30, 34), MAT.Glass))
+end
+
+---------------------------------------------------------------------------
+-- Bairro: casa dos Blitz, quintal e rua
+---------------------------------------------------------------------------
+
+-- Tudo o que é de peças dentro da casa: portas, cortinas, quadros, móveis de parede, luminárias e tapetes.
+-- Medidas na mesma conta da casa (W = 22, D = 16): faces de dentro das paredes em x = ±21.5 e z = ±15.5,
+-- paredes do meio em x = 2 e z = 0. As cortinas da sala vão até o chão; as dos quartos, até logo abaixo da janela.
+local function decorarCasa(casa, O, A2)
+	local d = pasta("Decoracao", casa)
+	local P2 = A2 + 0.2
+	local J0, J1 = JANELA[1], JANELA[2]
+	local X, Z = Vector3.xAxis, Vector3.zAxis
+
+	-- Portas de verdade, abertas para dentro (o vão continua livre para os atores passarem).
+	local portas = pasta("Portas", d)
+	local branca, madeira = rgb(250, 248, 242), rgb(150, 92, 62)
+	porta(portas, O, "Porta_Entrada", Vector3.new(-14, 0, 16), X, -Z, 4, madeira)
+	porta(portas, O, "Porta_SalaCozinha", Vector3.new(2, 0, -6), -Z, X, 4, branca)
+	porta(portas, O, "Porta_CozinhaHall", Vector3.new(12, 0, 0), -X, Z, 4, branca)
+	porta(portas, O, "Porta_Quintal", Vector3.new(18, 0, -16), -X, Z, 4, madeira)
+	porta(portas, O, "Porta_QuartoZuko", Vector3.new(2, P2, 8), -Z, X, 4, branca)
+	porta(portas, O, "Porta_QuartoVexa", Vector3.new(18, P2, 0), -X, -Z, 4, branca)
+
+	-- Cortinas.
+	local cortinas = pasta("Cortinas", d)
+	local corSala, corZuko, corVexa, corCozinha = rgb(200, 126, 98), rgb(110, 164, 206), rgb(238, 168, 198), rgb(250, 236, 196)
+	cortina(cortinas, O, Vector3.new(-18, 0, 16), "-z", 4, J0, J1, 0.4, corSala)
+	cortina(cortinas, O, Vector3.new(-4, 0, 16), "-z", 4, J0, J1, 0.4, corSala)
+	cortina(cortinas, O, Vector3.new(-22, 0, 0), "+x", 8, J0, J1, 0.4, corSala)
+	cortina(cortinas, O, Vector3.new(-15, 0, -16), "+z", 6, J0, J1, 0.4, corSala)
+	cortina(cortinas, O, Vector3.new(22, 0, -8), "-x", 4, J0, J1, J0 - 0.8, corCozinha)
+	cortina(cortinas, O, Vector3.new(-15, A2, 16), "-z", 6, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(-4, A2, 16), "-z", 4, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(-13, A2, -16), "+z", 6, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(-22, A2, 0), "+x", 8, J0, J1, J0 - 0.8, corZuko)
+	cortina(cortinas, O, Vector3.new(13, A2, -16), "+z", 6, J0, J1, J0 - 0.8, corVexa)
+	cortina(cortinas, O, Vector3.new(22, A2, -8), "-x", 4, J0, J1, J0 - 0.8, corVexa)
+
+	-- Sala: rack da TV, mesa de centro, mesinha com abajur, luminária de chão, estante, aparador, quadros e relógio.
+	local sala = pasta("Sala", d)
+	aparador(sala, O, Vector3.new(-5, 0, -15.5), "+z", 9, 2.1, "RackTV")
+	mesaDeCentro(sala, O, Vector3.new(-5, 0.2, -8.8))
+	mesinhaRedonda(sala, O, Vector3.new(0.65, 0, -2.6))
+	luminariaDeChao(sala, O, Vector3.new(-11.6, 0, -1.4))
+	estante(sala, O, Vector3.new(-21.5, 0, 10), "+x", 5, 7.5, 2)
+	do
+		local h, p, cil = aparador(sala, O, Vector3.new(1.5, 0, 12), "-x", 4, 2.8, "Aparador")
+		for i, cor in ipairs({ rgb(240, 150, 120), rgb(120, 180, 220) }) do
+			local x = -1.3 + (i - 1) * 0.9
+			leve(p("PortaRetrato", x - 0.35, x + 0.35, h, h + 0.9, -1.0, -0.88, rgb(40, 40, 44)))
+			leve(p("Foto", x - 0.25, x + 0.25, h + 0.1, h + 0.8, -1.02, -1.0, cor))
+		end
+		leve(cil("Vaso", 1, h + 0.5, -0.9, 1, 0.6, rgb(70, 120, 170), MAT.SmoothPlastic))
+		leve(p("Folhas", 0.6, 1.4, h + 1, h + 1.9, -1.3, -0.5, rgb(90, 160, 90), MAT.Grass))
+	end
+	quadro(sala, O, Vector3.new(1.5, 6.2, 12), "-x", 4, 2.6, "paisagem")
+	quadro(sala, O, Vector3.new(-21.5, 6.4, -8.8), "+x", 3.2, 2.4, "abstrato")
+	relogio(sala, O, Vector3.new(-5, 9.2, -15.5), "+z")
+	tapete(sala, O, Vector3.new(-12, 0, 14.3), 3, 1.6, rgb(150, 110, 80), rgb(110, 80, 60))
+	mancebo(sala, O, Vector3.new(-8.6, 0, 13.6))
+
+	-- Cozinha: bancada e pia no fundo, coifa no fogão, armário alto, bancada com micro-ondas, geladeira, relógio.
+	local cozinha = pasta("Cozinha", d)
+	do
+		local p, cil, h = bancada(cozinha, O, Vector3.new(4.25, 0, -15.5), "+z", 3.5, false)
+		leve(cil("Chaleira", 0.7, h + 0.45, -1.1, 0.9, 0.8, rgb(220, 84, 70), MAT.SmoothPlastic))
+		leve(p("TabuaDeCorte", -1.3, -0.2, h, h + 0.08, -2, -0.7, MADEIRA, MAT.Wood))
+		for i, cor in ipairs({ rgb(250, 240, 220), rgb(220, 190, 150), rgb(200, 90, 70) }) do
+			leve(cil("Pote", -1.2 + (i - 1) * 0.55, h + 0.35, -0.35, 0.7, 0.45, cor, MAT.Glass))
+		end
+	end
+	bancada(cozinha, O, Vector3.new(8, 0, -15.5), "+z", 4, true)
+	coifa(cozinha, O, Vector3.new(11.8, 0, -15.5), "+z", 3.8, A2 - 1)
+	armarioAlto(cozinha, O, Vector3.new(4.05, 0, -15.5), "+z", 3.1)
+	do
+		local p, _, h = bancada(cozinha, O, Vector3.new(21.5, 0, -13.5), "-x", 4, false)
+		microondas(p, 0, h, -0.1)
+	end
+	geladeira(cozinha, O, Vector3.new(21.5, 0, -2.2), "-x")
+	relogio(cozinha, O, Vector3.new(2.5, 7.5, -3), "+x")
+	quadro(cozinha, O, Vector3.new(16, 6, -0.5), "-z", 3, 2.2, "flores")
+
+	-- Hall: banco de sapatos com casacos, passadeira e foto da família.
+	local hall = pasta("Hall", d)
+	bancoECabides(hall, O, Vector3.new(21.5, 0, 5.5), "-x")
+	tapete(hall, O, Vector3.new(11, 0, 6.5), 10, 3, rgb(120, 150, 190), rgb(70, 90, 130))
+	quadro(hall, O, Vector3.new(17, 5.5, 0.5), "+z", 3, 2.2, "foto")
+	quadro(hall, O, Vector3.new(21.5, A2 + 6, 4), "-x", 3, 2.2, "paisagem")
+	tapete(hall, O, Vector3.new(12, P2, 5), 8, 3, rgb(214, 190, 150), rgb(160, 130, 100))
+
+	-- Quarto do Zuko e da Pip.
+	local qp = pasta("QuartoZukoPip", d)
+	criadoMudo(qp, O, Vector3.new(-21.5, P2, -6.5), "+x", rgb(200, 230, 250))
+	criadoMudo(qp, O, Vector3.new(-21.5, P2, 6.5), "+x", rgb(255, 220, 240))
+	guardaRoupa(qp, O, Vector3.new(1.5, P2, -6), "-x", 4, 7.5, rgb(150, 192, 222))
+	estante(qp, O, Vector3.new(1.5, P2, 12), "-x", 4, 6.5, 5)
+	cadeira(qp, O, Vector3.new(-4, P2, -11.1), "-z", rgb(230, 90, 70))
+	bauDeBrinquedos(qp, O, Vector3.new(-4, P2, 15.5), "-z")
+	pufe(qp, O, Vector3.new(-12.5, P2, 11.5), rgb(230, 96, 80))
+	pufe(qp, O, Vector3.new(-15, P2, 13.4), rgb(80, 140, 220))
+	tapete(qp, O, Vector3.new(-9, P2, 0), 9, 7, rgb(250, 210, 110), rgb(90, 160, 120))
+	quadro(qp, O, Vector3.new(-4, A2 + 7.2, -15.5), "+z", 3, 2, "abstrato")
+	quadro(qp, O, Vector3.new(-19.8, A2 + 6.5, -15.5), "+z", 2.4, 2, "paisagem")
+
+	-- Quarto da Vexa.
+	local qk = pasta("QuartoVexa", d)
+	criadoMudo(qk, O, Vector3.new(3.45, P2, -15.5), "+z", rgb(255, 210, 230))
+	guardaRoupa(qk, O, Vector3.new(10.5, P2, -0.5), "-z", 4, 7.5, rgb(240, 204, 222))
+	mesaDeEstudo(qk, O, Vector3.new(2.5, P2, -4.2), "+x", 4, rgb(250, 250, 250), 9)
+	cadeira(qk, O, Vector3.new(5.2, P2, -4.2), "-x", rgb(240, 150, 190))
+	estante(qk, O, Vector3.new(21.5, P2, -13.6), "-x", 3.6, 5, 11)
+	pufe(qk, O, Vector3.new(20, P2, -3), rgb(180, 140, 220))
+	tapete(qk, O, Vector3.new(13, P2, -7), 6, 6, rgb(250, 220, 236), rgb(200, 150, 200), true)
+	quadro(qk, O, Vector3.new(2.5, A2 + 7, -4.2), "+x", 3, 2, "flores")
+	quadro(qk, O, Vector3.new(21.5, A2 + 6.5, -3), "-x", 2.6, 2, "paisagem")
+	return d
+end
 
 local function construirCasa(pai, O, marcas, lugares)
 	local casa = pasta("Casa", pai)
@@ -368,8 +936,8 @@ local function construirCasa(pai, O, marcas, lugares)
 	caixa(laje, "Laje", O, -W, 4, A2 - 1, A2, 10, D, COR.laje, MAT.SmoothPlastic)
 	caixa(laje, "Laje", O, 20, W, A2 - 1, A2, 10, D, COR.laje, MAT.SmoothPlastic)
 	-- Pisos do 2º andar por cima da laje.
-	caixa(casa, "Piso_QuartoPipoZuzu", O, -W, 2, A2, A2 + 0.2, -D, D, COR.carpete, MAT.Fabric)
-	caixa(casa, "Piso_QuartoKika", O, 2, W, A2, A2 + 0.2, -D, 0, COR.piso_madeira, MAT.WoodPlanks)
+	caixa(casa, "Piso_QuartoZukoPip", O, -W, 2, A2, A2 + 0.2, -D, D, COR.carpete, MAT.Fabric)
+	caixa(casa, "Piso_QuartoVexa", O, 2, W, A2, A2 + 0.2, -D, 0, COR.piso_madeira, MAT.WoodPlanks)
 	caixa(casa, "Piso_HallCima", O, 2, W, A2, A2 + 0.2, 0, 10, COR.piso_madeira, MAT.WoodPlanks)
 
 	-- Escada: 16 degraus de 0,75 de altura, subindo no sentido +x.
@@ -436,9 +1004,9 @@ local function construirCasa(pai, O, marcas, lugares)
 	parede(paredes, "Sala_Cozinha", O, Vector2.new(2, -D), Vector2.new(2, 0), 0, A2, COR.sala, { vao(-D, -10, -6, PORTA) })
 	parede(paredes, "Sala_Hall", O, Vector2.new(2, 0), Vector2.new(2, D), 0, A2, COR.sala, { vao(0, 2, 8, { 0, 9 }) })
 	parede(paredes, "Cozinha_Hall", O, Vector2.new(2, 0), Vector2.new(W, 0), 0, A2, COR.cozinha, { vao(2, 8, 12, PORTA) })
-	-- 2º andar: quarto do Pipo e da Zuzu | hall (porta); quarto da Kika | hall (porta).
-	parede(paredes, "QuartoPipo_Hall", O, Vector2.new(2, -D), Vector2.new(2, D), A2, TOPO - A2, COR.quartoPipo, { vao(-D, 4, 8, PORTA) })
-	parede(paredes, "QuartoKika_Hall", O, Vector2.new(2, 0), Vector2.new(W, 0), A2, TOPO - A2, COR.quartoKika, { vao(2, 14, 18, PORTA) })
+	-- 2º andar: quarto do Zuko e da Pip | hall (porta); quarto da Vexa | hall (porta).
+	parede(paredes, "QuartoZuko_Hall", O, Vector2.new(2, -D), Vector2.new(2, D), A2, TOPO - A2, COR.quartoZuko, { vao(-D, 4, 8, PORTA) })
+	parede(paredes, "QuartoVexa_Hall", O, Vector2.new(2, 0), Vector2.new(W, 0), A2, TOPO - A2, COR.quartoVexa, { vao(2, 14, 18, PORTA) })
 
 	-- Entrada: degrau, marquise sobre a porta e arandela (acende à noite com os postes).
 	caixa(casa, "Degrau_Entrada", O, -15, -9, -1, 0.4, D + 0.5, D + 3, COR.calcada, MAT.Concrete)
@@ -450,45 +1018,147 @@ local function construirCasa(pai, O, marcas, lugares)
 	luz(luzes, "Luz_Sala", O, Vector3.new(-10, A2 - 1.2, 0))
 	luz(luzes, "Luz_Cozinha", O, Vector3.new(12, A2 - 1.2, -8), rgb(255, 240, 220))
 	luz(luzes, "Luz_Hall", O, Vector3.new(12, A2 - 1.2, 6))
-	luz(luzes, "Luz_QuartoPipoZuzu", O, Vector3.new(-10, TOPO - 0.4, 0))
-	luz(luzes, "Luz_QuartoKika", O, Vector3.new(12, TOPO - 0.4, -8))
+	luz(luzes, "Luz_QuartoZukoPip", O, Vector3.new(-10, TOPO - 0.4, 0))
+	luz(luzes, "Luz_QuartoVexa", O, Vector3.new(12, TOPO - 0.4, -8))
 	luz(luzes, "Luz_HallCima", O, Vector3.new(12, TOPO - 0.4, 4))
 
-	-- Objetos de dentro (a maioria sem modelo da conta Roblox: ficam como lugar até você escolher na Toolbox).
-	lugar(lugares, "Sofa", O, Vector3.new(-10, 1.75, 10), Vector3.new(10, 3.5, 4), "Sofa", 180)
-	lugar(lugares, "TV", O, Vector3.new(-10, 3, -14.5), Vector3.new(8, 6, 1.5), "TV")
-	lugar(lugares, "Tapete", O, Vector3.new(-10, 0.1, 0), Vector3.new(12, 0.2, 8), "Tapete")
-	lugar(lugares, "Roteador", O, Vector3.new(-20.5, 3.5, -10), Vector3.new(1, 1, 1.5), "Roteador")
-	lugar(lugares, "Vaso_Sala", O, Vector3.new(-19.5, 2.3, 13.5), Vector3.new(2.4, 4.6, 2.2), "Vaso")
-	lugar(lugares, "Geladeira", O, Vector3.new(20, 4.5, -14), Vector3.new(4, 9, 3.5), "Geladeira")
-	lugar(lugares, "Fogao", O, Vector3.new(14, 2, -14.5), Vector3.new(4, 4, 3), "Fogao")
-	lugar(lugares, "Mesa_Cozinha", O, Vector3.new(11, 1.75, -6), Vector3.new(8, 3.5, 5), "MesaJantar")
-	lugar(lugares, "Vaso_Hall", O, Vector3.new(20, 1.4, 2), Vector3.new(2, 2.8, 2), "Arbusto")
-	lugar(lugares, "Cama_Pipo", O, Vector3.new(-18, A2 + 1.4, -10), Vector3.new(5, 2.4, 8), "Cama")
-	lugar(lugares, "Cama_Zuzu", O, Vector3.new(-18, A2 + 1.4, 8), Vector3.new(5, 2.4, 8), "Cama")
-	lugar(lugares, "Escrivaninha_Pipo", O, Vector3.new(-4, A2 + 2, -14.5), Vector3.new(6, 4, 3), "Escrivaninha")
-	lugar(lugares, "Cama_Kika", O, Vector3.new(18, A2 + 1.4, -10), Vector3.new(5, 2.4, 8), "Cama")
-	lugar(lugares, "Caixa_Hall_1", O, Vector3.new(17, A2 + 1.3, 6), Vector3.new(2.2, 2.2, 2.2), "CaixaPapelao", 15)
-	lugar(lugares, "Caixa_Hall_2", O, Vector3.new(19.5, A2 + 1, 7.5), Vector3.new(1.6, 1.6, 1.6), "CaixaPapelao", -20)
+	-- Objetos da loja. A caixa de cada um tem a frente marcada ("-z", "+z", "-x", "+x"): o móvel olha para lá.
+	-- Faces de dentro das paredes: x = -21.5 e 21.5, z = -15.5 e 15.5; parede do meio em x = 2 e z = 0 (±0.5).
+	-- Caixas no tamanho de um R6 (5 studs de altura): sofá fundo o bastante, cama que cabe o corpo, mesa com cadeiras.
+	local P2 = A2 + 0.2 -- piso de cima (o carpete fica por cima da laje)
+	-- Sala: TV no rack da parede do fundo, sofá de frente para ela, poltrona de lado, a porta de entrada livre.
+	lugar(lugares, "TV", O, Vector3.new(-5, 2.1 + 2.5, -14.7), Vector3.new(7, 5, 1.2), "TV", "+z")
+	lugar(lugares, "Roteador", O, Vector3.new(-0.9, 2.1 + 0.5, -14.6), Vector3.new(1, 1, 1.5), "Roteador", "+z")
+	-- Tecido: os modelos da loja vêm cinza-escuro; cor viva lê melhor no celular (sofá azul-petróleo, poltrona mostarda).
+	lugar(lugares, "Sofa", O, Vector3.new(-5, 1.8, -2.6), Vector3.new(10, 3.6, 5.2), "Sofa", "-z")
+		:SetAttribute("Tecido", rgb(58, 128, 152))
+	lugar(lugares, "Poltrona", O, Vector3.new(-15.5, 2.15, -8.8), Vector3.new(5.3, 4.3, 3.7), "Poltrona", "+x")
+		:SetAttribute("Tecido", rgb(224, 164, 58))
+	lugar(lugares, "Tapete", O, Vector3.new(-5, 0.1, -8.8), Vector3.new(12, 0.2, 7.5), "Tapete", "-z")
+	lugar(lugares, "Vaso_Sala", O, Vector3.new(-20, 2.3, 14), Vector3.new(2.4, 4.6, 2.2), "Vaso")
+	-- Cozinha: pia e fogão na parede do fundo, mesa no meio, a geladeira (de peças) perto do hall.
+	lugar(lugares, "Fogao", O, Vector3.new(11.8, 1.95, -14.1), Vector3.new(3.6, 3.9, 2.8), "Fogao", "+z")
+	lugar(lugares, "Mesa_Cozinha", O, Vector3.new(11.5, 2.5, -6.6), Vector3.new(8, 5, 8), "MesaJantar", "-z")
+	lugar(lugares, "Vaso_Hall", O, Vector3.new(20, 1.4, 1.8), Vector3.new(2, 2.8, 2), "Arbusto")
+	-- Quarto do Zuko e da Pip: camas com a cabeceira na parede da esquerda, escrivaninha no fundo.
+	lugar(lugares, "Cama_Zuko", O, Vector3.new(-17.5, P2 + 1.75, -10), Vector3.new(5, 3.5, 8), "Cama", "+x")
+		:SetAttribute("Colcha", rgb(70, 130, 200))
+	lugar(lugares, "Cama_Pip", O, Vector3.new(-17.5, P2 + 1.75, 10), Vector3.new(5, 3.5, 8), "Cama", "+x")
+		:SetAttribute("Colcha", rgb(250, 190, 70))
+	lugar(lugares, "Escrivaninha_Zuko", O, Vector3.new(-4, P2 + 1.45, -13.75), Vector3.new(9.8, 2.9, 3.5), "Escrivaninha", "+z")
+	-- Quarto da Vexa: cama com a cabeceira na parede do fundo.
+	lugar(lugares, "Cama_Vexa", O, Vector3.new(6.6, P2 + 1.75, -11.5), Vector3.new(5, 3.5, 8), "Cama", "+z")
+		:SetAttribute("Colcha", rgb(236, 140, 186))
+	lugar(lugares, "Caixa_Hall_1", O, Vector3.new(17, P2 + 1.1, 6), Vector3.new(2.2, 2.2, 2.2), "CaixaPapelao", 15)
+	lugar(lugares, "Caixa_Hall_2", O, Vector3.new(19.5, P2 + 0.8, 7.5), Vector3.new(1.6, 1.6, 1.6), "CaixaPapelao", -20)
+
+	decorarCasa(casa, O, A2)
 
 	-- Marcas de ator.
-	ator(marcas, "Sala_Sofa", O, Vector3.new(-10, 0.1, 9), Vector3.new(-10, 0.1, -14))
-	ator(marcas, "Sala_TV", O, Vector3.new(-10, 0.1, -10), Vector3.new(-10, 0.1, 10))
-	ator(marcas, "Cozinha_Geladeira", O, Vector3.new(18, 0.1, -10), Vector3.new(18, 0.1, -16))
-	ator(marcas, "Cozinha_Mesa", O, Vector3.new(11, 0.1, -2.5), Vector3.new(11, 0.1, -6))
+	ator(marcas, "Sala_Sofa", O, Vector3.new(-5, 0.1, -2.9), Vector3.new(-5, 0.1, -14))
+	ator(marcas, "Sala_TV", O, Vector3.new(-10.8, 0.1, -13), Vector3.new(-5, 0.1, -3))
+	-- Entre a mesa de centro e a poltrona, olhando para o canto da TV (a mesma direção de quem vem correndo do sofá):
+	-- espaço para cair de cara sem bater em nada.
+	ator(marcas, "Sala_Tapete", O, Vector3.new(-9.8, 0.1, -8.4), Vector3.new(-13.1, 0.1, -12.15))
+	-- O Snuffles vira para a câmera no corte (Ator_Sala_TV_Heroi) e é visto de baixo, pelo lado da TV: quem cai no
+	-- tapete fica fora do quadro vertical.
+	ator(marcas, "Sala_TV_Heroi", O, Vector3.new(-10.8, 0.1, -13), Vector3.new(-6.3, 0.1, -13))
+	camera(marcas, "Sala_TV_DeBaixo", O, Vector3.new(-6.6, 0.9, -13.0), Vector3.new(-10.8, 1.9, -13), 60)
+	-- Do canto da TV olhando o sofá: quem corre do sofá para o tapete vem na direção da lente e cai perto dela.
+	camera(marcas, "Sala_Corrida", O, Vector3.new(-14.5, 4.0, -13.5), Vector3.new(-8, 1.0, -6), 60)
+	camera(marcas, "Porta_Close", O, Vector3.new(-9.6, 4.4, 7.4), Vector3.new(-12, 4.1, 12.5), 50)
+	ator(marcas, "Cozinha_Geladeira", O, Vector3.new(16.6, 0.1, -2.2), Vector3.new(21, 0.1, -2.2))
+	ator(marcas, "Cozinha_Mesa", O, Vector3.new(11.5, 0.1, -1.6), Vector3.new(11.5, 0.1, -6.6))
 	ator(marcas, "Hall_PeDaEscada", O, Vector3.new(4, 0.1, 13), Vector3.new(20, 0.1, 13))
-	ator(marcas, "Porta_Frente", O, Vector3.new(-12, 0.5, 18), Vector3.new(-12, 0.5, 10))
-	ator(marcas, "Quarto_Pipo", O, Vector3.new(-12, A2 + 0.3, -6), Vector3.new(-4, A2 + 0.3, -14))
-	ator(marcas, "Quarto_Kika", O, Vector3.new(14, A2 + 0.3, -6), Vector3.new(18, A2 + 0.3, -10))
+	ator(marcas, "Porta_Frente", O, Vector3.new(-12, 0.1, 12.5), Vector3.new(-5, 0.1, -3))
+	ator(marcas, "Quarto_Zuko", O, Vector3.new(-8, P2 + 0.1, -6), Vector3.new(-4, P2 + 0.1, -14))
+	ator(marcas, "Quarto_Vexa", O, Vector3.new(12, P2 + 0.1, -6), Vector3.new(6.6, P2 + 0.1, -11.5))
 
 	-- Marcas de câmera (enquadramento em pé; FOV conforme o plano).
 	camera(marcas, "Casa_Fachada", O, Vector3.new(-6, 7, 70), Vector3.new(-6, 10, 0), 60)
-	camera(marcas, "Sala_Aberto", O, Vector3.new(0, 9, 14), Vector3.new(-14, 3, -6), 70)
-	camera(marcas, "Sala_Sofa_Close", O, Vector3.new(-10, 5, 2), Vector3.new(-10, 4.5, 9), 50)
-	camera(marcas, "Cozinha_Aberto", O, Vector3.new(4, 9, -1.5), Vector3.new(18, 3, -12), 70)
+	-- Do canto da TV: pega o sofá de frente (rosto de quem senta), a poltrona e, no fundo, a porta de entrada.
+	camera(marcas, "Sala_Aberto", O, Vector3.new(-0.5, 8.5, -14), Vector3.new(-9, 2.5, 4), 70)
+	camera(marcas, "Sala_Sofa_Close", O, Vector3.new(-5, 5.2, -10), Vector3.new(-5, 4.2, -2.9), 50)
+	camera(marcas, "Cozinha_Aberto", O, Vector3.new(4, 9, -1.5), Vector3.new(16, 3, -13), 70)
 	camera(marcas, "Escada_DeBaixo", O, Vector3.new(4, 2, 13), Vector3.new(20, 12, 13), 60)
-	camera(marcas, "Quarto_Pipo_Aberto", O, Vector3.new(0, A2 + 9, 14), Vector3.new(-16, A2 + 2, -8), 70)
+	camera(marcas, "Quarto_Zuko_Aberto", O, Vector3.new(0.6, A2 + 9, 14.7), Vector3.new(-16, A2 + 2, -8), 70)
 	return casa
+end
+
+-- Árvore de desenho feita de peças: tronco e 3 copas redondas. "e" é a escala (1 = 10 studs de altura).
+local function arvoreDePecas(pai, O, pos, e, cor, sombra)
+	local m = Instance.new("Model")
+	m.Name = "Arvore"
+	local tronco = cilindro(m, "Tronco", O, pos + Vector3.new(0, 3 * e, 0), 6 * e, 1.3 * e, rgb(112, 82, 58), MAT.Wood)
+	semToque(tronco)
+	local copas = {
+		{ Vector3.new(0, 7.4, 0), 6.6 },
+		{ Vector3.new(1.9, 6.2, 1.1), 4.8 },
+		{ Vector3.new(-1.7, 6.5, -0.9), 5.2 },
+	}
+	for i, c in ipairs(copas) do
+		local tom = i == 1 and cor or cor:Lerp(rgb(60, 110, 50), 0.25)
+		bola(m, "Copa", O, pos + c[1] * e, c[2] * e, tom)
+	end
+	for _, p in ipairs(m:GetChildren()) do
+		p.CastShadow = sombra
+	end
+	m.Parent = pai
+	return m
+end
+
+-- Fundo do bairro: chão até o horizonte, morros em volta e árvores em fileiras. Substitui os prédios cinza, que
+-- apareciam pelas janelas da casa como caixas sem detalhe. Tudo de peças, sem loja; semente fixa (sai sempre igual).
+local function construirHorizonte(pai, O)
+	local fundo = pasta("Horizonte", pai)
+	local sorte = Random.new(11)
+	-- Chão grande, um pouco abaixo da grama do bairro (não pisca), até onde a névoa esconde a borda.
+	local chao = caixa(fundo, "Chao_Horizonte", O, -900, 900, -3, -0.25, -900, 900, rgb(104, 152, 78), MAT.Grass)
+	chao.CastShadow = false
+	-- Morros: cúpulas grandes meio enterradas, em dois anéis; os de trás ficam azulados pela atmosfera.
+	local verdes = { rgb(96, 150, 74), rgb(118, 166, 82), rgb(84, 136, 70), rgb(132, 172, 90) }
+	for anel, raio in ipairs({ 420, 620 }) do
+		local quantos = anel == 1 and 16 or 20
+		for i = 1, quantos do
+			local ang = (i + sorte:NextNumber(-0.3, 0.3)) / quantos * math.pi * 2
+			local d = sorte:NextNumber(220, 360) * (anel == 1 and 1 or 1.5)
+			local r = raio + sorte:NextNumber(-40, 40)
+			local centro = Vector3.new(math.cos(ang) * r, -d * sorte:NextNumber(0.34, 0.42), math.sin(ang) * r)
+			local morro = bloco("Morro", Vector3.new(d, d, d), CFrame.new(O + centro), verdes[sorte:NextInteger(1, #verdes)], MAT.Grass, fundo)
+			morro.Shape = Enum.PartType.Ball
+			morro.CastShadow = false
+			semToque(morro)
+		end
+	end
+	-- Árvores: fileira atrás das casas da frente, atrás do quintal e dos lados, e um anel solto mais longe.
+	local arvores = pasta("Arvores", fundo)
+	local copa = { rgb(92, 158, 70), rgb(110, 170, 74), rgb(78, 140, 66), rgb(126, 178, 84) }
+	local function fileira(x0, x1, z0, z1, passo, e0, e1, sombra)
+		local n = math.floor(math.max(math.abs(x1 - x0), math.abs(z1 - z0)) / passo)
+		for i = 0, n do
+			local t = n == 0 and 0 or i / n
+			local pos = Vector3.new(x0 + (x1 - x0) * t + sorte:NextNumber(-4, 4), 0, z0 + (z1 - z0) * t + sorte:NextNumber(-5, 5))
+			arvoreDePecas(arvores, O, pos, sorte:NextNumber(e0, e1), copa[sorte:NextInteger(1, #copa)], sombra)
+		end
+	end
+	fileira(-150, 150, 128, 128, 14, 1.6, 2.4, false) -- atrás das casas do outro lado da rua
+	fileira(-150, 150, -110, -110, 13, 1.6, 2.6, false) -- atrás do quintal
+	-- Dos lados, sem atravessar a rua (z de 30 a 58).
+	fileira(-120, -120, -100, 18, 15, 1.6, 2.4, false)
+	fileira(-120, -120, 72, 110, 15, 1.6, 2.4, false)
+	fileira(120, 120, -100, 18, 15, 1.6, 2.4, false)
+	fileira(120, 120, 72, 110, 15, 1.6, 2.4, false)
+	for i = 1, 40 do
+		local ang = i / 40 * math.pi * 2 + sorte:NextNumber(-0.05, 0.05)
+		local r = sorte:NextNumber(190, 290)
+		local pos = Vector3.new(math.cos(ang) * r, 0, math.sin(ang) * r)
+		local escala = sorte:NextNumber(2, 3.2)
+		local cor = copa[sorte:NextInteger(1, #copa)]
+		if pos.Z < 22 or pos.Z > 66 then
+			arvoreDePecas(arvores, O, pos, escala, cor, false)
+		end
+	end
+	return fundo
 end
 
 local function construirQuintalERua(pai, O, marcas, lugares)
@@ -514,13 +1184,13 @@ local function construirQuintalERua(pai, O, marcas, lugares)
 	caixa(externo, "Piso_Varanda", O, -20, -4, -1, 0.15, -30, -18, COR.calcada, MAT.Slate)
 
 	-- Rua: calçada com guia, asfalto com faixa tracejada e faixa de pedestres, calçada do outro lado.
-	caixa(externo, "Calcada", O, -160, 160, -1, CALCADA, 30, 35.6, COR.calcada, MAT.Concrete)
-	caixa(externo, "Guia", O, -160, 160, -1, CALCADA + 0.05, 35.6, 36, COR.guia, MAT.Concrete)
-	caixa(externo, "Asfalto", O, -160, 160, -1, 0, 36, 52, COR.asfalto, MAT.Asphalt)
-	caixa(externo, "Guia_Oposta", O, -160, 160, -1, CALCADA + 0.05, 52, 52.4, COR.guia, MAT.Concrete)
-	caixa(externo, "Calcada_Oposta", O, -160, 160, -1, CALCADA, 52.4, 58, COR.calcada, MAT.Concrete)
+	caixa(externo, "Calcada", O, -400, 400, -1, CALCADA, 30, 35.6, COR.calcada, MAT.Concrete)
+	caixa(externo, "Guia", O, -400, 400, -1, CALCADA + 0.05, 35.6, 36, COR.guia, MAT.Concrete)
+	caixa(externo, "Asfalto", O, -400, 400, -1, 0, 36, 52, COR.asfalto, MAT.Asphalt)
+	caixa(externo, "Guia_Oposta", O, -400, 400, -1, CALCADA + 0.05, 52, 52.4, COR.guia, MAT.Concrete)
+	caixa(externo, "Calcada_Oposta", O, -400, 400, -1, CALCADA, 52.4, 58, COR.calcada, MAT.Concrete)
 	local faixas = pasta("Faixas", externo)
-	for x = -156, 152, 8 do
+	for x = -396, 392, 8 do
 		caixa(faixas, "Tracejado", O, x, x + 4, 0, 0.05, 43.8, 44.2, COR.faixa, MAT.SmoothPlastic)
 	end
 	for z = 37, 50, 2 do
@@ -548,7 +1218,7 @@ local function construirQuintalERua(pai, O, marcas, lugares)
 	lugar(lugares, "Cadeira_Varanda_1", O, Vector3.new(-14.8, 0.15 + 1.55, -24), Vector3.new(1.6, 3.1, 1.9), "CadeiraCafe", -90)
 	lugar(lugares, "Cadeira_Varanda_2", O, Vector3.new(-9.2, 0.15 + 1.55, -24), Vector3.new(1.6, 3.1, 1.9), "CadeiraCafe", 90)
 	lugar(lugares, "Floreira_Quintal", O, Vector3.new(-30, 0.3 + 1.4, -52), Vector3.new(5, 2.7, 1.6), "Floreira")
-	lugar(lugares, "Casinha_Pudim", O, Vector3.new(26, 2.5, -24), Vector3.new(5, 5, 5), "CasinhaCachorro")
+	lugar(lugares, "Casinha_Snuffles", O, Vector3.new(26, 2.5, -24), Vector3.new(5, 5, 5), "CasinhaCachorro")
 	lugar(lugares, "Balanco", O, Vector3.new(-6, 5, -46), Vector3.new(8, 10, 4), "Balanco")
 	lugar(lugares, "Varal", O, Vector3.new(8, 3, -54), Vector3.new(14, 6, 1), "Varal")
 
@@ -569,10 +1239,15 @@ local function construirQuintalERua(pai, O, marcas, lugares)
 	lugar(lugares, "Casa_Vizinha_1", O, Vector3.new(-70, 12, 0), Vector3.new(30, 24, 30), "CasaVizinha")
 	lugar(lugares, "Casa_Vizinha_2", O, Vector3.new(70, 12, 0), Vector3.new(30, 24, 30), "CasaVizinha")
 
-	-- Prédios ao longe, atrás da rua: dão profundidade aos planos abertos (a névoa da atmosfera clareia um pouco).
-	for i, p in ipairs({ { -130, 140 }, { -70, 165 }, { -10, 135 }, { 50, 160 }, { 110, 140 } }) do
-		lugar(lugares, "Predio_" .. i, O, Vector3.new(p[1], 50, p[2]), Vector3.new(42, 100, 42), "Predio")
+	-- Casas do outro lado da rua e atrás do quintal: é o que se vê pelas janelas da casa (antes eram prédios cinza
+	-- ao longe e grama lisa até o horizonte).
+	for i, x in ipairs({ -75, -5, 65 }) do
+		lugar(lugares, "Casa_Vizinha_Frente_" .. i, O, Vector3.new(x, 12, 92), Vector3.new(30, 24, 30), "CasaVizinha", "-z")
 	end
+	for i, x in ipairs({ -45, 45 }) do
+		lugar(lugares, "Casa_Vizinha_Fundo_" .. i, O, Vector3.new(x, 12, -88), Vector3.new(30, 24, 30), "CasaVizinha", "+z")
+	end
+	construirHorizonte(externo, O)
 
 	ator(marcas, "Quintal_Centro", O, Vector3.new(0, 0, -36), Vector3.new(0, 0, -16))
 	ator(marcas, "Calcada_Frente", O, Vector3.new(-12, CALCADA + 0.1, 33), Vector3.new(-12, CALCADA + 0.1, 16))
@@ -669,7 +1344,7 @@ local function construirEscola(pai, O, marcas, lugares)
 	lugar(lugares, "Floreira_Entrada_2", O, Vector3.new(8, 0.1 + 1.4, 14), Vector3.new(5, 2.7, 1.6), "Floreira")
 
 	ator(marcas, "Professor_Lousa", O, Vector3.new(-26, 0.1, -8), Vector3.new(-10, 0.1, -8))
-	ator(marcas, "Carteira_Pipo", O, Vector3.new(-12, 0.1, -10), Vector3.new(-30, 0.1, -10))
+	ator(marcas, "Carteira_Zuko", O, Vector3.new(-12, 0.1, -10), Vector3.new(-30, 0.1, -10))
 	ator(marcas, "Corredor", O, Vector3.new(0, 0.1, 8), Vector3.new(-20, 0.1, 8))
 	ator(marcas, "Patio_Centro", O, Vector3.new(0, 0.2, 28), Vector3.new(0, 0.2, 12))
 
@@ -1080,8 +1755,14 @@ local function encaixar(molde, caixaLugar)
 	local t, b = molde.tamanho, caixaLugar.Size
 	local giro = molde.giro
 	local tX, tZ = t.X, t.Z
-	-- Se o lado comprido do modelo não estiver no mesmo eixo que o da caixa, vira 90°.
-	if math.abs(b.X - b.Z) > 0.1 and math.abs(tX - tZ) > 0.1 and (b.X > b.Z) ~= (tX > tZ) then
+	-- O atributo Giro do modelo (±90) troca a largura com o fundo.
+	if math.abs((giro % 180) - 90) < 1 then
+		tX, tZ = tZ, tX
+	end
+	-- Lugar sem frente marcada: se o lado comprido do modelo não estiver no mesmo eixo que o da caixa, vira 90°.
+	-- Lugar com frente: nunca vira sozinho (era isso que deixava a TV de costas e o sofá atravessado).
+	local livre = caixaLugar:GetAttribute("Frente") == nil
+	if livre and math.abs(b.X - b.Z) > 0.1 and math.abs(tX - tZ) > 0.1 and (b.X > b.Z) ~= (tX > tZ) then
 		giro += 90
 		tX, tZ = tZ, tX
 	end
@@ -1144,6 +1825,48 @@ function M.Mobiliar()
 				vez[tipo] = (vez[tipo] or 0) % #entrada.moldes + 1
 				local ok, m = pcall(encaixar, entrada.moldes[vez[tipo]], caixaLugar)
 				if ok and m then
+					-- Colcha: a cama da loja vem com o pano escuro; cada quarto pinta a sua (atributo Colcha do lugar).
+					local colcha = caixaLugar:GetAttribute("Colcha")
+					if typeof(colcha) == "Color3" then
+						for _, peca in ipairs(m:GetDescendants()) do
+							if peca:IsA("BasePart") and peca.Name == "Cloth" then
+								for _, aparencia in ipairs(peca:GetChildren()) do
+									if aparencia:IsA("SurfaceAppearance") then
+										aparencia:Destroy()
+									end
+								end
+								peca.Color = colcha
+								peca.Material = MAT.Fabric
+							end
+						end
+					end
+					-- Tecido: pinta o estofado inteiro (tudo que não é madeira, metal, almofada, manta ou cesto).
+					local tecido = caixaLugar:GetAttribute("Tecido")
+					if typeof(tecido) == "Color3" then
+						for _, peca in ipairs(m:GetDescendants()) do
+							local nomeMin = peca.Name:lower()
+							if
+								peca:IsA("BasePart")
+								and peca.Transparency < 1
+								and peca.Material ~= MAT.Wood
+								and peca.Material ~= MAT.Metal
+								and not nomeMin:find("pillow")
+								and not nomeMin:find("blanket")
+								and not nomeMin:find("basket")
+							then
+								for _, aparencia in ipairs(peca:GetChildren()) do
+									if aparencia:IsA("SurfaceAppearance") then
+										aparencia:Destroy()
+									end
+								end
+								if peca:IsA("UnionOperation") then
+									peca.UsePartColor = true
+								end
+								peca.Color = tecido
+								peca.Material = MAT.Fabric
+							end
+						end
+					end
 					m.Name = caixaLugar.Name:sub(7)
 					m:SetAttribute("Tipo", tipo)
 					m.Parent = objetos
@@ -1182,16 +1905,19 @@ end
 -- luzes: quanto cada grupo de luz acende (0 = apagado): Casa (teto dos cômodos), Rua (postes e arandela),
 -- Tocha (imaginação), Estudio (estúdio e bastidor).
 local CLIMAS = {
+	-- 14/12/2026: o dono achou a luz chapada e o teto escuro. Sol de fim de tarde entrando pela frente e pelo lado
+	-- (latitude 55, 15h12), ambiente mais claro e neutro, cor um pouco mais viva e mais contraste.
 	dia_quente = {
-		ClockTime = 14.6,
-		Brightness = 2.1,
+		ClockTime = 15.2,
+		Latitude = 55,
+		Brightness = 2.6,
 		Exposicao = -0.05,
-		Ambient = rgb(92, 90, 94),
+		Ambient = rgb(128, 124, 124),
 		OutdoorAmbient = rgb(142, 142, 148),
-		CorTopo = rgb(255, 244, 228),
-		Tint = rgb(255, 250, 244),
-		Saturation = 0.1,
-		Contrast = 0.07,
+		CorTopo = rgb(255, 236, 210),
+		Tint = rgb(255, 252, 250),
+		Saturation = 0.18,
+		Contrast = 0.1,
 		Densidade = 0.25,
 		Haze = 0.55,
 		Glare = 0.1,
@@ -1199,7 +1925,7 @@ local CLIMAS = {
 		Decaimento = rgb(120, 164, 224),
 		Raios = 0.035,
 		Nuvens = 0.55,
-		luzes = { Casa = 0.45, Rua = 0, Tocha = 0.6 },
+		luzes = { Casa = 0.8, Rua = 0, Tocha = 0.6 },
 	},
 	madrugada_azul = {
 		ClockTime = 6.1,
@@ -1256,7 +1982,7 @@ local CLIMAS = {
 		Decaimento = rgb(150, 120, 220),
 		Raios = 0.06,
 		Nuvens = 0.6,
-		luzes = { Casa = 0.45, Rua = 0, Tocha = 1 },
+		luzes = { Casa = 0.8, Rua = 0, Tocha = 1 },
 	},
 	estudio = {
 		ClockTime = 12,
@@ -1275,7 +2001,7 @@ local CLIMAS = {
 		Decaimento = rgb(220, 220, 220),
 		Raios = 0,
 		Nuvens = 0.3,
-		luzes = { Casa = 0.45, Rua = 0, Tocha = 0.6 },
+		luzes = { Casa = 0.8, Rua = 0, Tocha = 0.6 },
 	},
 }
 M.Climas = CLIMAS
@@ -1318,20 +2044,35 @@ end
 function M.Clima(nome)
 	local c = CLIMAS[nome]
 	assert(c, "Clima desconhecido: " .. tostring(nome))
-	-- A iluminação "Future" é a mais bonita; alguns contextos não deixam script mudar: aí troque à mão em Lighting.
+	-- Iluminação: no Studio atual, "Technology" saiu (não aparece mais nas Propriedades). O equivalente ao antigo "Future"
+	-- é LightingStyle = Realistic com PrioritizeLightingQuality ligado (conferido em 14/12/2026). O Technology fica só
+	-- como reserva para Studio antigo; os dois podem ser recusados pelo contexto, por isso o pcall.
+	pcall(function()
+		Lighting.LightingStyle = Enum.LightingStyle.Realistic
+		Lighting.PrioritizeLightingQuality = true
+	end)
 	pcall(function()
 		Lighting.Technology = Enum.Technology.Future
 	end)
+	-- O place novo (File → New → Baseplate) já vem com Atmosphere, Bloom, SunRays e DepthOfField. Eles somam com os
+	-- nossos (duas atmosferas brigam, dois blooms estouram o branco): ficam só os "BA_".
+	for _, nomePadrao in ipairs({ "Atmosphere", "Bloom", "SunRays", "DepthOfField" }) do
+		local padrao = Lighting:FindFirstChild(nomePadrao)
+		if padrao and (padrao:IsA("PostEffect") or padrao:IsA("Atmosphere")) then
+			padrao:Destroy()
+		end
+	end
 	Lighting.ClockTime = c.ClockTime
-	Lighting.GeographicLatitude = 28
+	Lighting.GeographicLatitude = c.Latitude or 28
 	Lighting.Brightness = c.Brightness
 	Lighting.Ambient = c.Ambient
 	Lighting.OutdoorAmbient = c.OutdoorAmbient
 	Lighting.ColorShift_Top = c.CorTopo
 	Lighting.ColorShift_Bottom = rgb(0, 0, 0)
 	Lighting.GlobalShadows = true
-	Lighting.EnvironmentDiffuseScale = 0.5
-	Lighting.EnvironmentSpecularScale = 0.4
+	-- Luz do céu que entra pela janela e rebate: tira o ar de "caixa escura" dos cômodos.
+	Lighting.EnvironmentDiffuseScale = 1
+	Lighting.EnvironmentSpecularScale = 0.6
 	Lighting.ExposureCompensation = c.Exposicao
 	pcall(function()
 		Lighting.ShadowSoftness = 0.25

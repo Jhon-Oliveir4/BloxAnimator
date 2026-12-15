@@ -72,7 +72,7 @@ menos 4 variações**, sorteadas sem repetir a mesma duas vezes seguidas, senão
 |---|---|---|
 | **Passos** por chão | madeira, piso frio, tapete, grama, terra, asfalto, neve, água rasa, escada | Kenney RPG Audio, Sonniss |
 | **Passos** por jeito | andar, correr, ponta dos pés, pulo, aterrissagem, escorregão | Kenney, Sonniss |
-| **Passos** por personagem | Tito (pesado e lento), Zuzu (botas de borracha que rangem), Bea (passo rápido), Pudim (patinhas + unhas no piso) | Sonniss + edição |
+| **Passos** por personagem | Jet (pesado e lento), Pip (botas de borracha que rangem), Ruby (passo rápido), Snuffles (patinhas + unhas no piso) | Sonniss + edição |
 | **Roupas** | pano, capa de chuva farfalhando, sentar no sofá, deitar na cama | Kenney RPG Audio (roupas) |
 | **Portas** | maçaneta, abrir, ranger, fechar, bater, trinco, batida na porta, campainha, porta de geladeira, janela | Sonniss |
 | **Casa e objetos** | prato, copo, talher, caixa de pizza, controle, notificação de celular, câmera do celular, TV liga/desliga, chiado de TV, papel, livro, tricô | Kenney, Sonniss |
@@ -138,7 +138,7 @@ O problema que isto evita: o som entrar antes ou depois do movimento. A regra é
 **Formato de um som no episódio:**
 
 ```json
-{ "t": 1.50, "som": "impacto/crunch", "vol": -8, "pan": 0.0, "obs": "Pudim morde o cabo" }
+{ "t": 1.50, "som": "impacto/crunch", "vol": -8, "pan": 0.0, "obs": "Snuffles morde o cabo" }
 ```
 
 `t` em segundos, `vol` em dB em relação ao nível da camada, `pan` de -1 (esquerda) a 1 (direita).
@@ -149,13 +149,13 @@ O problema que isto evita: o som entrar antes ou depois do movimento. A regra é
 |---|---|---|---|---|
 | 0,00 | ambiente/casa_dia | 0 | 0 | fundo da casa |
 | 0,00 | musica/ep001 | 0 | 0 | trilha alegre |
-| 0,20 | impacto/crunch | -6 | 0 | Pudim morde o cabo |
+| 0,20 | impacto/crunch | -6 | 0 | Snuffles morde o cabo |
 | 1,10 | musica/parar | — | — | a música para de repente |
 | 1,30 | tela/erro_baixo | -10 | 0 | a luz do roteador fica vermelha |
-| 1,50 | objetos/erro_jogo | -12 | 0,3 | a tela do Pipo congela |
-| 2,60 | voz/pipo "NOOO!" | grito | 0,3 | Pipo grita |
-| 4,00 | movimento/whoosh_curto | -14 | -0,4 | corte para a Kika |
-| 4,20 | ambiente/vento_leve | -6 | 0 | Kika de pé na cama com o celular |
+| 1,50 | objetos/erro_jogo | -12 | 0,3 | a tela do Zuko congela |
+| 2,60 | voz/pipo "NOOO!" | grito | 0,3 | Zuko grita |
+| 4,00 | movimento/whoosh_curto | -14 | -0,4 | corte para a Vexa |
+| 4,20 | ambiente/vento_leve | -6 | 0 | Vexa de pé na cama com o celular |
 | 5,10 | voz/kika "..." | 0 | -0,4 | 3 bipes retos |
 
 ---
@@ -165,7 +165,7 @@ O problema que isto evita: o som entrar antes ou depois do movimento. A regra é
 A voz em bipes é a parte que mais pode irritar. Regras:
 
 1. **No máximo 6 palavras por balão**, e no máximo **2,5 s de bipes seguidos**. Mais que isso, quebrar em dois balões.
-2. **Um bipe a cada 2 letras** (`every = 2`). Um bipe por letra só na Zuzu e nos gritos.
+2. **Um bipe a cada 2 letras** (`every = 2`). Um bipe por letra só na Pip e nos gritos.
 3. **Som macio:** filtro que corta os agudos acima de 5 kHz (onda quadrada pura é estridente) e um eco curto de sala.
 4. **Variação:** cada voz tem 4 amostras sorteadas, e a altura varia até 3 % (`jitter`). Nunca o mesmo bipe idêntico em
    sequência.
@@ -236,12 +236,46 @@ publicar" ainda precisa ser confirmada no computador de gravação.
     projeto (nada com telemetria);
   - o script direto no Blender faz o mesmo sem isso.
 
+### O que as referências fazem no movimento (estudo quadro a quadro, 14/12/2026)
+
+Vídeos vistos (o mais visto de cada canal): @Mashles27 "Cold at night" (44 s), @YourNoobDude "pet poop" (24 s),
+@StreenMann "Let Bro Eat His Beans" (17 s) e @v1tin "proibido sentar" (142 s). Para cada um, uma folha do vídeo inteiro
+e trechos com um quadro a cada 0,2 a 0,25 s.
+
+**A regra geral é pose a pose:** o corpo **estala** para a pose nova em 2 a 4 quadros (0,07 a 0,13 s) e **segura** de
+0,3 a 1,2 s. Não há movimento lento e contínuo de corpo inteiro. A vida durante a pausa vem de um tremor pequeno, da troca
+de rosto e da câmera.
+
+| O que | Como aparece | Exemplo |
+|---|---|---|
+| **Pose extrema de R6** | braços retos para cima (180°), em T bem aberto para gritar, as duas mãos na cabeça, deitado no chão de braços abertos | StreenMann: birra de braços abertos em cima da mesa; Mashles27: mãos na cabeça |
+| **Tremor na pausa** | a pose fica parada, mas a cabeça ou as mãos tremem 2 a 5°, várias vezes por segundo | YourNoobDude: o pai treme a cabeça antes de explodir; Mashles27: mãos tremendo na cabeça |
+| **Corrida de desenho** | tronco inclinado 25 a 40° para a frente, braços se debatendo à frente, pernas bem abertas, ciclo rápido | YourNoobDude: o pai correndo pela casa |
+| **Troca de rosto** | instantânea, no corte ou junto com o estalo da pose; o corpo reforça com uma pose grande | os quatro canais |
+| **Objeto vira piada** | o acessório cai e revela a careca; o prato e a comida voam girando na direção da câmera; o objeto acerta a câmera e a tela borra | Mashles27 (cabelo cai), YourNoobDude (prato), StreenMann (pizza e hambúrguer) |
+| **Deitado e sentado** | muito tempo no chão, na cama, debaixo do cobertor, só a cabeça para fora | Mashles27: a festa do pijama inteira |
+| **Personagem em cima do móvel** | a birra acontece de pé em cima da mesa, com a comida voando em volta | StreenMann |
+| **Diálogo calmo** (v1tin) | pouco movimento de corpo; quem leva a cena é o corte em ombro e close, com um gesto por fala | v1tin |
+
+**Ritmo dos cortes:** cerca de 1 s no StreenMann, 1,5 s no YourNoobDude e no Mashles27, e 2 a 4 s no v1tin, que é narrado.
+
+**O que não copiar:** a piada com arma do YourNoobDude (o canal é infantil, então nada de arma) e as roupas de personagens
+de anime e de outras marcas que aparecem no v1tin.
+
+**Receita para animar no Blender** (30 quadros por segundo):
+1. Escrever as poses-chave primeiro, sempre extremas: se a pose não se lê como silhueta, não serve.
+2. Entre duas poses: 2 a 4 quadros de transição, com 1 a 2 quadros passando do ponto (5 a 10°) e voltando.
+3. Segurar cada pose de 10 a 36 quadros, com um tremor de 2 a 5° na cabeça ou nas mãos quando a emoção é forte.
+4. Antecipação de 3 a 5 quadros antes de cada estalo grande (o braço desce antes de subir).
+5. Marcar no roteiro o quadro do estalo: é ali que entram a troca de rosto, o som, o efeito e o corte.
+
 **Princípios de animação** (valem para todo personagem):
 - **Antecipação:** antes de correr, o corpo vai um pouco para trás (4 a 6 quadros).
 - **Exagero:** o susto é um pulo de meio corpo, não um passo atrás.
 - **Estica e encolhe:** o bloco do corpo encolhe ao aterrissar e estica no pulo (2 a 4 quadros, 10 a 15 %).
-- **Continuação:** pompom, capa, bigode, orelhas e lenço do Pudim continuam se mexendo depois que o corpo para (molas `spr`).
-- **Pausa na pose:** toda pose importante fica parada de 6 a 12 quadros, para dar tempo de ler.
+- **Continuação:** pompom, capa, bigode, orelhas e lenço do Snuffles continuam se mexendo depois que o corpo para (molas `spr`).
+- **Pausa na pose:** toda pose importante fica parada pelo menos 6 a 12 quadros, para dar tempo de ler. Nas reações, segura
+  até 36 quadros (veja o estudo acima).
 - **Arcos:** braço e cabeça se movem em curva, nunca em linha reta.
 - **Respiração e piscada:** personagem parado nunca fica congelado (respira a cada 3 s, pisca a cada 2 a 5 s).
 
@@ -249,19 +283,51 @@ publicar" ainda precisa ser confirmada no computador de gravação.
 
 | Personagem | Andar | Ritmo dos passos |
 |---|---|---|
-| Pipo | animado, braços soltos | 2 passos/s |
-| Zuzu | pulando, as botas batem | 2,6 passos/s |
-| Kika | arrastado, olhando o celular | 1,6 passos/s |
-| Bea | rápido e firme | 2,3 passos/s |
-| Beto | lento, barriga para a frente | 1,5 passos/s |
-| Vô Tito | pesado, com pose de herói | 1,4 passos/s |
-| Vó Lili | miúdo e rápido (surpreendentemente rápido) | 2,8 passos/s |
-| Pudim | trote redondo, quica | 4 patas, 3 contatos/s |
+| Zuko | animado, braços soltos | 2 passos/s |
+| Pip | pulando, as botas batem | 2,6 passos/s |
+| Vexa | arrastado, olhando o celular | 1,6 passos/s |
+| Ruby | rápido e firme | 2,3 passos/s |
+| Bubba | lento, barriga para a frente | 1,5 passos/s |
+| Vô Jet | pesado, com pose de herói | 1,4 passos/s |
+| Vó Tiny | miúdo e rápido (surpreendentemente rápido) | 2,8 passos/s |
+| Snuffles | trote redondo, quica | 4 patas, 3 contatos/s |
 
 **Biblioteca de animações (primeira leva):** parado (respirando), andar, correr, correr de desenho, ponta dos pés, pular,
 aterrissar, escorregar e cair, sentar, levantar, deitar, dormir, apontar, dar de ombros, mão na testa, chorar, rir,
 comemorar, pulo de susto, se esconder, perseguir, carregar poder, pose de herói, lançar o chinelo, tricotar, mexer no
 celular. Cada uma com marcadores de som (`Pe_E`, `Pe_D`, `Aterrissa`, `Impacto`, `Palma`).
+
+### O corpo sai do lugar e nada atravessa (2ª rodada do estudo e 1º DEMO animado, 14/12/2026)
+
+Pedido do dono: "os personagens continuam no mesmo lugar e os membros estão atravessando". O que as referências fazem
+e o que passou a valer:
+
+- **Deslocamento:**
+  - Nas referências o personagem atravessa o cenário: sai pela porta, corre na direção da câmera, cai de cara no chão
+    (corpo todo deitado) e fica lá.
+  - Aqui: o `andar` leva a `HumanoidRootPart` de marca a marca. A animação do Blender também anda (a `raiz`): sentar
+    recua 0,85 e desce 0,55 até o assento; a queda leva o corpo 2,4 studs à frente e até o chão.
+  - A última pose fica segurada até a próxima ação. A ação seguinte começa na mesma pose e no mesmo lugar (a risada do
+    Bubba começa deitado onde ele caiu).
+- **Membros fora do corpo:**
+  - Andando ou correndo, os braços balançam abertos, longe do corpo (±40 a 70 graus). Braço cruzado vai à frente do
+    peito, nunca por dentro.
+  - No R6 o ombro gira na borda do tronco: braço para cima vai à frente da cabeça, e o T do grito fica um pouco abaixo da
+    horizontal (84 graus).
+  - O `conferir.py` acha membro atravessando e pé dentro do chão quadro a quadro.
+- **Corrida de desenho:** tronco 26 graus para a frente e passada de 40 graus para cada lado. Com 58 graus o corpo desce
+  0,7 stud e, no vídeo, parece sentado no ar (1º ensaio).
+- **Rosto:**
+  - A troca de rosto vem no corte ou no estalo da pose.
+  - Durante uma pose segurada de 1 a 2 s, as referências piscam ou mexem a boca uma vez e o corpo balança pouco.
+  - Os rostos do DEMO trocam a 0,45 s, no padrão.
+  - A piscada no meio da pose segurada **ainda não está feita**. O rosto `DORMINDO` do kit tem os olhos fechados e pode
+    servir de piscada (2 a 3 quadros); ninguém testou ainda.
+- **Câmera e quadro vertical:**
+  - O vídeo final é vertical (9:16). Uma câmera aberta na sala perde quem sai pelo lado.
+  - No DEMO, a corrida é vista do canto da TV: o Bubba vem na direção da lente e cai perto dela, como o prato que voa
+    para a câmera nas referências.
+  - O Snuffles vira para a câmera no corte (`posicionar` no começo do plano), sem que se veja o giro.
 
 ---
 
