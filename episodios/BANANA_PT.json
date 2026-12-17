@@ -1,6 +1,7 @@
 {
   "_leia": "Releitura de um short de referência (pai comendo banana, alguém gemendo a cada mordida, ele joga a banana no chão), dublada com o áudio original do vídeo, sem nenhum som nosso. O Snuffles faz o papel de quem filma e geme. Os tempos batem com o áudio: gemidos em 0,5 / 7,3 / 12,4 / 13,0 / 13,7 / 14,5 / 14,8 / 15,9 / 17,5 s, a banana no chão em 18,7 s; os cortes ficam onde o celular vira no original (2,85 / 5,95 / 9,3 / 10,6 / 18,95 s). Tempos 't' contam do começo de cada plano. O Bubba levanta com raiva e empurra a cadeira (adereço 'cadeira', evento 'empurrar'). Sem legenda nem texto na tela além do título.",
   "episodio": "BANANA_PT",
+  "formato": "meme",
   "ritmo_da_referencia": true,
   "semente": 11,
   "titulo": {

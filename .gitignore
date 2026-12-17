@@ -23,4 +23,7 @@ sons/*
 !sons/LEIA.md
 # métricas exportadas das plataformas e pastas de envio (ficam no computador de gravação)
 metricas/entrada/
+metricas/observacoes.jsonl
+metricas/ideias_locais.json
+metricas/publicados.json
 envios/

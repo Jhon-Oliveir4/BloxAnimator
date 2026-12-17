@@ -1,0 +1,29 @@
+{
+  "episodio":"TREINO", "formato":"meme", "semente":42,
+  "titulo":{"texto":"Quem treinou quem?", "destaque":"treinou"},
+  "elenco":{"Bubba":"Sala_Sofa","Ruby":"Porta_Frente","Snuffles":"Sala_TV_Heroi"},
+  "planos":[
+    {"camera":"Sala_Aberto","clima":"dia_quente","dur":1.8,"eventos":[
+      {"t":0,"tipo":"anim","quem":"Bubba","anim":"apontar_D"},
+      {"t":0.1,"tipo":"rosto","quem":"Bubba","rosto":"BRAVO"},
+      {"t":0.25,"tipo":"fala","quem":"Bubba","texto":"Senta!","perfil":"normal"}]},
+    {"camera":"Sala_TV_DeBaixo","dur":1.5,"mover":"empurrar","quanto":1,"eventos":[
+      {"t":0,"tipo":"anim","quem":"Snuffles","anim":"cao_espia"},
+      {"t":0.9,"tipo":"fala","quem":"Snuffles","texto":"uof","perfil":"normal"}]},
+    {"camera":"Sala_Sofa_Close","dur":2.1,"fov":60,"eventos":[
+      {"t":0,"tipo":"rosto","quem":"Bubba","rostos":["SUSPEITA","CHOQUE"],"cada":0.32},
+      {"t":0.45,"tipo":"anim","quem":"Bubba","anim":"sentar"},
+      {"t":0.7,"tipo":"som","som":"memes/pop"}]},
+    {"camera":"Sala_TV_DeBaixo","dur":1.6,"eventos":[
+      {"t":0,"tipo":"anim","quem":"Snuffles","anim":"pose_de_heroi"},
+      {"t":0.4,"tipo":"fala","quem":"Snuffles","texto":"uof","perfil":"normal"},
+      {"t":1.05,"tipo":"fala","quem":"Snuffles","texto":"uof","perfil":"normal"}]},
+    {"camera":"Porta_Close","dur":2.4,"eventos":[
+      {"t":0,"tipo":"rosto","quem":"Ruby","rosto":"CHOQUE"},
+      {"t":0.1,"tipo":"anim","quem":"Ruby","anim":"pular"},
+      {"t":1.2,"tipo":"fala","quem":"Ruby","texto":"Senta!","perfil":"normal"}]},
+    {"camera":"Sala_TV_DeBaixo","dur":1.8,"mover":"recuar","quanto":1,"eventos":[
+      {"t":0.35,"tipo":"anim","quem":"Snuffles","anim":"dar_de_ombros"},
+      {"t":0.8,"tipo":"som","som":"memes/huh"}]}
+  ]
+}

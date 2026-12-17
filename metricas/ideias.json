@@ -1,0 +1,14 @@
+[
+  {
+    "titulo": "Quem treinou quem?", "episodio": "TREINO", "rede": "youtube", "url": "https://www.youtube.com/shorts/xJpIwWSGQF8",
+    "gancho": "reação no rosto", "potencial": 4, "relevancia": 5, "originalidade": 4, "urgencia": 1, "custo": 1,
+    "roteiro": "O pai manda o cachorro sentar. Um latido faz o pai sentar. Dois fazem a mãe pular. Ao ouvir uma ordem humana, o cão apenas dá de ombros.",
+    "direcao": "Luz quente na sala, cão em contraplongée, olhar desconfiado antes da queda no sofá. Compare o corte seco com uma pausa de 0,3 s."
+  },
+  {
+    "titulo": "A geladeira cobra pedágio", "rede": "youtube", "url": "https://www.youtube.com/shorts/3Pf8EKpAdaE",
+    "gancho": "pergunta", "potencial": 4, "relevancia": 4, "originalidade": 5, "urgencia": 1, "custo": 3,
+    "roteiro": "Cada abertura da geladeira exige uma lembrança. Ao pegar a última fatia de bolo, o aniversariante pergunta de quem é a festa.",
+    "direcao": "Recorte azul no rosto, fundo quente e bilhetes sumindo em cada corte. O compressor para antes da pergunta. Termine no retrato vazio."
+  }
+]

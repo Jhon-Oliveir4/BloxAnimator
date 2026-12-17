@@ -8,6 +8,7 @@ import os
 import agenda as AG
 import analise as A
 import relatorio as R
+import radar
 
 
 def carregar_plano(raiz: str) -> dict:
@@ -23,6 +24,7 @@ def rodar(raiz: str, criar_pastas: bool = False, inicio: dt.date | None = None, 
     md = AG.agenda_md(envios)
     saida = os.path.join(raiz, "saida", "metricas")
     caminhos = R.gravar(res, plano.get("metas", {}), plano, saida, md)
+    caminhos["pauta"] = radar.gerar(raiz, res, saida)
     pastas = []
     if criar_pastas and envios:
         pastas = AG.gravar_envios(envios, os.path.join(raiz, plano.get("pasta_envios", "envios")))

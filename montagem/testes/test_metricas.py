@@ -128,7 +128,7 @@ def montar_projeto(tmp: str, feito_para_criancas: bool = False) -> None:
             json.dump({"episodio": ep, "titulo": {"texto": "When Dad sits"},
                        "publicacao": {"titulos": [f"When Dad sits on it {i}", f"POV: Dad sits on it {i}"],
                                       "descricao": "Who did it?", "hashtags": ["#funny"], "pergunta": "Who is your favorite?"},
-                       "planos": [{"dur": 2, "eventos": []}]}, fh)
+                       "formato": "meme", "planos": [{"dur": 2, "eventos": []}]}, fh)
         os.makedirs(os.path.join(tmp, "saida", ep))
         with open(os.path.join(tmp, "saida", ep, f"{ep}_final.mp4"), "wb") as fh:
             fh.write(b"video")

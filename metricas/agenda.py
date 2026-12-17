@@ -18,6 +18,7 @@ import os
 import shutil
 
 import analise as A
+import editorial
 
 FAIXA_PARA_HORA = {"05h–09h": "07:30", "09h–12h": "10:30", "12h–14h": "12:30", "14h–17h": "15:30", "17h–19h": "18:00",
                    "19h–21h": "20:00", "21h–00h": "21:30", "00h–05h": "00:30"}
@@ -128,15 +129,41 @@ def arquivo_do_video(raiz: str, ep_id: str) -> str | None:
 def fila(raiz: str, episodios: dict, publicados: list[dict], plataformas: list[str], exigir_video: bool) -> list[str]:
     feitos = {(p.get("episodio"), p.get("plataforma")) for p in publicados}
     ids = []
+    bloqueios = {}
+    def nome_serie(ep):
+        return ep.get("serie") or (ep.get("publicacao") or {}).get("serie")
+
     for ep_id, ep in episodios.items():
-        if not ep.get("publicacao"):
+        if ep.get("teste") or ep.get("formato") == "teste":
             continue
-        if all((ep_id, p) in feitos for p in plataformas):
+        if all((ep_id, p) in feitos for p in plataformas if p in ep.get("destinos", plataformas)):
             continue
-        if exigir_video and not arquivo_do_video(raiz, ep_id):
+        arquivo = arquivo_do_video(raiz, ep_id) if exigir_video else None
+        falta_video = exigir_video and (not arquivo or (
+            ep.get("formato", "principal") == "principal" and arquivo.endswith("_curto.mp4")))
+        if not ep.get("publicacao") or falta_video or any(editorial.erros(ep, ep["_duracao"])):
+            serie = nome_serie(ep)
+            if serie and "ordem" in ep:
+                bloqueios[serie] = min(bloqueios.get(serie, ep["ordem"]), ep["ordem"])
             continue
         ids.append(ep_id)
-    return sorted(ids, key=lambda e: ((episodios[e].get("publicacao") or {}).get("prioridade", 50), e))
+    ids.sort(key=lambda e: (episodios[e]["publicacao"].get("prioridade", 50), e))
+    series = {}
+    avulsos = []
+    for codigo in ids:
+        ep = episodios[codigo]
+        serie = nome_serie(ep)
+        if serie in bloqueios and ep.get("ordem", 0) >= bloqueios[serie]:
+            continue
+        if serie:
+            series.setdefault(serie, []).append(codigo)
+        else:
+            avulsos.append(codigo)
+    for lista in series.values():
+        lista.sort(key=lambda e: episodios[e].get("ordem", 0))
+    # Uma rodada reserva uma entrega de cada série e uma vaga independente.
+    filas = [*series.values(), avulsos]
+    return [lista[i] for i in range(max(map(len, filas))) for lista in filas if i < len(lista)]
 
 
 def montar_agenda(raiz: str, plano: dict, res: dict, episodios: dict, inicio: dt.date | None = None,
@@ -161,6 +188,8 @@ def montar_agenda(raiz: str, plano: dict, res: dict, episodios: dict, inicio: dt
             ep = episodios[ep_id]
             pub = ep.get("publicacao") or {}
             for p in plats:
+                if p not in ep.get("destinos", plats):
+                    continue
                 if (ep_id, p) in {(x.get("episodio"), x.get("plataforma")) for x in publicados}:
                     continue
                 hora, motivo_hora = horas[p][s] if s < len(horas[p]) else ("18:30", "preenchimento")

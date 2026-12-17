@@ -271,7 +271,8 @@ def dar_notas(videos: list[dict]) -> None:
 # =====================================================================================================================
 DIMENSOES = ("formula", "papel_no_titulo", "emoji", "tamanho_titulo", "qtd_hashtags", "duracao", "dia", "horario",
              "molde", "gancho")
-METRICAS_GRUPO = ("nota", "ficou_pct", "ctr_pct", "retencao_pct", "seguidores_por_mil", "visualizacoes")
+METRICAS_GRUPO = ("nota", "ficou_pct", "ctr_pct", "retencao_pct", "seguidores_por_mil", "visualizacoes",
+                  "compartilhamentos_por_mil")
 
 
 def comparar(videos: list[dict], dimensao: str, minimo: int = MIN_GRUPO) -> list[dict]:

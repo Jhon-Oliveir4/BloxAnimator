@@ -24,6 +24,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import bipes  # noqa: E402
+sys.path.insert(0, os.path.join(RAIZ, "metricas"))
+import editorial
 
 FPS = 60
 PRE_ROLO = 1.0
@@ -307,6 +309,16 @@ class Compilador:
 
     # ---------- conferências (docs/08, seção 6.1) ----------
     def conferir(self, planos: list[dict], duracao: float) -> None:
+        self.erros.extend(editorial.erros(self.f, duracao))
+        if not self.teste:
+            for i in range(2, len(planos)):
+                if len({(p["camera"], p.get("mover")) for p in planos[i-2:i+1]}) == 1:
+                    self.avisos.append(f"plano {i+1}: terceiro enquadramento igual. Teste o contracampo da reação")
+            tipos = {e["tipo"] for e in self.estudio}
+            if "rosto" not in tipos and self.f.get("elenco"):
+                self.avisos.append("Sem mudança de expressão. Teste olhar antes da virada e reação depois")
+            if not self.sons_montagem:
+                self.avisos.append("Confira a mixagem externa ou marque o silêncio antes do impacto")
         r = self.estilo["regras"]
         for i, p in enumerate(planos, 1):
             troca = any(e.get("tipo") == "rosto" and e.get("rostos") for e in p.get("eventos", []))

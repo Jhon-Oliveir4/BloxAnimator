@@ -1,5 +1,7 @@
 # Shorts de animação Roblox: referências, formato e procedimento
 
+> A duração das novas produções segue [a política editorial](12-fabrica.md). Os tempos de exemplos antigos são referências históricas.
+
 Guia para produzir shorts de animação (YouTube Shorts, TikTok, Instagram Reels), sempre pelo mesmo fluxo:
 **animação, câmera e bipes de voz em Luau no Roblox Studio → OBS → montagem por script (Python + FFmpeg)**.
 Público: **geral, adolescentes e adultos** (o público atual do Roblox; decisão do dono em 14/12/2026). Estilo de referência: **@YourNoobDude**, **@Mashles27**, **@StreenMann** e **@v1tin**

@@ -51,6 +51,7 @@ import rodar as metricas_rodar  # noqa: E402
 def metricas(criar_pastas: bool, inicio: str | None, sem_video: bool) -> None:
     import datetime as dt
     r = metricas_rodar.rodar(RAIZ, criar_pastas, dt.date.fromisoformat(inicio) if inicio else None, not sem_video)
+    print(f"Pauta: {r['pauta']}")
     for av in r["avisos"]:
         print(" aviso:", av)
     print(f"{r['videos']} vídeos analisados ({r['jovens']} com menos de 48 h ficaram de fora).")
