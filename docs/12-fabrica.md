@@ -1,5 +1,7 @@
 # Política editorial do BloxAnimator
 
+Aplicar [TREINO-v1](13-identidade.md) em toda criação e comparar a prévia com a prancha antes da entrega.
+
 ## Continuidade e duração
 
 O Contador e Nesse Mundo têm precedência. Os projetos dessas séries ficam em JhonStudio, fora deste repositório. Conferir o último episódio e os arcos antes de continuar. Não duplicar a automação de O Contador. Manter **Família Blitz — A Máquina dos Desejos** em reserva até confirmar a conclusão de todas as séries atuais. Atualizar ATIVAS em metricas/editorial.py só após a confirmação.

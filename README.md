@@ -1,5 +1,9 @@
 # BloxAnimator
 
+**Padrão visual de todas as novas produções** — [TREINO-v1 · Quem treinou quem?](docs/13-identidade.md)
+
+![Referência de atuação, iluminação e composição](docs/treino-v1.jpg)
+
 Consulte a [política de produção e o radar de tendências](docs/12-fabrica.md). Execute `python montagem/produzir.py metricas` para atualizar a pauta e a agenda locais.
 
 Esta versão deriva de [GabrielCaSantana/BloxAnimator](https://github.com/GabrielCaSantana/BloxAnimator) e acrescenta a renderização vertical local de BANANA_PT em 1080 × 1920 a 60 fps.

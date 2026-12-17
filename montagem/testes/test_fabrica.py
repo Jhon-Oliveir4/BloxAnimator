@@ -15,6 +15,17 @@ import compilar_episodio as ce
 
 
 class Fabrica(unittest.TestCase):
+    def test_identidade_padrao(self):
+        estilo = json.loads((ROOT / "montagem/estilo.json").read_bytes())
+        visual = estilo["identidade"]
+        self.assertEqual(visual["id"], "TREINO-v1")
+        for chave in ("guia", "referencia"):
+            self.assertTrue((ROOT / visual[chave]).is_file())
+        with tempfile.TemporaryDirectory() as pasta:
+            comp, destino = ce.compilar_arquivo(str(ROOT / "episodios/DEMO.json"), None, True, pasta)
+            self.assertEqual(comp["identidade"], visual)
+            self.assertIn(visual["id"], (Path(destino) / "DEMO.luau").read_text(encoding="utf8"))
+
     def test_limites(self):
         for segundos, ok in [(60.99, False), (61, True), (180, True), (181, False)]:
             self.assertEqual(not list(editorial.erros({}, segundos)), ok)

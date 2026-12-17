@@ -411,6 +411,7 @@ class Compilador:
         self.sons_montagem.sort(key=lambda s: s["t"])
         return {
             "episodio": self.f["episodio"], "fps": FPS, "preRolo": PRE_ROLO, "duracao": duracao,
+            "identidade": self.estilo["identidade"],
             "teste": self.teste, "titulo": self.f.get("titulo"), "aderecos": self.f.get("aderecos") or [], "corteCurto": self.f.get("corteCurto") or [],
             "estudio": self.estudio,
             "montagem": {"sons": self.sons_montagem, "legendas": self.legendas, "tela": sorted(self.tela, key=lambda e: e["t"]),
@@ -461,6 +462,7 @@ def escrever_luau(caminho: str, comp: dict, biblioteca: dict, elenco: dict, esti
     passos = {k: v["passos_s"] for k, v in elenco["personagens"].items()}
     modulo = {
         "episodio": comp["episodio"], "fps": comp["fps"], "preRolo": comp["preRolo"], "duracao": comp["duracao"],
+        "identidade": comp["identidade"],
         "eventos": comp["estudio"], "aderecos": comp.get("aderecos") or [], "poses": biblioteca["poses"], "acoes": biblioteca["acoes"], "passos": passos,
     }
     with open(caminho, "w", encoding="utf8", newline="\n") as f:

@@ -100,7 +100,12 @@ def gerar(raiz, res, pasta):
             except (ValueError, AttributeError, TypeError) as erro:
                 res["avisos"].append(f"{arq.name}: {erro}")
     fila = classificar(ideias.values(), grupos, res, agora)
-    linhas = ["# Pauta de produção", "Preservar a próxima entrega de cada série ativa: " + ", ".join(editorial.ATIVAS),
+    estilo = base.parent / "montagem" / "estilo.json"
+    if not estilo.exists():
+        estilo = Path(__file__).resolve().parents[1] / "montagem" / "estilo.json"
+    visual = json.loads(estilo.read_bytes())["identidade"]
+    linhas = ["# Pauta de produção", f"Identidade obrigatória {visual['id']} · {visual['guia']} · {visual['referencia']}",
+              "Preservar a próxima entrega de cada série ativa: " + ", ".join(editorial.ATIVAS),
               "Vaga experimental independente. Prioridade editorial, sem previsão de audiência."]
     for i in fila[:3]:
         linhas.extend([f"## {i['titulo']} ({i['prioridade']})", i["roteiro"], i["direcao"],

@@ -1,5 +1,13 @@
 {
   "_leia": "Padrão único de edição (docs/08-fluxo-gravacao-e-edicao.md, seção 5). Mudar aqui muda todos os episódios. Volumes do docs/04, seção 3.",
+  "identidade": {
+    "id": "TREINO-v1",
+    "referencia": "docs/treino-v1.jpg",
+    "guia": "docs/13-identidade.md",
+    "paleta": {"mostarda":"FFB51D", "tomate":"F33943", "caramelo":"E58936", "parede":"58B1B4", "creme":"FFF0C5"},
+    "forma": "Blocos 3D de cantos arredondados, silhuetas simples e expressões móveis",
+    "luz": "Principal quente superior esquerda, preenchimento suave, recorte e sombras de contato"
+  },
   "formato": {
     "largura": 1080, "altura": 1920, "fps": 60, "crf": 16, "preset": "slow",
     "audio_hz": 48000, "audio_kbps": 256, "lufs": -12.0, "pico_dbtp": -1.0, "lra": 7
@@ -9,7 +17,7 @@
   "titulo": {"tamanho": 84, "cor": "FFFFFF", "destaque": "FF2A2A", "contorno": 8, "sombra": 3, "y": 330, "pop_quadros": 6, "max_chars_linha": 18},
   "fala": {"legenda": false, "tamanho": 66, "cor": "35E6FF", "contorno": 7, "sombra": 3, "y_base": 1440, "max_chars_linha": 20, "max_linhas": 2, "sai_depois": 0.3, "pausa_entre_falantes": 0.25},
   "marca": {"texto": "@GLARPE", "fonte": "Luckiest Guy", "tamanho": 52, "cor": "FFFFFF", "opacidade": 0.32, "contorno": 3, "x": 64, "y": 262, "giro": 6},
-  "texto": {"tamanho": 130, "cor": "FFE14D", "contorno": 10, "sombra": 4, "y": 960, "dur": 0.6, "giro": -8},
+  "texto": {"tamanho": 104, "cor": "FFDC45", "borda": "22152F", "contorno": 12, "sombra": 10, "y": 1411, "dur": 0.6, "giro": 0},
   "efeitos": {
     "clarao_quadros": 6, "clarao_cor": "FFFFFF",
     "impacto_quadros": 2, "impacto_contraste": 1.9, "impacto_saturacao": 0.15,

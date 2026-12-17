@@ -124,7 +124,7 @@ def gerar_ass(comp: dict, estilo: dict) -> str:
         f"{ti['contorno']},{ti['sombra']},8,60,60,0,1",
         f"Style: Fala,{fonte},{fa['tamanho']},{cor_ass(fa['cor'])},&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,"
         f"{fa['contorno']},{fa['sombra']},2,60,60,0,1",
-        f"Style: Texto,{fonte},{tx['tamanho']},{cor_ass(tx['cor'])},&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,"
+        f"Style: Texto,{fonte},{tx['tamanho']},{cor_ass(tx['cor'])},&H000000FF,{cor_ass(tx['borda'])},{cor_ass(tx['borda'])},-1,0,0,0,100,100,0,0,1,"
         f"{tx['contorno']},{tx['sombra']},5,60,60,0,1",
     ]
     mc = estilo.get("marca")
