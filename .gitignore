@@ -7,6 +7,10 @@
 *.rbxl
 *.rbxlx
 # Python
+.venv/
+.env
+.env.*
+*.rbxlx.lock
 __pycache__/
 *.pyc
 # sistema

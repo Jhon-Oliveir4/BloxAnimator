@@ -1,5 +1,17 @@
 # BloxAnimator
 
+Esta versão deriva de [GabrielCaSantana/BloxAnimator](https://github.com/GabrielCaSantana/BloxAnimator) e acrescenta a renderização vertical local de BANANA_PT em 1080 × 1920 a 60 fps.
+
+## Renderização vertical no Windows
+
+1. Instale as dependências com `python -m pip install -r montagem/requirements-vertical.txt`.
+2. Consulte o [guia de captura e áudio](docs/10-render-vertical-local.md) para preparar o projeto do Studio e a mixagem. Os arquivos de mídia, o projeto local do Studio e o cache de captura ficam fora do Git.
+3. Execute `.\render-banana.ps1` na raiz do projeto. Veja também as [medições de desempenho](docs/11-desempenho-banana.md).
+
+Para testar a montagem, execute `python -m unittest discover -s montagem/testes`.
+
+## Fluxo de produção
+
 Produção de **animações curtas em Roblox** para TikTok, Instagram Reels e YouTube Shorts. O público é **geral: adolescentes e adultos**, o público atual do Roblox,
 no estilo de @YourNoobDude, @Mashles27, @StreenMann e @v1tin. As mesmas ferramentas servem para vídeo de propaganda,
 mas esse não é o foco.

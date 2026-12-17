@@ -1,5 +1,8 @@
 """Um comando para o episódio inteiro (docs/08, seção 3). Para no primeiro erro e diz o que fazer.
 
+  python montagem/produzir.py vertical --help
+      render vertical BANANA_PT por amostras da cena, com cache e NVENC.
+
   python montagem/produzir.py sons
       gera a biblioteca de sons (gerar_sons.py) e mede o ataque de cada arquivo (preparar_sons.py).
 
@@ -90,6 +93,10 @@ def montar(ep: str, tomada: str, registro: str | None) -> None:
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1:2] == ["vertical"]:
+        import render_vertical
+        del sys.argv[1]
+        return render_vertical.main()
     p = argparse.ArgumentParser(description="Produção de um episódio do BloxAnimator", epilog=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("etapa", choices=["sons", "compilar", "gravar", "montar", "tudo", "metricas", "agenda", "publicado"])
